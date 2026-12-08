@@ -16,7 +16,8 @@ Paradox script mod for Europa Universalis V 1.4.9. No build step, no automated t
 - Keep each file's encoding (localization .yml needs UTF-8 with BOM).
 - Ask first: publishing or uploading, deleting files or established mechanics, major design or
   architecture changes, new or changed saved variables, rewriting a vanilla copy, anything
-  irreversible. This applies however small the change is.
+  irreversible. This applies however small the change is. The one exception is a `task/*` push that
+  meets the push and merge policy under Git.
 - Never write to the game folder, expose secrets, bypass security controls, or add third-party
   tools or services. Don't change unrelated files.
 
@@ -64,7 +65,7 @@ syntax), in-game test, full playthrough. "Not tested in game" when that is so. D
 passed test without a reason. Check `error.log` after in-game tests.
 
 ## Git
-- Local only; no remote or push without approval. `main` holds accepted work.
+- `origin` is the GitHub repository. `main` holds accepted work. Pushing follows the policy below.
 - Gameplay changes of medium size or more go on `task/<name>`. Merge only after any required review
   AND the user's explicit approval. The lead commits; agents don't. Never discard uncommitted work
   without asking.
@@ -74,6 +75,18 @@ passed test without a reason. Check `error.log` after in-game tests.
 - The game loads this folder, so switch branches with the game closed.
 - PowerShell may lack git on PATH:
   `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + $env:Path`
+
+### Push and merge policy
+- Feature branches (`task/*`): may be pushed to `origin` without separate approval, after the
+  commit checks above and verifying the intended changes.
+- Never force-push: force pushes, history rewriting and destructive remote operations are
+  prohibited unless the user explicitly approves.
+- `main`: merging into it, pushing to it or otherwise changing it requires explicit user approval.
+- Other branches: pushing anything outside `task/*` requires explicit user approval.
+- Verification: after every push, verify the remote commit hash and report the branch and commit.
+- Uncertain state: if the remote has unexpected commits, the local branch is behind, or the push
+  would not be a plain fast-forward, stop and ask.
+- Pushing a feature branch does not authorize merging, publishing or releasing the mod.
 
 ## Reporting and ending
 Report: what changed, files, what was tested and the result, commit, open problems. Ask only when a
