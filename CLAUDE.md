@@ -36,17 +36,23 @@ State the level in one line.
 |---|---|---|
 | Simple | text, lookups, documentation, few-line fix | lead; never delegated |
 | Medium | contained feature or bug in a few files | lead, unless delegation clearly helps |
-| Complex | new system, long event chain, unclear cause | developer + reviewer |
+| Complex | new system, long event chain, unclear cause | developer; add a reviewer only with the user's approval |
 
 - Design is a discussion between the user and the lead, one scoped question at a time with a short
   answer, kept separate from implementation. No agents for design. Use Opus only when the user
   agrees a question is hard enough.
 - Settle the historical principles with the user before proposing implementation details.
-- Usage budgets are real limits. If a task expands beyond its scope (a simple question heading into
-  tens of thousands of tokens), stop, explain why and ask to narrow it.
+- Usage budgets are stopping limits, not targets. Default: stop and report at about 300K tokens per
+  task, 150K for research or design. Count total task usage including agents and retries where
+  measurable; if it can't be measured reliably, say so. If a task expands beyond its scope (a simple
+  question heading into tens of thousands of tokens), stop, explain why and ask to narrow it.
+  Budgets set scope and when to ask; they never justify skipping necessary testing.
+- Research and design: one question per session. Write the conclusion to a short file, then start a
+  new session. Don't web-research and draft in the same session.
 
-- A reviewer is required for developer work, and for any change to war, truce, territory or subject
-  effects, saved variables or vanilla copies. Never merge unreviewed developer changes.
+- No reviewer by default. A reviewer is required for saved-variable changes and changes to vanilla
+  copies, and is used when the user asks. Never merge developer changes that required a review
+  without one.
 - At most one developer and one reviewer. Models: `haiku` lookups and mechanical edits, `sonnet`
   (default) implementation and review, `opus` hard debugging.
 - Brief an agent with only the task, acceptance criteria, relevant paths and checks. Give the
@@ -56,6 +62,8 @@ State the level in one line.
 
 ## Context
 - Session start: read NOTES.md and "Current handoff" only; check `git status` and the branch.
+- Don't load ALLEGIANCE_DESIGN.md, TESTING.md or any file under `in_game/` unless the task
+  specifically requires it.
 - Search before reading; read only the needed lines; keep tool output short; don't reread.
 - New topic, new session. Update the handoff instead of relying on compaction.
 
@@ -73,6 +81,8 @@ passed test without a reason. Check `error.log` after in-game tests.
   intended changes are included. Never commit unrelated or unreviewed changes (reviewed means that
   diff check, plus the reviewer where required above).
 - The game loads this folder, so switch branches with the game closed.
+- Never attempt Git network operations (push, fetch, clone) from the blocked Cowork cloud VM. Use
+  the established Windows Remote Control session for authorized fetches and pushes.
 - PowerShell may lack git on PATH:
   `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + $env:Path`
 
