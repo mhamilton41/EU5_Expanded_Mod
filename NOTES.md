@@ -63,6 +63,10 @@ Failures found in game (7 Dec 2026), not fixed:
 - D. England is not Scotland's overlord at the start and the Balliol civil war carries on, so the
   Scotland clause has little visible effect (the England-Scotland truce is added).
 
+- E. (reported by the user) Vassals can still defect during a truce. This is the vanilla
+  `hyw_defect_action` ("Betray our Allegiance"), which is allowed in peacetime; it triggers
+  hundred_years_war.230. Probably the cause of B (not confirmed).
+
 Minor review findings, not fixed (4 confirmed in game; 5 partly; the others not tested):
 1. A partner England has allied itself before the roll is reported as refusing.
 2. A player-controlled partner gets no choice.
