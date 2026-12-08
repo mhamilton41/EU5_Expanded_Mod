@@ -15,8 +15,11 @@ Review a week of usage before adding any more tooling.
 
 **Outstanding tasks**
 0. Workflow trial done: war-name override on branch `task/war-names`, reviewer approved and passed
-   the in-game test on 7 Dec 2026 (new 1337 campaign as France). Awaiting the user's OK to merge.
-   Simple low-risk changes are now never delegated (CLAUDE.md).
+   the in-game test on 7 Dec 2026 (new 1337 campaign as France). Merged into `main` with the user's
+   approval. Simple low-risk changes are now never delegated (CLAUDE.md).
+   Verified in the same test: Unconditional Surrender is blocked in a Hundred Years' War war.
+   This is the mod's intended behaviour (`blocks_unconditional_surrender`), not a bug.
+   Next priority: development efficiency.
    Found: agent shells did not have git on PATH and the reviewer believed there was no repository,
    probably because the app was started before Git was installed. Restart the app.
 1. Decide whether the French white peace in war 1 stays as is (recommended) or does more.
