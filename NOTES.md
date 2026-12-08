@@ -62,9 +62,11 @@ No surrender or negotiated peace. A war ends by script at 99.5 war score, checke
 - English total victory.
 
 ## Known cosmetic issues
-- War names read "Nth Phase of the Hundred Years War" and count wars, not the mod's phases
-  (war 4 is the mod's phase 3). Extra England-France wars push the number up. Key:
-  HUNDRED_YEARS_WAR_NAME.
+- War names are overridden to "Nth War of the Hundred Years War" (NOT yet tested in game), in
+  main_menu/localization/english/replace/fao_war_names_l_english.yml. The number counts every war
+  under this name, so extra England-France wars push it up. The `replace` folder is inferred from
+  the game executable, not documented: if names still say "Phase", check that first. After a
+  patch, confirm HUNDRED_YEARS_WAR_NAME still exists with the same placeholders.
 - "England has won!" can show on a French result. It is the game's WAR_WON_OTHER_COUNTRY
   message, shared by all wars, so changing it would affect every war.
 

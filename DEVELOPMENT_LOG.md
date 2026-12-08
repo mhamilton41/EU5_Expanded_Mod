@@ -14,11 +14,14 @@ mod is a local repository (no remote). Tasks are classed simple, medium, complex
 Review a week of usage before adding any more tooling.
 
 **Outstanding tasks**
-0. Trial the developer -> reviewer -> approval workflow on one small task in a new session.
+0. Workflow trial done: war-name override on branch `task/war-names`, reviewer approved, awaiting
+   the user's OK to merge. In-game test still needed (war name, no duplicate-key line in error.log).
+   Found: agent shells did not have git on PATH and the reviewer believed there was no repository,
+   probably because the app was started before Git was installed. Restart the app.
 1. Decide whether the French white peace in war 1 stays as is (recommended) or does more.
 2. In-game check of treaty pop-ups and contested stripes.
 3. In-game check of the greyed-out independence button.
-4. Decide whether to rename the war names ("Nth Phase" to "Nth War").
+4. War-name rename: done on the branch (see 0).
 
 **Known issues:** see "Known cosmetic issues" and "Not yet tested in game" in NOTES.md.
 
