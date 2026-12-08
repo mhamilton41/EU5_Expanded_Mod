@@ -1,0 +1,125 @@
+﻿# Scope: country. Fighting in or backing one side of the Hundred Years' War
+fao_hyw_side = {
+	OR = {
+		tag = ENG
+		tag = FRA
+		is_allied_with = { target = c:ENG }
+		is_allied_with = { target = c:FRA }
+		in_war_of_casus_belli = casus_belli:cb_hundred_years_war
+		in_war_of_casus_belli = casus_belli:cb_hundred_years_war_fra
+	}
+}
+
+# Scope: country. A side country, or anyone below one
+fao_hyw_involved = {
+	OR = {
+		fao_hyw_side = yes
+		any_overlord_or_above = { fao_hyw_side = yes }
+	}
+}
+
+# Scope: country
+fao_independence_barred_by_hyw = {
+	is_subject = yes
+	is_situation_active = situation:hundred_years_war
+	fao_hyw_involved = yes
+}
+
+# Scope: country. For joining or creating an independence movement
+fao_hyw_allows_independence = {
+	custom_tooltip = {
+		text = fao_hyw_no_independence_tt
+		NOT = { fao_independence_barred_by_hyw = yes }
+	}
+}
+
+# Scope: country. England, France, or anyone who has taken a side in the war
+fao_hyw_participant = {
+	OR = {
+		tag = ENG
+		tag = FRA
+		has_variable = fao_hyw_veteran
+	}
+}
+
+# Scope: the rebelling subject. scope:target = its overlord
+fao_independence_war_allowed = {
+	fao_hyw_allows_independence = yes
+	trigger_if = {
+		limit = {
+			OR = {
+				fao_hyw_participant = yes
+				any_overlord_or_above = { fao_hyw_participant = yes }
+			}
+		}
+		custom_tooltip = {
+			text = fao_independence_strength_tt
+			fao_independence_strength_margin >= 0
+		}
+	}
+}
+
+# Scope: country. A French subject in a union with England, or with a country that is
+# not part of the Hundred Years' War. Unions with France, or only with others involved
+# in the war, do not count.
+fao_in_disloyal_union = {
+	is_subject_of = c:FRA
+	exists = union
+	NOT = { in_union_with = c:FRA }
+	save_temporary_scope_as = fao_union_subject
+	union = {
+		any_international_organization_member = {
+			NOT = { this = scope:fao_union_subject }
+			OR = {
+				tag = ENG
+				NOT = { fao_hyw_involved = yes }
+			}
+		}
+	}
+}
+
+# Scope: location with an owner. Which crown's administration covers it
+fao_in_french_realm = {
+	owner = {
+		OR = { tag = FRA is_subject_or_below_of = c:FRA }
+		NOT = { has_variable = fao_disputed_fief }
+	}
+}
+fao_in_english_realm = {
+	owner = {
+		OR = {
+			has_variable = fao_disputed_fief
+			tag = ENG
+			is_subject_or_below_of = c:ENG
+		}
+	}
+}
+
+# Scope: location with an owner. Within about one week's walk of the owner's capital.
+# distance_to_squared uses map units: 1 unit is roughly 1.65 km in France and England,
+# so 110 units (12100 squared) is roughly 180 km.
+fao_near_capital = {
+	exists = owner.capital
+	distance_to_squared = {
+		location = owner.capital
+		value <= 12100
+	}
+}
+
+# Scope: location. English crown land overseas is never run directly from London
+fao_across_the_sea = {
+	owner = { tag = ENG capital = { region = region:great_britain_region } }
+	NOT = { region = region:great_britain_region }
+}
+
+# Scope: location. Conquest status changed since the layer was last worked out
+fao_layer_outdated = {
+	has_owner = yes
+	has_variable = fao_realm
+	has_variable = fao_tier
+	NOT = { var:fao_realm = 0 }
+	OR = {
+		AND = { integration_level = conquered NOT = { var:fao_tier = 5 } }
+		AND = { var:fao_tier = 5 NOT = { integration_level = conquered } }
+	}
+}

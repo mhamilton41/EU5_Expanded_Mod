@@ -1,0 +1,56 @@
+﻿# FAO override of the vanilla file (1.4.9)
+#root is country
+#scope:target is the target 
+
+
+cb_hundred_years_war = {
+
+	create_visible = { always = no }
+	create_enabled = { always = no }
+	ai_will_do = {
+		add = {
+			desc = "BASE"
+			value = 100
+		}
+	}
+
+	war_goal_type = hundred_years_war_wargoal
+
+	# FAO: no surrender and no negotiated peace; the AI never wants out
+	allow_white_peace = no
+	blocks_unconditional_surrender = yes
+	required_peace_treaties = { fao_hyw_fought_to_the_end }
+	ai_wait_with_sending_peace = { always = yes }
+	# FAO: -200 desire for peace
+	additional_war_enthusiasm = {
+		value = 200
+	}
+	# FAO: battles must be able to carry a side to 100% together with the war goal
+	max_warscore_from_battles = 75
+}
+
+cb_hundred_years_war_fra = {
+
+	create_visible = { always = no }
+	create_enabled = { always = no }
+    ai_will_do = {
+		add = {
+			desc = "BASE"
+			value = 100
+		}
+	}
+	
+	war_goal_type = hundred_years_war_wargoal
+
+	# FAO: no surrender and no negotiated peace; the AI never wants out
+	allow_white_peace = no
+	blocks_unconditional_surrender = yes
+	required_peace_treaties = { fao_hyw_fought_to_the_end }
+	ai_wait_with_sending_peace = { always = yes }
+	# FAO: -200 desire for peace
+	additional_war_enthusiasm = {
+		value = 200
+	}
+	# FAO: battles must be able to carry a side to 100% together with the war goal
+	max_warscore_from_battles = 75
+}

@@ -1,0 +1,1349 @@
+﻿# Phased Hundred Years' War.
+# Historical wars: 1 England wins (1360), 2 France wins (reconquest), 3 England wins (1429),
+# 4 France wins (1453). Phase 1 = war 1, phase 2 = wars 2 and 3, phase 3 = war 4.
+# Global variables:
+#   fao_hyw_step         next historical war, 1-4
+#   fao_hyw_last         winner of the previous war: 1 England, 2 France, 0 none
+#   fao_hyw_countdown    months until the truce ends and the next war is declared
+#   fao_hyw_settled      exists between a phase end and the tearing up of the treaty
+#   fao_hyw_over         exists once one crown has won the whole war
+#   fao_hyw_watching     exists while the daily war score check is scheduled
+# Alternate history, after a French win in war 1:
+#   fao_hyw_alt          exists until the next war is decided; only England may start it
+#   fao_hyw_partner      England's chosen way in: 1 Brittany, 2 Flanders
+#   fao_hyw_bribed       France paid to keep the partner loyal
+#   fao_hyw_rolled       the partner has given its answer
+#   fao_hyw_pact         the partner said yes and has yet to join the war
+#   fao_hyw_pact_held    Flanders counted as aligned because England already held it
+# Location variable:
+#   fao_hyw_forfeited    taken from England or Aquitaine by that treaty
+
+# ---------------- state
+fao_hyw_init = {
+	if = {
+		limit = { NOT = { has_global_variable = fao_hyw_step } }
+		set_global_variable = { name = fao_hyw_step value = 1 }
+		set_global_variable = { name = fao_hyw_last value = 0 }
+	}
+}
+
+# Scope: c:FRA. Run monthly while the situation is active.
+fao_hyw_monthly = {
+	fao_hyw_init = yes
+	if = {
+		limit = { fao_hyw_at_war = yes }
+		# A war has started: any settlement is void and the clock stops
+		if = {
+			limit = { has_global_variable = fao_hyw_settled }
+			fao_hyw_unsettle = yes
+		}
+		if = {
+			limit = { has_global_variable = fao_hyw_countdown }
+			remove_global_variable = fao_hyw_countdown
+		}
+		fao_hyw_partner_joins = yes
+		fao_hyw_check_war_score = yes
+		# Safety net: make sure the daily check is running
+		fao_hyw_watch_start = yes
+	}
+	else_if = {
+		limit = { has_global_variable = fao_hyw_countdown }
+		change_global_variable = { name = fao_hyw_countdown add = -1 }
+		if = {
+			# One month before the truce ends the treaty is torn up
+			limit = { has_global_variable = fao_hyw_settled global_var:fao_hyw_countdown <= 1 }
+			trigger_event_non_silently = fao_hyw.1
+			fao_hyw_unsettle = yes
+		}
+		if = {
+			limit = { has_global_variable = fao_hyw_alt }
+			fao_hyw_alt_monthly = yes
+		}
+		if = {
+			limit = { global_var:fao_hyw_countdown <= 0 }
+			fao_hyw_start_next_war = yes
+		}
+	}
+}
+
+# Scope: c:FRA
+fao_hyw_check_war_score = {
+	random_current_war = {
+		limit = { fao_is_hyw_war = yes }
+		save_scope_as = fao_war
+	}
+	if = {
+		limit = { c:ENG = { war_score_in_war = { war = scope:fao_war value >= 99.5 } } }
+		white_peace = scope:fao_war
+		fao_hyw_england_wins_war = yes
+	}
+	else_if = {
+		limit = { c:FRA = { war_score_in_war = { war = scope:fao_war value >= 99.5 } } }
+		white_peace = scope:fao_war
+		fao_hyw_france_wins_war = yes
+	}
+}
+
+# Scope: c:FRA
+fao_hyw_england_wins_war = {
+	if = {
+		limit = { global_var:fao_hyw_last = 1 }
+		fao_hyw_english_triumph = yes
+	}
+	else = {
+		set_global_variable = { name = fao_hyw_last value = 1 }
+		if = {
+			limit = { global_var:fao_hyw_step = 1 }
+			# England's revenge: undo the French treaty first, then history resumes
+			if = {
+				limit = { has_global_variable = fao_hyw_alt }
+				fao_hyw_return_forfeited = yes
+				fao_hyw_clear_alt = yes
+			}
+			fao_hyw_treaty_1360 = yes
+			set_global_variable = { name = fao_hyw_step value = 2 }
+			fao_hyw_set_truce = { months = 108 }
+			fao_hyw_settle = yes
+			trigger_event_non_silently = fao_hyw.2
+		}
+		else_if = {
+			limit = { global_var:fao_hyw_step = 3 }
+			fao_hyw_treaty_1429 = yes
+			set_global_variable = { name = fao_hyw_step value = 4 }
+			fao_hyw_set_truce = { months = 60 }
+			fao_hyw_settle = yes
+			trigger_event_non_silently = fao_hyw.4
+		}
+		else = {
+			# Against history: white peace
+			fao_hyw_set_truce = { months = 60 }
+			trigger_event_non_silently = fao_hyw.6
+		}
+	}
+}
+
+# Scope: c:FRA
+fao_hyw_france_wins_war = {
+	if = {
+		limit = { OR = { global_var:fao_hyw_last = 2 global_var:fao_hyw_step = 4 } }
+		if = {
+			limit = { has_global_variable = fao_hyw_alt }
+			fao_hyw_clear_alt = yes
+		}
+		fao_hyw_french_triumph = yes
+	}
+	else = {
+		set_global_variable = { name = fao_hyw_last value = 2 }
+		if = {
+			limit = { global_var:fao_hyw_step = 2 }
+			fao_hyw_treaty_reconquest = yes
+			set_global_variable = { name = fao_hyw_step value = 3 }
+			fao_hyw_set_truce = { months = 120 }
+			fao_hyw_refresh = yes
+			trigger_event_non_silently = fao_hyw.3
+		}
+		else_if = {
+			# Against history: France dictates the peace and England plots its return
+			limit = { global_var:fao_hyw_step = 1 }
+			fao_hyw_treaty_homage = yes
+			fao_hyw_set_truce = { months = 240 }
+			fao_hyw_refresh = yes
+			trigger_event_non_silently = fao_hyw.7
+		}
+		else = {
+			# Against history: white peace
+			fao_hyw_set_truce = { months = 60 }
+			trigger_event_non_silently = fao_hyw.6
+		}
+	}
+}
+
+fao_hyw_set_truce = {
+	set_global_variable = { name = fao_hyw_countdown value = $months$ }
+	c:ENG = { add_truce_with = { target = c:FRA mutual = yes months = $months$ } }
+}
+
+# The side history says wins the next war is the one that starts it
+fao_hyw_start_next_war = {
+	if = {
+		limit = { OR = { global_var:fao_hyw_step = 1 global_var:fao_hyw_step = 3 } }
+		c:ENG = { fao_hyw_declare = { target = c:FRA cb = cb_hundred_years_war } }
+	}
+	else = {
+		c:FRA = { fao_hyw_declare = { target = c:ENG cb = cb_hundred_years_war_fra } }
+	}
+}
+
+# Scope: aggressor. The AI declares; a player gets the casus belli and chooses the moment.
+fao_hyw_declare = {
+	remove_truce_with = $target$
+	if = {
+		limit = { is_ai = yes can_declare_legal_war_on = { target = $target$ } }
+		declare_war_with_cb = { target = $target$ type = casus_belli:$cb$ }
+	}
+	else_if = {
+		limit = { NOT = { has_casus_belli_on = $target$ } }
+		add_casus_belli = { target = $target$ type = casus_belli:$cb$ }
+	}
+}
+
+# ---------------- contested countries
+fao_hyw_settle = {
+	set_global_variable = fao_hyw_settled
+	fao_hyw_refresh = yes
+}
+
+fao_hyw_unsettle = {
+	remove_global_variable = fao_hyw_settled
+	fao_hyw_refresh = yes
+}
+
+# Recolour contested countries and reclassify the land
+fao_hyw_refresh = {
+	fao_hyw_update_contested = yes
+	fao_audit_realms = yes
+}
+
+fao_hyw_update_contested = {
+	if = {
+		limit = { country_exists = c:ENG NOT = { has_global_variable = fao_hyw_over } }
+		every_country = {
+			limit = {
+				NOT = { tag = ENG }
+				OR = {
+					has_variable = fao_disputed_fief
+					has_variable = fao_settled_fief
+					AND = {
+						is_subject_of = c:ENG
+						capital ?= { OR = { region = region:france_region area = area:flanders_area } }
+					}
+				}
+			}
+			fao_update_contested_country = yes
+		}
+	}
+}
+
+# Scope: country
+fao_update_contested_country = {
+	if = {
+		limit = { is_subject_of = c:ENG has_global_variable = fao_hyw_settled }
+		# Treaty in force: France has surrendered its claim, so a plain shade of England
+		if = {
+			limit = { NOT = { has_variable = fao_settled_fief } }
+			if = {
+				limit = { has_variable = fao_disputed_fief }
+				remove_variable = fao_disputed_fief
+			}
+			set_variable = fao_settled_fief
+			change_country_color = fao_vassal_of_england
+		}
+	}
+	else_if = {
+		limit = { is_subject_of = c:ENG }
+		# Contested: French base colour with English stripes
+		if = {
+			limit = { NOT = { has_variable = fao_disputed_fief } }
+			if = {
+				limit = { has_variable = fao_settled_fief }
+				remove_variable = fao_settled_fief
+			}
+			set_variable = fao_disputed_fief
+			change_country_color = fao_vassal_of_france
+		}
+	}
+	else_if = {
+		limit = {
+			NOR = {
+				in_union_with = c:ENG
+				AND = { is_subject_of = c:FRA is_subject_type = fao_french_fief_union }
+			}
+		}
+		fao_clear_contested = yes
+		fao_restore_color = yes
+	}
+}
+
+# Scope: country
+fao_clear_contested = {
+	if = {
+		limit = { has_variable = fao_disputed_fief }
+		remove_variable = fao_disputed_fief
+	}
+	if = {
+		limit = { has_variable = fao_settled_fief }
+		remove_variable = fao_settled_fief
+	}
+}
+
+# Scope: country
+fao_restore_color = {
+	if = {
+		limit = { tag = ALE }
+		change_country_color = fao_orig_ALE
+	}
+	else_if = {
+		limit = { tag = AMG }
+		change_country_color = fao_orig_AMG
+	}
+	else_if = {
+		limit = { tag = ANG }
+		change_country_color = fao_orig_ANG
+	}
+	else_if = {
+		limit = { tag = ANJ }
+		change_country_color = fao_orig_ANJ
+	}
+	else_if = {
+		limit = { tag = ARS }
+		change_country_color = fao_orig_ARS
+	}
+	else_if = {
+		limit = { tag = AST }
+		change_country_color = fao_orig_AST
+	}
+	else_if = {
+		limit = { tag = AUM }
+		change_country_color = fao_orig_AUM
+	}
+	else_if = {
+		limit = { tag = AUV }
+		change_country_color = map_AUV
+	}
+	else_if = {
+		limit = { tag = AUX }
+		change_country_color = fao_orig_AUX
+	}
+	else_if = {
+		limit = { tag = BAR }
+		change_country_color = fao_orig_BAR
+	}
+	else_if = {
+		limit = { tag = BGN }
+		change_country_color = fao_orig_BGN
+	}
+	else_if = {
+		limit = { tag = BLS }
+		change_country_color = fao_orig_BLS
+	}
+	else_if = {
+		limit = { tag = BOU }
+		change_country_color = map_BOU
+	}
+	else_if = {
+		limit = { tag = BRI }
+		change_country_color = map_BRI
+	}
+	else_if = {
+		limit = { tag = BRR }
+		change_country_color = fao_orig_BRR
+	}
+	else_if = {
+		limit = { tag = BUR }
+		change_country_color = map_BUR
+	}
+	else_if = {
+		limit = { tag = CLT }
+		change_country_color = fao_orig_CLT
+	}
+	else_if = {
+		limit = { tag = COM }
+		change_country_color = fao_orig_COM
+	}
+	else_if = {
+		limit = { tag = DRE }
+		change_country_color = fao_orig_DRE
+	}
+	else_if = {
+		limit = { tag = ETA }
+		change_country_color = fao_orig_ETA
+	}
+	else_if = {
+		limit = { tag = EVR }
+		change_country_color = map_EVR
+	}
+	else_if = {
+		limit = { tag = FLA }
+		change_country_color = map_FLA
+	}
+	else_if = {
+		limit = { tag = FOI }
+		change_country_color = fao_orig_FOI
+	}
+	else_if = {
+		limit = { tag = FRZ }
+		change_country_color = fao_orig_FRZ
+	}
+	else_if = {
+		limit = { tag = IJO }
+		change_country_color = fao_orig_IJO
+	}
+	else_if = {
+		limit = { tag = MDM }
+		change_country_color = fao_orig_MDM
+	}
+	else_if = {
+		limit = { tag = MIE }
+		change_country_color = map_MIE
+	}
+	else_if = {
+		limit = { tag = MON }
+		change_country_color = fao_orig_MON
+	}
+	else_if = {
+		limit = { tag = MRC }
+		change_country_color = fao_orig_MRC
+	}
+	else_if = {
+		limit = { tag = MRT }
+		change_country_color = fao_orig_MRT
+	}
+	else_if = {
+		limit = { tag = NAM }
+		change_country_color = fao_orig_NAM
+	}
+	else_if = {
+		limit = { tag = NEV }
+		change_country_color = fao_orig_NEV
+	}
+	else_if = {
+		limit = { tag = NRB }
+		change_country_color = map_NRB
+	}
+	else_if = {
+		limit = { tag = NRM }
+		change_country_color = map_NRM
+	}
+	else_if = {
+		limit = { tag = PER }
+		change_country_color = fao_orig_PER
+	}
+	else_if = {
+		limit = { tag = PRC }
+		change_country_color = fao_orig_PRC
+	}
+	else_if = {
+		limit = { tag = RCC }
+		change_country_color = fao_orig_RCC
+	}
+	else_if = {
+		limit = { tag = RET }
+		change_country_color = fao_orig_RET
+	}
+	else_if = {
+		limit = { tag = ROU }
+		change_country_color = fao_orig_ROU
+	}
+	else_if = {
+		limit = { tag = SAN }
+		change_country_color = fao_orig_SAN
+	}
+	else_if = {
+		limit = { tag = STP }
+		change_country_color = fao_orig_STP
+	}
+	else_if = {
+		limit = { tag = TON }
+		change_country_color = fao_orig_TON
+	}
+	else_if = {
+		limit = { tag = VDM }
+		change_country_color = fao_orig_VDM
+	}
+	else_if = {
+		limit = { tag = VLN }
+		change_country_color = fao_orig_VLN
+	}
+	else_if = {
+		limit = { tag = VNT }
+		change_country_color = fao_orig_VNT
+	}
+	else_if = {
+		limit = { tag = AQN }
+		change_country_color = map_AQN
+	}
+	else_if = {
+		limit = { tag = FCB }
+		change_country_color = map_FCB
+	}
+}
+
+# ---------------- moving countries and land
+# Scope: country changing sides
+fao_move_subject = {
+	if = {
+		limit = { is_subject = yes NOT = { is_subject_of = $to$ } }
+		save_temporary_scope_as = fao_mover
+		overlord = { cancel_subject = scope:fao_mover }
+	}
+	if = {
+		limit = { is_subject = no }
+		make_subject_of = { target = $to$ type = subject_type:$type$ }
+	}
+}
+
+fao_switch_to_england = {
+	if = {
+		limit = { country_exists = c:$tag$ c:$tag$ = { NOT = { is_subject_of = c:ENG } } }
+		c:$tag$ = { fao_move_subject = { to = c:ENG type = vassal } }
+	}
+}
+
+fao_return_to_france = {
+	if = {
+		limit = {
+			country_exists = c:$tag$
+			c:$tag$ = { OR = { is_subject_of = c:ENG is_subject_of = c:AQN } }
+		}
+		c:$tag$ = {
+			fao_move_subject = { to = c:FRA type = $type$ }
+			fao_clear_contested = yes
+			fao_restore_color = yes
+		}
+	}
+}
+
+# Scope: location
+fao_cede_french_crown_land = {
+	if = {
+		limit = { owner ?= c:FRA }
+		change_location_owner = $to$
+	}
+}
+
+# Scope: location
+fao_recover_french_land = {
+	if = {
+		limit = { owner ?= { OR = { tag = ENG tag = AQN } } }
+		change_location_owner = c:FRA
+	}
+}
+
+# Scope: location
+fao_cede_calais = {
+	if = {
+		limit = { owner ?= { OR = { tag = FRA is_subject_or_below_of = c:FRA } } }
+		change_location_owner = c:ENG
+	}
+}
+
+# ---------------- historical peace deals
+# 1360: greater Aquitaine and Calais to England
+fao_hyw_bretigny_land = {
+	location:agen = { fao_cede_french_crown_land = { to = $to$ } }
+	location:marmande = { fao_cede_french_crown_land = { to = $to$ } }
+	location:montflanquin = { fao_cede_french_crown_land = { to = $to$ } }
+	location:bazas = { fao_cede_french_crown_land = { to = $to$ } }
+	location:condom = { fao_cede_french_crown_land = { to = $to$ } }
+	location:nerac = { fao_cede_french_crown_land = { to = $to$ } }
+	location:sauveterre_de_guyenne = { fao_cede_french_crown_land = { to = $to$ } }
+	location:bergerac = { fao_cede_french_crown_land = { to = $to$ } }
+	location:limeuil = { fao_cede_french_crown_land = { to = $to$ } }
+	location:sarlat = { fao_cede_french_crown_land = { to = $to$ } }
+	location:cahors = { fao_cede_french_crown_land = { to = $to$ } }
+	location:figeac = { fao_cede_french_crown_land = { to = $to$ } }
+	location:gourdon = { fao_cede_french_crown_land = { to = $to$ } }
+	location:montauban = { fao_cede_french_crown_land = { to = $to$ } }
+	location:entraigues = { fao_cede_french_crown_land = { to = $to$ } }
+	location:millau = { fao_cede_french_crown_land = { to = $to$ } }
+	location:peyrusse = { fao_cede_french_crown_land = { to = $to$ } }
+	location:st_affrique = { fao_cede_french_crown_land = { to = $to$ } }
+	location:villefranche = { fao_cede_french_crown_land = { to = $to$ } }
+	location:tarbes = { fao_cede_french_crown_land = { to = $to$ } }
+	location:saint_gaudens = { fao_cede_french_crown_land = { to = $to$ } }
+	location:thouars = { fao_cede_french_crown_land = { to = $to$ } }
+	location:beauvoir = { fao_cede_french_crown_land = { to = $to$ } }
+	location:fontenay = { fao_cede_french_crown_land = { to = $to$ } }
+	location:la_roche_sur_yon = { fao_cede_french_crown_land = { to = $to$ } }
+	location:mauleon_poitou = { fao_cede_french_crown_land = { to = $to$ } }
+	location:montaigu = { fao_cede_french_crown_land = { to = $to$ } }
+	location:parthenay = { fao_cede_french_crown_land = { to = $to$ } }
+	location:talmont = { fao_cede_french_crown_land = { to = $to$ } }
+	location:poitiers = { fao_cede_french_crown_land = { to = $to$ } }
+	location:aulnay = { fao_cede_french_crown_land = { to = $to$ } }
+	location:chatellerault = { fao_cede_french_crown_land = { to = $to$ } }
+	location:lusignan = { fao_cede_french_crown_land = { to = $to$ } }
+	location:montmorillon = { fao_cede_french_crown_land = { to = $to$ } }
+	location:niort = { fao_cede_french_crown_land = { to = $to$ } }
+	location:la_rochelle = { fao_cede_french_crown_land = { to = $to$ } }
+	location:st_jean_dangely = { fao_cede_french_crown_land = { to = $to$ } }
+	location:limoges = { fao_cede_french_crown_land = { to = $to$ } }
+	location:aixe = { fao_cede_french_crown_land = { to = $to$ } }
+	location:nontron = { fao_cede_french_crown_land = { to = $to$ } }
+	location:segur = { fao_cede_french_crown_land = { to = $to$ } }
+	location:st_leonard = { fao_cede_french_crown_land = { to = $to$ } }
+	location:thiviers = { fao_cede_french_crown_land = { to = $to$ } }
+	location:turenne = { fao_cede_french_crown_land = { to = $to$ } }
+	location:tulle = { fao_cede_french_crown_land = { to = $to$ } }
+}
+
+fao_hyw_treaty_1360 = {
+	if = {
+		limit = { country_exists = c:AQN }
+		fao_hyw_bretigny_land = { to = c:AQN }
+	}
+	else = {
+		fao_hyw_bretigny_land = { to = c:ENG }
+	}
+	location:calais = { fao_cede_calais = yes }
+	fao_switch_to_england = { tag = AMG }
+	fao_switch_to_england = { tag = IJO }
+	fao_switch_to_england = { tag = AST }
+	fao_switch_to_england = { tag = COM }
+	fao_switch_to_england = { tag = PER }
+	fao_switch_to_england = { tag = VNT }
+	fao_switch_to_england = { tag = ANG }
+}
+
+# French reconquest: Aquitaine is cut back to the Gascon coast; England keeps Calais
+fao_hyw_treaty_reconquest = {
+	location:agen = { fao_recover_french_land = yes }
+	location:marmande = { fao_recover_french_land = yes }
+	location:montflanquin = { fao_recover_french_land = yes }
+	location:bazas = { fao_recover_french_land = yes }
+	location:condom = { fao_recover_french_land = yes }
+	location:nerac = { fao_recover_french_land = yes }
+	location:sauveterre_de_guyenne = { fao_recover_french_land = yes }
+	location:bergerac = { fao_recover_french_land = yes }
+	location:limeuil = { fao_recover_french_land = yes }
+	location:sarlat = { fao_recover_french_land = yes }
+	location:cahors = { fao_recover_french_land = yes }
+	location:figeac = { fao_recover_french_land = yes }
+	location:gourdon = { fao_recover_french_land = yes }
+	location:montauban = { fao_recover_french_land = yes }
+	location:entraigues = { fao_recover_french_land = yes }
+	location:millau = { fao_recover_french_land = yes }
+	location:peyrusse = { fao_recover_french_land = yes }
+	location:st_affrique = { fao_recover_french_land = yes }
+	location:villefranche = { fao_recover_french_land = yes }
+	location:tarbes = { fao_recover_french_land = yes }
+	location:saint_gaudens = { fao_recover_french_land = yes }
+	location:thouars = { fao_recover_french_land = yes }
+	location:beauvoir = { fao_recover_french_land = yes }
+	location:fontenay = { fao_recover_french_land = yes }
+	location:la_roche_sur_yon = { fao_recover_french_land = yes }
+	location:mauleon_poitou = { fao_recover_french_land = yes }
+	location:montaigu = { fao_recover_french_land = yes }
+	location:parthenay = { fao_recover_french_land = yes }
+	location:talmont = { fao_recover_french_land = yes }
+	location:poitiers = { fao_recover_french_land = yes }
+	location:aulnay = { fao_recover_french_land = yes }
+	location:chatellerault = { fao_recover_french_land = yes }
+	location:lusignan = { fao_recover_french_land = yes }
+	location:montmorillon = { fao_recover_french_land = yes }
+	location:niort = { fao_recover_french_land = yes }
+	location:la_rochelle = { fao_recover_french_land = yes }
+	location:st_jean_dangely = { fao_recover_french_land = yes }
+	location:limoges = { fao_recover_french_land = yes }
+	location:aixe = { fao_recover_french_land = yes }
+	location:nontron = { fao_recover_french_land = yes }
+	location:segur = { fao_recover_french_land = yes }
+	location:st_leonard = { fao_recover_french_land = yes }
+	location:thiviers = { fao_recover_french_land = yes }
+	location:turenne = { fao_recover_french_land = yes }
+	location:tulle = { fao_recover_french_land = yes }
+	location:saintes = { fao_recover_french_land = yes }
+	location:montendre = { fao_recover_french_land = yes }
+	location:oleron = { fao_recover_french_land = yes }
+	location:royan = { fao_recover_french_land = yes }
+	location:rochefort = { fao_recover_french_land = yes }
+	location:jonzac = { fao_recover_french_land = yes }
+	fao_return_to_france = { tag = AMG type = vassal }
+	fao_return_to_france = { tag = IJO type = vassal }
+	fao_return_to_france = { tag = AST type = vassal }
+	fao_return_to_france = { tag = COM type = vassal }
+	fao_return_to_france = { tag = PER type = vassal }
+	fao_return_to_france = { tag = VNT type = vassal }
+	fao_return_to_france = { tag = ANG type = appanage }
+}
+
+# 1429: the north to England, Burgundy allied with England
+fao_hyw_treaty_1429 = {
+	location:beauvais = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:chaumont_vexin = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:crepy = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:senlis = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:nemours = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:brie_comte_robert = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:melun = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:paris = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:corbeil = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:montmorency = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:soissons = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:braine = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:coucy = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:laon = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:noyon = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:amiens = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:breteuil = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:corbie = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:guise = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:hirson = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:marle = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:ribemont = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:saint_quentin = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:nesle = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:peronne = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:chaumont = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:choiseul = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:grancey = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:langres = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:meaux = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:broyes = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:chateau_thierry = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:nogent_sur_seine = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:provins = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:troyes = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:brienne = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:villemaur = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:vitry_en_pertois = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:joinville = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:bar_sur_aube = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:rosnay = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:reims = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:chalons_champagne = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:epernay = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:menehould = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:vertus = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:grandpre = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:sens = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:bar_sur_seine = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:saint_florentin = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:chartres = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:auneau = { fao_cede_french_crown_land = { to = c:ENG } }
+	location:calais = { fao_cede_calais = yes }
+	fao_switch_to_england = { tag = NRM }
+	fao_switch_to_england = { tag = BRI }
+	fao_switch_to_england = { tag = MIE }
+	fao_switch_to_england = { tag = EVR }
+	fao_switch_to_england = { tag = AUM }
+	fao_switch_to_england = { tag = MRT }
+	fao_switch_to_england = { tag = ALE }
+	fao_switch_to_england = { tag = MON }
+	fao_switch_to_england = { tag = ROU }
+	fao_switch_to_england = { tag = DRE }
+	fao_switch_to_england = { tag = BGN }
+	fao_hyw_burgundy_joins_england = yes
+	if = {
+		limit = { location:bourges = { owner ?= c:FRA } NOT = { location:paris = { owner ?= c:FRA } } }
+		c:FRA = { set_capital = location:bourges }
+	}
+}
+
+fao_hyw_burgundy_joins_england = {
+	if = {
+		limit = { country_exists = c:BUR }
+		c:BUR = {
+			if = {
+				limit = { is_subject_of = c:FRA }
+				c:FRA = { cancel_subject = c:BUR }
+			}
+		}
+		c:ENG = { create_alliance = { target = c:BUR } }
+	}
+	if = {
+		limit = { country_exists = c:FCB }
+		c:ENG = { create_alliance = { target = c:FCB } }
+	}
+}
+
+# ---------------- French victory in war 1 (alternate history)
+# Aquitaine and every English holding in France to the crown, homage, and Scotland left alone.
+# Jersey stays English.
+fao_hyw_treaty_homage = {
+	set_global_variable = fao_hyw_alt
+	if = {
+		limit = { country_exists = c:AQN }
+		c:AQN = {
+			if = {
+				limit = { in_union_with = c:ENG }
+				break_union = { target = c:ENG }
+			}
+			if = {
+				limit = { is_subject = yes }
+				save_temporary_scope_as = fao_mover
+				overlord = { cancel_subject = scope:fao_mover }
+			}
+			fao_clear_contested = yes
+		}
+	}
+	every_country = {
+		limit = {
+			NOR = { tag = ENG tag = FRA tag = AQN }
+			OR = {
+				is_subject_of = c:ENG
+				AND = { country_exists = c:AQN is_subject_of = c:AQN }
+			}
+			capital ?= { OR = { region = region:france_region area = area:flanders_area } }
+		}
+		if = {
+			limit = { in_union_with = c:ENG }
+			break_union = { target = c:ENG }
+		}
+		fao_clear_contested = yes
+		fao_join_french_crown = yes
+		fao_restore_color = yes
+	}
+	if = {
+		limit = { country_exists = c:AQN }
+		c:AQN = {
+			every_owned_location = {
+				limit = { NOT = { this = location:jersey } }
+				fao_hyw_forfeit_location = yes
+			}
+		}
+	}
+	region:france_region = {
+		every_location_in_region = {
+			limit = { owner ?= c:ENG NOT = { this = location:jersey } }
+			fao_hyw_forfeit_location = yes
+		}
+	}
+	area:flanders_area = {
+		every_location_in_area = {
+			limit = { owner ?= c:ENG }
+			fao_hyw_forfeit_location = yes
+		}
+	}
+	c:ENG = {
+		every_core_location = {
+			limit = { OR = { region = region:france_region area = area:flanders_area } NOT = { this = location:jersey } }
+			remove_core = c:ENG
+		}
+		remove_casus_belli = { target = c:FRA type = casus_belli:cb_hundred_years_war }
+		add_country_modifier = { modifier = fao_hyw_homage months = 240 mode = add_and_extend }
+	}
+	c:FRA = { remove_casus_belli = { target = c:ENG type = casus_belli:cb_hundred_years_war_fra } }
+	if = {
+		limit = { country_exists = c:SCO }
+		fao_hyw_leave_scotland = yes
+	}
+}
+
+fao_hyw_leave_scotland = {
+	if = {
+		limit = { c:SCO = { is_subject_of = c:ENG } }
+		c:ENG = { cancel_subject = c:SCO }
+	}
+	c:SCO = {
+		random_current_war = {
+			limit = {
+				OR = {
+					AND = { attacker_leader = c:ENG defender_leader = c:SCO }
+					AND = { attacker_leader = c:SCO defender_leader = c:ENG }
+				}
+			}
+			save_scope_as = fao_scottish_war
+		}
+		if = {
+			limit = { exists = scope:fao_scottish_war }
+			white_peace = scope:fao_scottish_war
+		}
+	}
+	c:ENG = { add_truce_with = { target = c:SCO mutual = yes months = 240 } }
+}
+
+# Scope: location
+fao_hyw_forfeit_location = {
+	set_variable = fao_hyw_forfeited
+	change_location_owner = c:FRA
+}
+
+# Scope: location. Land that has since left the French realm is not taken from its new owner
+fao_hyw_return_location = {
+	if = {
+		limit = { owner ?= { OR = { tag = FRA is_subject_or_below_of = c:FRA } } }
+		change_location_owner = c:ENG
+	}
+	add_core = c:ENG
+}
+
+fao_hyw_return_forfeited = {
+	region:france_region = {
+		every_location_in_region = {
+			limit = { has_variable = fao_hyw_forfeited }
+			fao_hyw_return_location = yes
+		}
+	}
+	area:flanders_area = {
+		every_location_in_area = {
+			limit = { has_variable = fao_hyw_forfeited }
+			fao_hyw_return_location = yes
+		}
+	}
+	c:ENG = {
+		if = {
+			limit = { has_country_modifier = fao_hyw_homage }
+			remove_country_modifier = fao_hyw_homage
+		}
+	}
+}
+
+# Ends the alternate branch and forgets its variables
+fao_hyw_clear_alt = {
+	region:france_region = {
+		every_location_in_region = {
+			limit = { has_variable = fao_hyw_forfeited }
+			remove_variable = fao_hyw_forfeited
+		}
+	}
+	area:flanders_area = {
+		every_location_in_area = {
+			limit = { has_variable = fao_hyw_forfeited }
+			remove_variable = fao_hyw_forfeited
+		}
+	}
+	if = {
+		limit = { has_global_variable = fao_hyw_partner }
+		remove_global_variable = fao_hyw_partner
+	}
+	if = {
+		limit = { has_global_variable = fao_hyw_bribed }
+		remove_global_variable = fao_hyw_bribed
+	}
+	if = {
+		limit = { has_global_variable = fao_hyw_rolled }
+		remove_global_variable = fao_hyw_rolled
+	}
+	if = {
+		limit = { has_global_variable = fao_hyw_pact }
+		remove_global_variable = fao_hyw_pact
+	}
+	if = {
+		limit = { has_global_variable = fao_hyw_pact_held }
+		remove_global_variable = fao_hyw_pact_held
+	}
+	remove_global_variable = fao_hyw_alt
+}
+
+# ---------------- England's way back into France
+# Run monthly while the countdown is ticking in the alternate branch
+fao_hyw_alt_monthly = {
+	if = {
+		limit = { global_var:fao_hyw_countdown = 24 }
+		c:ENG = { trigger_event_non_silently = fao_hyw.8 }
+	}
+	if = {
+		limit = {
+			has_global_variable = fao_hyw_partner
+			NOT = { has_global_variable = fao_hyw_rolled }
+			global_var:fao_hyw_countdown <= 12
+		}
+		fao_hyw_roll_pact = yes
+	}
+}
+
+fao_hyw_roll_pact = {
+	set_global_variable = fao_hyw_rolled
+	if = {
+		# England has come to hold Flanders since paying for it
+		limit = { global_var:fao_hyw_partner = 2 fao_hyw_flanders_english = yes }
+		fao_hyw_flanders_aligned = yes
+	}
+	else_if = {
+		limit = { NOT = { fao_hyw_partner_available = yes } }
+		fao_hyw_pact_fails = yes
+	}
+	else_if = {
+		limit = { has_global_variable = fao_hyw_bribed }
+		random_list = {
+			35 = { fao_hyw_pact_succeeds = yes }
+			65 = { fao_hyw_pact_fails = yes }
+		}
+	}
+	else = {
+		random_list = {
+			65 = { fao_hyw_pact_succeeds = yes }
+			35 = { fao_hyw_pact_fails = yes }
+		}
+	}
+}
+
+fao_hyw_pact_succeeds = {
+	set_global_variable = fao_hyw_pact
+	if = {
+		limit = { global_var:fao_hyw_partner = 1 }
+		fao_hyw_win_partner = { tag = BRI }
+	}
+	else = {
+		fao_hyw_win_partner = { tag = FLA }
+	}
+	fao_audit_realms = yes
+	c:ENG = { trigger_event_non_silently = fao_hyw.10 }
+	c:FRA = { trigger_event_non_silently = fao_hyw.10 }
+}
+
+# Flanders is already England's: settled with no roll, alliance or change of overlord
+fao_hyw_flanders_aligned = {
+	set_global_variable = fao_hyw_rolled
+	set_global_variable = fao_hyw_pact
+	set_global_variable = fao_hyw_pact_held
+	c:ENG = { trigger_event_non_silently = fao_hyw.10 }
+	c:FRA = { trigger_event_non_silently = fao_hyw.10 }
+}
+
+fao_hyw_pact_fails = {
+	c:ENG = { trigger_event_non_silently = fao_hyw.11 }
+	c:FRA = { trigger_event_non_silently = fao_hyw.11 }
+}
+
+fao_hyw_win_partner = {
+	if = {
+		limit = { c:$tag$ = { is_subject_of = c:FRA } }
+		c:FRA = { cancel_subject = c:$tag$ }
+	}
+	if = {
+		limit = { c:FRA = { is_allied_with = { target = c:$tag$ } } }
+		c:FRA = { break_alliance = { target = c:$tag$ } }
+	}
+	c:ENG = { create_alliance = { target = c:$tag$ } }
+}
+
+# Brings the partner into England's war once it has started
+fao_hyw_partner_joins = {
+	if = {
+		limit = { has_global_variable = fao_hyw_pact }
+		c:FRA = {
+			random_current_war = {
+				limit = { fao_is_hyw_war = yes attacker_leader = c:ENG }
+				save_scope_as = fao_alt_war
+			}
+		}
+		if = {
+			limit = { exists = scope:fao_alt_war }
+			if = {
+				limit = { global_var:fao_hyw_partner = 1 }
+				fao_hyw_join_alt_war = { tag = BRI }
+			}
+			else = {
+				fao_hyw_join_alt_war = { tag = FLA }
+			}
+			remove_global_variable = fao_hyw_pact
+		}
+	}
+}
+
+# An independent partner joins. So does a Flanders held by England that was not called with it.
+# A Flanders that was only aligned because England held it stays out once England has lost it.
+fao_hyw_join_alt_war = {
+	if = {
+		limit = {
+			country_exists = c:$tag$
+			c:$tag$ = {
+				OR = {
+					AND = { is_subject = no NOT = { has_global_variable = fao_hyw_pact_held } }
+					AND = { tag = FLA is_subject_or_below_of = c:ENG }
+				}
+				NOT = { any_current_war = { this = scope:fao_alt_war } }
+			}
+		}
+		c:$tag$ = { join_war_as_attacker = { war = scope:fao_alt_war call_in_subjects = yes } }
+	}
+}
+
+# ---------------- winning the whole war
+# England: personal union with France, England the senior partner
+fao_hyw_english_triumph = {
+	set_global_variable = fao_hyw_over
+	set_global_variable = fao_hyw_settled
+	every_country = {
+		limit = { NOT = { tag = ENG } is_subject_of = c:ENG capital ?= { OR = { region = region:france_region area = area:flanders_area } } }
+		fao_clear_contested = yes
+		set_variable = fao_settled_fief
+		change_country_color = fao_vassal_of_england
+	}
+	c:ENG = {
+		if = {
+			limit = { NOT = { in_union_with = c:FRA } }
+			if = {
+				limit = { exists = union }
+				force_union = c:FRA
+			}
+			else = {
+				create_union = c:FRA
+			}
+		}
+		set_senior_partner = yes
+		hidden_effect = {
+			union ?= {
+				add_policy_to_international_organization = policy:union_establish_seniority_policy
+				international_organization_add_special_status = {
+					type = special_status:senior_partner
+					country = c:ENG
+				}
+			}
+		}
+	}
+	c:FRA = { change_heir_selection = c:ENG.succession_law }
+	fao_audit_realms = yes
+}
+
+# France: English vassals in France become French, Normandy is annexed,
+# England keeps only Calais and loses every claim
+fao_hyw_french_triumph = {
+	set_global_variable = fao_hyw_over
+	every_country = {
+		limit = {
+			NOR = { tag = ENG tag = FRA tag = NRM }
+			OR = {
+				has_variable = fao_disputed_fief
+				has_variable = fao_settled_fief
+				AND = { is_subject_of = c:ENG capital ?= { OR = { region = region:france_region area = area:flanders_area } } }
+			}
+		}
+		if = {
+			limit = { in_union_with = c:ENG }
+			break_union = { target = c:ENG }
+		}
+		fao_clear_contested = yes
+		fao_join_french_crown = yes
+		change_country_color = fao_vassal_of_france
+	}
+	region:france_region = {
+		every_location_in_region = {
+			limit = { owner ?= c:ENG NOR = { this = location:calais this = location:jersey } }
+			change_location_owner = c:FRA
+		}
+	}
+	area:flanders_area = {
+		every_location_in_area = {
+			limit = { owner ?= c:ENG }
+			change_location_owner = c:FRA
+		}
+	}
+	if = {
+		limit = { country_exists = c:NRM }
+		c:NRM = {
+			if = {
+				limit = { in_union_with = c:ENG }
+				break_union = { target = c:ENG }
+			}
+			if = {
+				limit = { is_subject = yes NOT = { is_subject_of = c:FRA } }
+				save_temporary_scope_as = fao_mover
+				overlord = { cancel_subject = scope:fao_mover }
+			}
+		}
+		c:FRA = { annex_country_diplomatically = { country = c:NRM } }
+	}
+	if = {
+		limit = { country_exists = c:BUR }
+		c:ENG = { break_alliance = { target = c:BUR } }
+		c:BUR = { fao_move_subject = { to = c:FRA type = appanage } }
+	}
+	if = {
+		limit = { country_exists = c:FCB }
+		c:ENG = { break_alliance = { target = c:FCB } }
+	}
+	if = {
+		limit = { location:paris = { owner ?= c:FRA } }
+		c:FRA = { set_capital = location:paris }
+	}
+	c:ENG = {
+		every_core_location = {
+			limit = { OR = { region = region:france_region area = area:flanders_area } NOT = { this = location:calais } }
+			remove_core = c:ENG
+		}
+		remove_casus_belli = { target = c:FRA type = casus_belli:cb_hundred_years_war }
+	}
+	fao_audit_realms = yes
+	# Ends the situation through the vanilla French victory
+	situation:hundred_years_war ?= { set_variable = hyw_english_concession }
+}
+
+# Scope: country that was on the English side
+fao_join_french_crown = {
+	if = {
+		limit = { tag = ALE }
+		fao_move_subject = { to = c:FRA type = appanage }
+	}
+	else_if = {
+		limit = { tag = AMG }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = ANG }
+		fao_move_subject = { to = c:FRA type = appanage }
+	}
+	else_if = {
+		limit = { tag = ANJ }
+		fao_move_subject = { to = c:FRA type = appanage }
+	}
+	else_if = {
+		limit = { tag = ARS }
+		fao_move_subject = { to = c:FRA type = appanage }
+	}
+	else_if = {
+		limit = { tag = AST }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = AUM }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = AUV }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = AUX }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = BAR }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = BGN }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = BLS }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = BOU }
+		fao_move_subject = { to = c:FRA type = appanage }
+	}
+	else_if = {
+		limit = { tag = BRI }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = BUR }
+		fao_move_subject = { to = c:FRA type = appanage }
+	}
+	else_if = {
+		limit = { tag = CLT }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = COM }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = DRE }
+		fao_move_subject = { to = c:FRA type = appanage }
+	}
+	else_if = {
+		limit = { tag = ETA }
+		fao_move_subject = { to = c:FRA type = appanage }
+	}
+	else_if = {
+		limit = { tag = EVR }
+		fao_move_subject = { to = c:FRA type = appanage }
+	}
+	else_if = {
+		limit = { tag = FLA }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = FOI }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = FRZ }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = IJO }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = MON }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = MRT }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = NEV }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = NRB }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = PER }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = RCC }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = RET }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = ROU }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = SAN }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = TON }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = VDM }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = VLN }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = VNT }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else_if = {
+		limit = { tag = AQN }
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+	else = {
+		fao_move_subject = { to = c:FRA type = vassal }
+	}
+}
+
+# ---------------- daily war score check
+# Starts the daily check if it is not already scheduled. Any scope.
+fao_hyw_watch_start = {
+	if = {
+		limit = { NOT = { has_global_variable = fao_hyw_watching } }
+		set_global_variable = fao_hyw_watching
+		c:FRA = { trigger_event_non_silently = { on_action = fao_hyw_daily_watch days = 1 } }
+	}
+}
+
+# Scope: c:FRA. Runs once a day while the Anglo-French war is on, then stops by itself.
+fao_hyw_watch_tick = {
+	if = {
+		limit = {
+			is_situation_active = situation:hundred_years_war
+			NOT = { has_global_variable = fao_hyw_over }
+			fao_hyw_at_war = yes
+		}
+		fao_hyw_partner_joins = yes
+		fao_hyw_check_war_score = yes
+		if = {
+			# The war may have just ended: only schedule the next day while it is still on
+			limit = {
+				NOT = { has_global_variable = fao_hyw_over }
+				fao_hyw_at_war = yes
+			}
+			trigger_event_non_silently = { on_action = fao_hyw_daily_watch days = 1 }
+		}
+		else = {
+			remove_global_variable = fao_hyw_watching
+		}
+	}
+	else_if = {
+		limit = { has_global_variable = fao_hyw_watching }
+		remove_global_variable = fao_hyw_watching
+	}
+}

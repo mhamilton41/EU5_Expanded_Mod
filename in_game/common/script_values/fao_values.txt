@@ -1,0 +1,26 @@
+﻿# Rebel side strength minus 160% of the overlord's strength. 0 or more = strong enough.
+# Rebel side = the independence movement against the overlord, otherwise the subject alone.
+# Scope: the rebelling subject. scope:target = its overlord
+fao_independence_strength_margin = {
+	value = 0
+	if = {
+		limit = {
+			any_international_organizations_member_of = {
+				international_organization_type = international_organization_type:independence_movement
+				international_organization_target ?= { this = scope:target }
+			}
+		}
+		every_international_organizations_member_of = {
+			limit = {
+				international_organization_type = international_organization_type:independence_movement
+				international_organization_target ?= { this = scope:target }
+			}
+			every_international_organization_member = { add = country_strength }
+		}
+	}
+	else = { add = country_strength }
+	subtract = {
+		value = scope:target.country_strength
+		multiply = 1.6
+	}
+}

@@ -1,0 +1,468 @@
+﻿# Location variables:
+#   fao_relationship  1 royal domain, 2 appanage, 3 autonomous duchy, 4 autonomous county,
+#                     5 ordinary vassal, 6 foreign-held fief, 7 outside French sovereignty
+#   fao_tier          administration layer: 0 not covered, 1 direct control,
+#                     2 local administration, 3 semi-autonomous region (appanage, fiefdom,
+#                     dominion), 4 autonomous region (vassal), 5 military control
+#   fao_realm         whose administration the layer belongs to: 0 none, 1 French, 2 English
+#   fao_zone          geographic name for French lands: 1 royal core, 2 Champagne, 3 Picardy,
+#                     4 Poitou-Saintonge, 5 Auvergne-Limousin, 6 Lyonnais-Macon, 7 Languedoc,
+#                     8 southwestern marches
+
+# Scope: any. Every covered part of Europe; add regions here for more realms
+fao_audit_realms = {
+	region:france_region = {
+		every_location_in_region = {
+			limit = { has_owner = yes }
+			fao_update_location = yes
+		}
+	}
+	area:flanders_area = {
+		every_location_in_area = {
+			limit = { has_owner = yes }
+			fao_update_location = yes
+		}
+	}
+	region:great_britain_region = {
+		every_location_in_region = {
+			limit = { has_owner = yes }
+			fao_update_location = yes
+		}
+	}
+	region:ireland_region = {
+		every_location_in_region = {
+			limit = { has_owner = yes }
+			fao_update_location = yes
+		}
+	}
+}
+
+# Scope: location with an owner. Layers are always worked out from the current situation
+fao_update_location = {
+	# Feudal relationship and zones only describe French lands
+	if = {
+		limit = { OR = { region = region:france_region area = area:flanders_area } }
+		fao_classify_relationship = yes
+		fao_set_zone = yes
+	}
+	fao_set_realm = yes
+	fao_set_layer = yes
+	fao_refresh_modifiers = yes
+}
+
+# Scope: any. Monthly: newly conquered land, and land that has since been integrated
+fao_check_integration = {
+	region:france_region = {
+		every_location_in_region = {
+			limit = { fao_layer_outdated = yes }
+			fao_update_location = yes
+		}
+	}
+	area:flanders_area = {
+		every_location_in_area = {
+			limit = { fao_layer_outdated = yes }
+			fao_update_location = yes
+		}
+	}
+	region:great_britain_region = {
+		every_location_in_region = {
+			limit = { fao_layer_outdated = yes }
+			fao_update_location = yes
+		}
+	}
+	region:ireland_region = {
+		every_location_in_region = {
+			limit = { fao_layer_outdated = yes }
+			fao_update_location = yes
+		}
+	}
+}
+
+# Scope: location with an owner
+fao_set_realm = {
+	if = {
+		limit = { fao_in_french_realm = yes }
+		set_variable = { name = fao_realm value = 1 }
+	}
+	else_if = {
+		limit = { fao_in_english_realm = yes }
+		set_variable = { name = fao_realm value = 2 }
+	}
+	else = {
+		set_variable = { name = fao_realm value = 0 }
+	}
+}
+
+# Scope: location
+fao_classify_relationship = {
+	if = {
+		# France has surrendered its claim by treaty
+		limit = { owner = { has_variable = fao_settled_fief } }
+		set_variable = { name = fao_relationship value = 7 }
+	}
+	else_if = {
+		limit = { owner = { tag = FRA } }
+		set_variable = { name = fao_relationship value = 1 }
+	}
+	else_if = {
+		# Aquitaine: held by England even while it still owes homage to France
+		limit = { owner = { has_variable = fao_disputed_fief } }
+		set_variable = { name = fao_relationship value = 6 }
+	}
+	else_if = {
+		limit = { owner = { is_subject_of = c:FRA is_subject_type = appanage } }
+		set_variable = { name = fao_relationship value = 2 }
+	}
+	else_if = {
+		limit = { owner = { tag = BRI is_subject_or_below_of = c:FRA } }
+		set_variable = { name = fao_relationship value = 3 }
+	}
+	else_if = {
+		limit = {
+			owner = {
+				OR = { tag = FLA tag = NEV tag = RET tag = FOI }
+				is_subject_or_below_of = c:FRA
+			}
+		}
+		set_variable = { name = fao_relationship value = 4 }
+	}
+	else_if = {
+		limit = { owner = { is_subject_or_below_of = c:FRA } }
+		set_variable = { name = fao_relationship value = 5 }
+	}
+	else_if = {
+		limit = { owner = { OR = { tag = ENG tag = MLL is_subject_or_below_of = c:ENG } } }
+		set_variable = { name = fao_relationship value = 6 }
+	}
+	else = {
+		set_variable = { name = fao_relationship value = 7 }
+	}
+}
+
+# Scope: location. Zones follow geography; only crown-owned land shows them and feels them.
+fao_set_zone = {
+	if = {
+		limit = { OR = { area = area:ile_de_france_area area = area:orleanais_area } }
+		set_variable = { name = fao_zone value = 1 }
+	}
+	else_if = {
+		limit = { area = area:champagne_area }
+		set_variable = { name = fao_zone value = 2 }
+	}
+	else_if = {
+		limit = { OR = { area = area:picardy_area this = location:lille this = location:douai this = location:tournai } }
+		set_variable = { name = fao_zone value = 3 }
+	}
+	else_if = {
+		limit = { OR = { area = area:poitou_area this = location:loudun } }
+		set_variable = { name = fao_zone value = 4 }
+	}
+	else_if = {
+		limit = { OR = { area = area:auvergne_area area = area:limousin_province } }
+		set_variable = { name = fao_zone value = 5 }
+	}
+	else_if = {
+		limit = { OR = { area = area:lyonnais_area this = location:macon } }
+		set_variable = { name = fao_zone value = 6 }
+	}
+	else_if = {
+		limit = { area = area:languedoc_area }
+		set_variable = { name = fao_zone value = 7 }
+	}
+	else_if = {
+		limit = { OR = { area = area:guyenne_area this = location:tarbes this = location:saint_gaudens } }
+		set_variable = { name = fao_zone value = 8 }
+	}
+}
+
+# Scope: location with an owner and fao_realm set
+fao_set_layer = {
+	if = {
+		limit = { var:fao_realm = 0 }
+		set_variable = { name = fao_tier value = 0 }
+	}
+	else_if = {
+		# 5, military control: conquered and not yet integrated
+		limit = { integration_level = conquered }
+		set_variable = { name = fao_tier value = 5 }
+	}
+	else_if = {
+		# 1, direct control: crown land within a week's walk of the capital
+		limit = {
+			owner = { OR = { tag = FRA tag = ENG } }
+			fao_near_capital = yes
+			NOT = { fao_across_the_sea = yes }
+		}
+		set_variable = { name = fao_tier value = 1 }
+	}
+	else_if = {
+		# 2, local administration: the rest of the crown's own land
+		limit = { owner = { OR = { tag = FRA tag = ENG } } }
+		set_variable = { name = fao_tier value = 2 }
+	}
+	else_if = {
+		# 3, semi-autonomous: appanages, fiefdoms and dominions held straight from a crown
+		limit = {
+			owner = {
+				OR = { is_subject_of = c:FRA is_subject_of = c:ENG }
+				OR = {
+					is_subject_type = appanage
+					is_subject_type = fiefdom
+					is_subject_type = dominion
+					is_subject_type = fao_french_fief_union
+				}
+			}
+		}
+		set_variable = { name = fao_tier value = 3 }
+	}
+	else = {
+		# 4, autonomous: vassals and everyone further down
+		set_variable = { name = fao_tier value = 4 }
+	}
+}
+
+# Scope: location
+fao_refresh_modifiers = {
+	if = {
+		limit = { has_location_modifier = fao_rel_royal_domain }
+		remove_location_modifier = fao_rel_royal_domain
+	}
+	if = {
+		limit = { has_location_modifier = fao_rel_appanage }
+		remove_location_modifier = fao_rel_appanage
+	}
+	if = {
+		limit = { has_location_modifier = fao_rel_autonomous_duchy }
+		remove_location_modifier = fao_rel_autonomous_duchy
+	}
+	if = {
+		limit = { has_location_modifier = fao_rel_autonomous_county }
+		remove_location_modifier = fao_rel_autonomous_county
+	}
+	if = {
+		limit = { has_location_modifier = fao_rel_vassal }
+		remove_location_modifier = fao_rel_vassal
+	}
+	if = {
+		limit = { has_location_modifier = fao_rel_foreign_fief }
+		remove_location_modifier = fao_rel_foreign_fief
+	}
+	if = {
+		limit = { has_location_modifier = fao_rel_outside }
+		remove_location_modifier = fao_rel_outside
+	}
+	if = {
+		limit = { has_location_modifier = fao_tier_1 }
+		remove_location_modifier = fao_tier_1
+	}
+	if = {
+		limit = { has_location_modifier = fao_tier_2 }
+		remove_location_modifier = fao_tier_2
+	}
+	if = {
+		limit = { has_location_modifier = fao_tier_3 }
+		remove_location_modifier = fao_tier_3
+	}
+	if = {
+		limit = { has_location_modifier = fao_tier_4 }
+		remove_location_modifier = fao_tier_4
+	}
+	if = {
+		limit = { has_location_modifier = fao_tier_5 }
+		remove_location_modifier = fao_tier_5
+	}
+	if = {
+		limit = { has_location_modifier = fao_weak_control_1 }
+		remove_location_modifier = fao_weak_control_1
+	}
+	if = {
+		limit = { has_location_modifier = fao_weak_control_2 }
+		remove_location_modifier = fao_weak_control_2
+	}
+	if = {
+		limit = { has_location_modifier = fao_weak_control_3 }
+		remove_location_modifier = fao_weak_control_3
+	}
+	# Weaker royal control on French crown land run by local officers.
+	# Conquered land gets no extra penalty: the base game already handles that.
+	if = {
+		limit = { has_variable = fao_relationship var:fao_relationship = 1 var:fao_tier = 2 }
+		add_location_modifier = {
+			modifier = fao_weak_control_2
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { has_variable = fao_relationship var:fao_relationship = 1 }
+		add_location_modifier = {
+			modifier = fao_rel_royal_domain
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { has_variable = fao_relationship var:fao_relationship = 2 }
+		add_location_modifier = {
+			modifier = fao_rel_appanage
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { has_variable = fao_relationship var:fao_relationship = 3 }
+		add_location_modifier = {
+			modifier = fao_rel_autonomous_duchy
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { has_variable = fao_relationship var:fao_relationship = 4 }
+		add_location_modifier = {
+			modifier = fao_rel_autonomous_county
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { has_variable = fao_relationship var:fao_relationship = 5 }
+		add_location_modifier = {
+			modifier = fao_rel_vassal
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { has_variable = fao_relationship var:fao_relationship = 6 }
+		add_location_modifier = {
+			modifier = fao_rel_foreign_fief
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { has_variable = fao_relationship var:fao_relationship = 7 }
+		add_location_modifier = {
+			modifier = fao_rel_outside
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { var:fao_tier = 1 }
+		add_location_modifier = {
+			modifier = fao_tier_1
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { var:fao_tier = 2 }
+		add_location_modifier = {
+			modifier = fao_tier_2
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { var:fao_tier = 3 }
+		add_location_modifier = {
+			modifier = fao_tier_3
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { var:fao_tier = 4 }
+		add_location_modifier = {
+			modifier = fao_tier_4
+			years = -1
+			mode = add_and_extend
+		}
+	}
+	if = {
+		limit = { var:fao_tier = 5 }
+		add_location_modifier = {
+			modifier = fao_tier_5
+			years = -1
+			mode = add_and_extend
+		}
+	}
+}
+
+# Aquitaine in 1337: French fief (homage) and in personal union with England
+fao_setup_aquitaine = {
+	if = {
+		limit = {
+			country_exists = c:AQN
+			country_exists = c:ENG
+			country_exists = c:FRA
+			c:AQN = { is_subject_of = c:ENG NOT = { has_variable = fao_disputed_fief } }
+		}
+		c:ENG = { cancel_subject = c:AQN }
+		c:AQN = {
+			make_subject_of = { target = c:FRA type = subject_type:fao_french_fief_union }
+			set_variable = fao_disputed_fief
+			change_country_color = fao_vassal_of_france
+		}
+		c:ENG = {
+			if = {
+				limit = { NOT = { in_union_with = c:AQN } }
+				create_union = c:AQN
+			}
+		}
+		c:AQN = { fao_update_union_loyalty = yes }
+	}
+}
+
+# Confiscation or war: homage ends and Aquitaine returns to the vanilla English fiefdom,
+# so the vanilla Hundred Years' War works as before. The stripes stay.
+fao_end_french_homage = {
+	if = {
+		limit = {
+			country_exists = c:AQN
+			c:AQN = { is_subject_of = c:FRA is_subject_type = fao_french_fief_union }
+		}
+		c:FRA = { cancel_subject = c:AQN }
+		if = {
+			limit = { country_exists = c:ENG }
+			c:AQN = { make_subject_of = { target = c:ENG type = subject_type:fiefdom } }
+		}
+		c:AQN = { fao_update_union_loyalty = yes }
+		fao_audit_realms = yes
+	}
+}
+
+# Scope: any. Run monthly.
+fao_check_aquitaine = {
+	if = {
+		limit = {
+			country_exists = c:ENG
+			# Vanilla sets and removes demanded_aquitaine_returned inside the same event,
+			# so it cannot be used here. The situation or a war ends the homage.
+			OR = {
+				is_situation_active = situation:hundred_years_war
+				c:FRA = { is_at_war_with = c:ENG }
+			}
+		}
+		fao_end_french_homage = yes
+	}
+	# Contested countries: stripes, treaty colour, or back to their own colour
+	fao_hyw_update_contested = yes
+}
+
+# Scope: country
+fao_update_union_loyalty = {
+	if = {
+		limit = { fao_in_disloyal_union = yes }
+		if = {
+			limit = { NOT = { has_country_modifier = fao_foreign_union_loyalty } }
+			add_country_modifier = { modifier = fao_foreign_union_loyalty years = -1 mode = add_and_extend }
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = fao_foreign_union_loyalty }
+		remove_country_modifier = fao_foreign_union_loyalty
+	}
+}

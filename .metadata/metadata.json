@@ -1,0 +1,13 @@
+{
+    "name": "French Administrative Overhaul",
+    "id": "french_overhaul",
+    "version": "0.5.0",
+    "game_id": "eu5",
+    "supported_game_version": "1.4.*",
+    "short_description": "A phased Hundred Years' War, an administration map mode for France and England, a disputed Aquitaine and tighter subject rules.",
+    "tags": [
+        "Gameplay"
+    ],
+    "relationships": [],
+    "game_custom_data": {}
+}

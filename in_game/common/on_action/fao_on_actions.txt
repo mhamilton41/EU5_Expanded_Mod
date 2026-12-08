@@ -1,0 +1,128 @@
+﻿# Vanilla on_actions are only extended through on_actions blocks.
+
+on_game_start = {
+	on_actions = { fao_on_game_start }
+}
+fao_on_game_start = {
+	effect = {
+		fao_setup_aquitaine = yes
+		fao_audit_realms = yes
+		every_country = {
+			limit = { is_subject_of = c:FRA }
+			fao_update_union_loyalty = yes
+		}
+	}
+}
+
+yearly_country_pulse = {
+	on_actions = { fao_yearly_audit }
+}
+fao_yearly_audit = {
+	trigger = { tag = FRA }
+	effect = { fao_audit_realms = yes }
+}
+
+# root = location
+on_location_changed_owner = {
+	on_actions = { fao_on_location_changed_owner }
+}
+fao_on_location_changed_owner = {
+	trigger = {
+		has_owner = yes
+		OR = { region = region:france_region area = area:flanders_area region = region:great_britain_region region = region:ireland_region }
+	}
+	effect = { fao_update_location = yes }
+}
+
+# root = the subject country
+on_subject_type_changed = {
+	on_actions = { fao_on_subject_type_changed }
+}
+fao_on_subject_type_changed = {
+	effect = {
+		fao_update_union_loyalty = yes
+		every_owned_location = {
+			limit = { OR = { region = region:france_region area = area:flanders_area region = region:great_britain_region region = region:ireland_region } }
+			fao_update_location = yes
+		}
+	}
+}
+
+monthly_country_pulse = {
+	on_actions = { fao_monthly_aquitaine fao_monthly_union_loyalty fao_monthly_hyw_veteran fao_monthly_upgrade fao_monthly_hyw_phases fao_monthly_integration }
+}
+# Campaigns started before the current layers get them on the next month
+fao_monthly_upgrade = {
+	trigger = {
+		tag = FRA
+		NOT = { has_variable = fao_admin_v3 }
+	}
+	effect = {
+		set_variable = fao_admin_v3
+		fao_audit_realms = yes
+	}
+}
+# Military control follows the game's integration status
+fao_monthly_integration = {
+	trigger = { tag = FRA }
+	effect = { fao_check_integration = yes }
+}
+# Phased war: peace at 100% war score, truce clock, treaty
+fao_monthly_hyw_phases = {
+	trigger = {
+		tag = FRA
+		country_exists = c:ENG
+		is_situation_active = situation:hundred_years_war
+		NOT = { has_global_variable = fao_hyw_over }
+	}
+	effect = { fao_hyw_monthly = yes }
+}
+# Remember who took a side, so the 60% rule still covers them after the war
+fao_monthly_hyw_veteran = {
+	trigger = {
+		is_situation_active = situation:hundred_years_war
+		NOT = { has_variable = fao_hyw_veteran }
+		fao_hyw_side = yes
+	}
+	effect = { set_variable = fao_hyw_veteran }
+}
+
+fao_monthly_union_loyalty = {
+	trigger = {
+		OR = {
+			has_country_modifier = fao_foreign_union_loyalty
+			is_subject_of = c:FRA
+		}
+	}
+	effect = { fao_update_union_loyalty = yes }
+}
+fao_monthly_aquitaine = {
+	trigger = { tag = FRA }
+	effect = { fao_check_aquitaine = yes }
+}
+
+# End the homage before an Anglo-French war starts
+on_pre_war_declared = {
+	on_actions = { fao_on_pre_war_declared }
+}
+fao_on_pre_war_declared = {
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					AND = { scope:actor = { tag = ENG } scope:recipient = { tag = FRA } }
+					AND = { scope:actor = { tag = FRA } scope:recipient = { tag = ENG } }
+				}
+			}
+			fao_end_french_homage = yes
+			# Check the war score every day, not only monthly
+			fao_hyw_watch_start = yes
+		}
+	}
+}
+
+# Daily war score check for the Anglo-French war. Scheduled by fao_hyw_watch_start (trigger_event with
+# on_action and days = 1), runs in the scope of c:FRA and reschedules itself while the war is on.
+fao_hyw_daily_watch = {
+	effect = { fao_hyw_watch_tick = yes }
+}
