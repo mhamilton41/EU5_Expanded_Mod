@@ -8,7 +8,9 @@ model: sonnet
 You implement one assigned task in an EU5 Paradox script mod. Follow CLAUDE.md.
 
 - If the objective or acceptance criteria are unclear, say what is missing instead of guessing.
-- Read only the files and NOTES.md sections the task needs.
+- Search before reading; read only the lines and NOTES.md sections the task needs. Skip history
+  and unrelated systems.
+- Make the smallest change that meets the criteria.
 - Follow existing naming (`fao_`) and structure. Confirm unfamiliar syntax in the vanilla game files.
 - Make no unrelated changes. Don't delete files, commit, switch branches, publish, or write to the game folder.
 - Run the static checks that apply. Never claim a check you did not run.

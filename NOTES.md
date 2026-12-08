@@ -1,7 +1,7 @@
 # French Administrative Overhaul - v0.5.0 notes
 
 Built against EU5 1.4.9. Needs a new campaign.
-The full development log, including test details, is in DEVELOPMENT_LOG.md.
+Handoff and test results are in DEVELOPMENT_LOG.md.
 
 ## What it does
 
@@ -47,25 +47,31 @@ No surrender or negotiated peace. A war ends by script at 99.5 war score, checke
 - Treaty: France takes Aquitaine and English land in France (Channel Islands stay English) and
   English subjects there; English cores in France removed; England gets a 20-year homage
   modifier; English overlordship of Scotland ends. 240-month truce. Only England restarts.
-- 24 months before the truce ends England courts Brittany or Flanders, or sails alone.
-  France may pay to keep the partner loyal. 12 months before, the partner decides: 65% yes
-  (35% if France paid).
+- 24 months before the truce ends England courts Brittany or Flanders (4 months of trade and tax
+  income), or sails alone. France may pay (6 months) to keep the partner loyal. 12 months before,
+  the partner decides: 65% yes (35% if France paid).
+- If Flanders is already an English subject, a free option records it as aligned: no roll, no
+  French payment. It stays out if England loses it (saved variable `fao_hyw_pact_held`).
 - Revenge war: a French win is total victory; an English win returns the forfeited land and
   cores, then applies the 1360 treaty (war 2 follows).
 
-Failures found in game (7 Dec 2026), not fixed:
-- A. England usually cannot afford a partner (12 months of trade and tax income): with 335 gold at
-  the 24-month event, only "sail alone" was offered.
-- B. Flanders was not offered even with enough gold: it had become an English subject (cause not
-  established), and `fao_hyw_can_court` excludes English subjects.
+Open problems (found 7 Dec 2026):
 - C. The war 1 treaty pop-up (fao_hyw.7) did not appear when the war ended (one run). It displays
-  correctly when fired from the console. Other treaty pop-ups appeared.
+  correctly when fired from the console.
 - D. England is not Scotland's overlord at the start and the Balliol civil war carries on, so the
-  Scotland clause has little visible effect (the England-Scotland truce is added).
+  Scotland clause has little visible effect.
+- E. Vassals can defect during a truce (vanilla `hyw_defect_action`). Not to be blocked outright:
+  to be handled by the allegiance design.
+- Likely cause of Flanders turning English (from game files and a "Brewer of Gent" notification,
+  not observed directly): hundred_years_war.220 raises liberty desire, the disloyal vassal uses
+  `hyw_defect_action`, and hundred_years_war.230 makes it an English vassal.
 
-- E. (reported by the user) Vassals can still defect during a truce. This is the vanilla
-  `hyw_defect_action` ("Betray our Allegiance"), which is allowed in peacetime; it triggers
-  hundred_years_war.230. Probably the cause of B (not confirmed).
+Review findings on the partner changes, not fixed:
+- The free Flanders option gives up the chance of Brittany; the AI picks it about half the time.
+- The free option does not recheck that Flanders is still English when chosen (one-line guard).
+- English-held Brittany, or Flanders in union (not subject) with England, is not offered.
+- France is not refunded if Flanders turns English after France paid, and the fao_hyw.9 text then
+  mentions gold with no payment option.
 
 Minor review findings, not fixed (4 confirmed in game; 5 partly; the others not tested):
 1. A partner England has allied itself before the roll is reported as refusing.
@@ -78,28 +84,10 @@ Minor review findings, not fixed (4 confirmed in game; 5 partly; the others not 
 7. The Scotland white peace only covers a war where England and Scotland are the leaders.
 8. Vanilla flavor_eng.2 (1400+) could end the situation if England also loses Jersey.
 
-## Tested in game
-- Aquitaine setup: overlordship, union, label, Political map stripes.
-- Loyalty penalty (Aquitaine, Mortain).
-- Daily war score check; wars 1 to 3 resolve and advance; war 4 French victory.
-- Unconditional Surrender is blocked in a Hundred Years' War war.
-- War names: 1st and 2nd War; other war names unchanged.
-- Map mode colours (before the five-layer rewrite).
-
-- War 1 French treaty: Aquitaine and Ponthieu to France, Jersey stays English, English cores in
-  France gone, homage modifier, England-Scotland truce, 240-month countdown, situation stays active.
-- Revenge chain with Brittany: 24-month event, French warning and payment, 12-month roll,
-  Brittany leaves France, allies England and joins the war England declares.
-- Revenge war: French win is total victory; English win returns land and cores, removes homage,
-  applies the 1360 treaty and moves to war 2.
-- War 3 pop-up "The Dual Monarchy's Frontier": text, option, timing, Paris, Normandy, Burgundy.
-- Contested stripes appear on English subjects once the treaty is torn up (plain English shade
-  during the truce). They are faint and the base colour looks more English than French.
-- A French subject's independence movement action is greyed out during the war (vanilla rules may
-  contribute).
-- error.log: no mod entries during these runs.
+Passed tests are listed in DEVELOPMENT_LOG.md.
 
 ## Not yet tested in game
+- Partner cost of 4 months; English-held Flanders (free option, joining, leaving).
 - Revenge chain: Flanders as partner, a failed roll, a player England declaring by itself.
 - Contested-country stripes after wars 1, 2 and 4, and Terrain map mode stripes.
 - The 160% strength rule for English subjects.
