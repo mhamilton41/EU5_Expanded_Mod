@@ -35,12 +35,18 @@ State the level in one line.
 |---|---|---|
 | Simple | text, lookups, documentation, few-line fix | lead; never delegated |
 | Medium | contained feature or bug in a few files | lead, unless delegation clearly helps |
-| Complex | new system, long event chain, unclear cause | developer + reviewer; Opus plan only for hard design |
+| Complex | new system, long event chain, unclear cause | developer + reviewer |
+
+- Design is a discussion between the user and the lead, one scoped question at a time with a short
+  answer, kept separate from implementation. No agents for design. Use Opus only when the user
+  agrees a question is hard enough.
+- Give each task a usage budget. If a simple question is heading into tens of thousands of tokens,
+  stop and narrow it.
 
 - A reviewer is required for developer work, and for any change to war, truce, territory or subject
   effects, saved variables or vanilla copies. Never merge unreviewed developer changes.
 - At most one developer and one reviewer. Models: `haiku` lookups and mechanical edits, `sonnet`
-  (default) implementation and review, `opus` hard design or debugging.
+  (default) implementation and review, `opus` hard debugging.
 - Brief an agent with only the task, acceptance criteria, relevant paths and checks. Give the
   reviewer the requirements (user's words), the developer's summary and a diff file of the changes
   not yet reviewed.
@@ -61,6 +67,9 @@ passed test without a reason. Check `error.log` after in-game tests.
 - Gameplay changes of medium size or more go on `task/<name>`. Merge only after any required review
   AND the user's explicit approval. The lead commits; agents don't. Never discard uncommitted work
   without asking.
+- Before every commit, inspect `git diff` and `git diff --cached` as applicable. Confirm that only
+  intended changes are included. Never commit unrelated or unreviewed changes (reviewed means that
+  diff check, plus the reviewer where required above).
 - The game loads this folder, so switch branches with the game closed.
 - PowerShell may lack git on PATH:
   `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + $env:Path`

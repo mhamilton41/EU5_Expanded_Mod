@@ -14,7 +14,9 @@ Older history is in DEVELOPMENT_ARCHIVE.md. Open problems are in NOTES.md.
 
 **Next steps**
 1. User decides on merging, including the new saved variable `fao_hyw_pact_held`.
-2. User reviews ALLEGIANCE_DESIGN.md and its section 12 decisions.
+2. Work through ALLEGIANCE_DESIGN.md with the user, one question per step, no agents: legitimate
+   defection; how a liege can prevent it; what happens after it; how treaties affect it; then
+   implement what is approved.
 3. Later: release copy without `.claude/`, `CLAUDE.md`, `TESTING.md`, `DEVELOPMENT_*.md`, `ALLEGIANCE_DESIGN.md`, `.git/`.
    No upload until the user has reviewed it.
 
