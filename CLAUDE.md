@@ -6,7 +6,7 @@ Paradox script mod for Europa Universalis V 1.4.9. No build step and no automate
 - `NOTES.md`: current design, test status, known issues. `DEVELOPMENT_LOG.md`: history and handoff.
 - `in_game/`: script and events. `main_menu/`: localization, modifiers, icons. Mod files are prefixed `fao_`.
 - Vanilla game (read only): `C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis V\game`
-- Game logs: `Documents\Paradox Interactive\Europa Universalis V\logs\error.log`
+- Game logs and console commands: see "Testing reference".
 - Files that override vanilla are full copies, listed with hashes in NOTES.md. Mark mod changes with `FAO`.
 - Edit script files only with the game closed. Script changes need a game restart; most also need a new campaign.
 - Keep each file's existing encoding (localization .yml files need UTF-8 with BOM).
@@ -74,6 +74,45 @@ Simple tasks need no reviewer; say so. Never merge unreviewed developer changes.
 - In-game checks: new campaign, targeted console commands, then read `error.log`.
 - Before merging, re-check the features that share the changed files.
 - Report only checks actually run. Say "not tested in game" when that is so.
+
+## Testing reference
+Only verified commands belong here.
+
+### Test wars (new 1337 campaign; the backtick key opens the console)
+```
+effect fao_hyw_init = yes
+effect c:ENG = { declare_war_with_cb = { target = c:FRA type = casus_belli:cb_hundred_years_war } }
+effect c:FRA = { random_current_war = { save_scope_as = w } white_peace = scope:w }
+effect c:ENG = { remove_truce_with = c:FRA }
+```
+In order: set up the mod's war state, declare, end the war, clear the truce before declaring again.
+
+- The end command picks a random French war: use it only while France has one war.
+- It is a console white peace, so none of the mod's victory results are applied.
+- To test a victory, use `occupy_war_enemies` while playing the winner (`tag ENG` / `tag FRA` switches).
+  `run_months 1` advances time. The score can slip, so the daily check must already be running.
+- The Hundred Years' War situation became active only after the Robert d'Artois event was settled.
+- `cb =` instead of `type =` starts a No Casus Belli war, which the mod ignores, and logs a
+  script error. That is handy as a non-Hundred-Years'-War comparison.
+
+### Logs (`Documents\Paradox Interactive\Europa Universalis V\logs`)
+- `error.log`: errors and warnings, including script errors. Check it first.
+- `debug.log`: verbose loader detail, including localization keys "defined in multiple files".
+  Those messages do not appear in `error.log`.
+
+### Overriding vanilla text
+File: `main_menu/localization/english/replace/<name>_l_english.yml`, UTF-8 with BOM.
+```yaml
+l_english:
+ HUNDRED_YEARS_WAR_NAME: "The $NUM$$ORDER$ War of the Hundred Years War"
+```
+Keep the vanilla key and placeholders; the entry is indented one space. `debug.log` will report the
+key as defined in multiple files. That is expected for an override.
+
+### Example verification (war names, 7 Dec 2026)
+New campaign as France: declare, hover the war icon ("The 1st War..."), end, clear the truce,
+declare again ("The 2nd War..."), start a No Casus Belli war on `c:ARA` (name unchanged), quit,
+then search both logs for the key and file name.
 
 ## Safety
 - Ask before publishing or uploading the mod, deleting files, or changing the architecture.

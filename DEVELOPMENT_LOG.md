@@ -19,7 +19,7 @@ Review a week of usage before adding any more tooling.
    approval. Simple low-risk changes are now never delegated (CLAUDE.md).
    Verified in the same test: Unconditional Surrender is blocked in a Hundred Years' War war.
    This is the mod's intended behaviour (`blocks_unconditional_surrender`), not a bug.
-   Next priority: development efficiency.
+   Next priority: development efficiency. First step done: "Testing reference" in CLAUDE.md.
    Found: agent shells did not have git on PATH and the reviewer believed there was no repository,
    probably because the app was started before Git was installed. Restart the app.
 1. Decide whether the French white peace in war 1 stays as is (recommended) or does more.
