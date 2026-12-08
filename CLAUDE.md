@@ -32,6 +32,10 @@ Classify every change before starting it and state the level in one line.
 
 If a task is high-risk, that rule applies however small the change is.
 
+**Simple, low-risk changes are never delegated.** This covers a few lines in one or two files with a
+known fix, including a new localization override. The lead makes it, checks it and says no agent was
+used. Delegation is for medium and complex work only (a two-line trial cost about 63,000 tokens).
+
 ## Models
 Set `model` on the Agent call when the default (sonnet) is not right.
 - `haiku`: lookups, documentation, simple mechanical edits.
