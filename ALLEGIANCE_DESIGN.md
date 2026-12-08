@@ -23,6 +23,33 @@ Path shorthand: **[V]** = `C:\Program Files (x86)\Steam\steamapps\common\Europa 
 
 ---
 
+## Provisional — Recognition and Enforcement of Forfeiture
+
+*Provisional (draft of 8 December 2026). Hypotheses under investigation, not agreed principles and not mechanics. Nothing in the Working Principles or sections 1–12 is changed by this section. Supporting evidence and its confidence ratings are in the separate evidence table; most of it is encyclopaedia-level and needs checking against scholarship before use in event text.*
+
+A forfeiture judgment and a forfeiture that holds are different things. The cases reviewed suggest the result depended on who recognised the judgment and who could enforce it. Three hypotheses to test, none yet shown to matter independently of the others:
+
+- **H1. Enforcement capacity.** A forfeiture tended to hold where the claimant could bring force to the holding (Philip II in Normandy, 1202–04; Frederick I against Henry the Lion, 1180–82). Where he could not, it was only partly enforced: Philip VI's 1337 confiscation of Gascony yielded a few towns (Saint-Macaire and Blaye, 1338) but did not remove English control of the duchy.
+- **H2. Beneficiaries.** A judgment that gave the holding, or shares of it, to identifiable parties gave them a stake in enforcing it (Henry the Lion's lands went to Cologne, Anhalt and the Wittelsbachs). The Arthur and Lusignan case in 1202 is a candidate but needs closer scrutiny.
+- **H3. Local political support.** Where local lords preferred the accused, enforcement met resistance (Gascon lords such as Albret in 1339; Breton barons in 1379). Where they deserted him, it succeeded (Henry the Lion's vassals, 1181–82).
+
+**Possible outcomes (a way to avoid a binary forfeited / not forfeited state):**
+- **Enforced:** the claimant establishes effective control.
+- **Contested:** forfeiture is declared, but the accused keeps some or all of the holding.
+- **Reversed:** later political or military developments overturn the settlement.
+
+Forfeiture need not be all-or-nothing. A claimant might seize several towns, lose the countryside, retain a legal claim, or eventually settle by negotiation. This may be especially useful for Aquitaine.
+
+**Cautions.**
+- Henry the Lion lost most of his territory but kept the Brunswick area, so even a strongly enforced forfeiture was not total.
+- Charles V's 1378 move on Brittany was an attempted annexation, not clearly a formal judicial forfeiture. John IV's restoration shows political resistance could undo it, but it should not be used as a straightforward reversal of a judgment without further evidence.
+- Norgate argues that the 1202 condemnation of John by the court of France is fictitious, so the case should be described as a summons, refusal and declaration of breach.
+- The three factors usually acted together.
+
+**Open questions:** English examples before 1337 (Robert of Bellême, 1102, unverified); whether the accused's absence from court affected recognition; Holy Roman Empire cases beyond Henry the Lion.
+
+---
+
 ## 1. Design principle
 
 A vassal's allegiance was a political relationship. It could be renegotiated, but changing it was a serious legal, dynastic and military act. The mod should therefore never treat defection as a button that either works or is disabled. Each change of allegiance should come from a cause, go through a negotiation that the liege might discover, and have consequences the liege chooses. The Hundred Years' War is the first test case, but the rules must also hold for the Empire, Scotland, Iberia, Italy and the rest of Europe. Historical accuracy here means the right causes and the right kinds of outcome. It does not mean the historical result is inevitable.
