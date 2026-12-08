@@ -83,9 +83,9 @@ Only verified commands belong here.
 effect fao_hyw_init = yes
 effect c:ENG = { declare_war_with_cb = { target = c:FRA type = casus_belli:cb_hundred_years_war } }
 effect c:FRA = { random_current_war = { save_scope_as = w } white_peace = scope:w }
-effect c:ENG = { remove_truce_with = c:FRA }
+effect c:ENG = { remove_truce_with = c:FRA declare_war_with_cb = { target = c:FRA type = casus_belli:cb_hundred_years_war } }
 ```
-In order: set up the mod's war state, declare, end the war, clear the truce before declaring again.
+In order: set up the mod's war state, declare, end the war, then clear the truce and declare again.
 
 - The end command picks a random French war: use it only while France has one war.
 - It is a console white peace, so none of the mod's victory results are applied.
