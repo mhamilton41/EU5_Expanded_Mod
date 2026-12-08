@@ -6,6 +6,23 @@ Path shorthand: **[V]** = `C:\Program Files (x86)\Steam\steamapps\common\Europa 
 
 ---
 
+## Working Principles — Allegiance, Breach and Forfeiture
+
+*Agreed historical design principles (7 December 2026), not a finalized implementation specification.*
+
+1. **Fief-specific obligations.** Allegiance and its obligations attach to a particular title or holding and its overlord, not automatically to an entire country.
+2. **Ruler's conduct.** Actions taken anywhere can breach obligations attached to a fief, but only when they violate duties actually owed for that fief.
+3. **Holding-specific accusations.** An accusation of disloyalty must identify the holding, the duty allegedly violated, and the act constituting the breach. Forfeiture applies to the accused holding, not automatically to the ruler's other possessions. Multiple holdings can be accused separately.
+4. **Contested legitimacy.** An accusation can be technically arguable but made in bad faith or as a political pretext. The accused and third parties may accept or reject its legitimacy.
+5. **Judgment and enforcement.** Distinguish the alleged breach, who has jurisdiction to judge it, who accepts the verdict, and who has the power to enforce it.
+6. **No automatic breach.** War with a third party is not automatically disloyalty. It depends on the obligations owed, the third party's relationship with the overlord, and any applicable treaties.
+
+**Current EU5 implementation constraint**
+- Aquitaine already exists as a separate country sharing England's ruler, so it is compatible with this model.
+- Ponthieu is currently owned directly by England and cannot yet represent separate fief-specific obligations.
+
+---
+
 ## 1. Design principle
 
 A vassal's allegiance was a political relationship. It could be renegotiated, but changing it was a serious legal, dynastic and military act. The mod should therefore never treat defection as a button that either works or is disabled. Each change of allegiance should come from a cause, go through a negotiation that the liege might discover, and have consequences the liege chooses. The Hundred Years' War is the first test case, but the rules must also hold for the Empire, Scotland, Iberia, Italy and the rest of Europe. Historical accuracy here means the right causes and the right kinds of outcome. It does not mean the historical result is inevitable.
