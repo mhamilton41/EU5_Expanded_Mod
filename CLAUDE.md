@@ -40,8 +40,9 @@ State the level in one line.
 - Design is a discussion between the user and the lead, one scoped question at a time with a short
   answer, kept separate from implementation. No agents for design. Use Opus only when the user
   agrees a question is hard enough.
-- Give each task a usage budget. If a simple question is heading into tens of thousands of tokens,
-  stop and narrow it.
+- Settle the historical principles with the user before proposing implementation details.
+- Usage budgets are real limits. If a task expands beyond its scope (a simple question heading into
+  tens of thousands of tokens), stop, explain why and ask to narrow it.
 
 - A reviewer is required for developer work, and for any change to war, truce, territory or subject
   effects, saved variables or vanilla copies. Never merge unreviewed developer changes.
