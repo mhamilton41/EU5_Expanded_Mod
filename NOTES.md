@@ -47,9 +47,9 @@ No surrender or negotiated peace. A war ends by script at 99.5 war score, checke
 - Treaty: France takes Aquitaine and English land in France (Channel Islands stay English) and
   English subjects there; English cores in France removed; England gets a 20-year homage
   modifier; English overlordship of Scotland ends. 240-month truce. Only England restarts.
-- 24 months before the truce ends England courts Brittany, Flanders or Navarre, or sails alone.
-  France may pay to keep the partner loyal. 12 months before, the partner decides: Brittany or
-  Flanders 65% (35% if France paid), Navarre 45% (20%).
+- 24 months before the truce ends England courts Brittany or Flanders, or sails alone.
+  France may pay to keep the partner loyal. 12 months before, the partner decides: 65% yes
+  (35% if France paid).
 - Revenge war: a French win is total victory; an English win returns the forfeited land and
   cores, then applies the 1360 treaty (war 2 follows).
 

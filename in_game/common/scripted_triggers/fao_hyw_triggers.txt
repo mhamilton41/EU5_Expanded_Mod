@@ -35,7 +35,5 @@ fao_hyw_can_court = {
 fao_hyw_partner_available = {
 	OR = {
 		AND = { global_var:fao_hyw_partner = 1 fao_hyw_can_court = { tag = BRI } }
-		AND = { global_var:fao_hyw_partner = 2 fao_hyw_can_court = { tag = FLA } }
-		AND = { global_var:fao_hyw_partner = 3 fao_hyw_can_court = { tag = NAV } }
-	}
+		AND = { global_var:fao_hyw_partner = 2 fao_hyw_can_court = { tag = FLA } }	}
 }

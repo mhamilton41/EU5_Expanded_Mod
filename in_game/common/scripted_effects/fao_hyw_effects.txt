@@ -10,7 +10,7 @@
 #   fao_hyw_watching     exists while the daily war score check is scheduled
 # Alternate history, after a French win in war 1:
 #   fao_hyw_alt          exists until the next war is decided; only England may start it
-#   fao_hyw_partner      England's chosen way in: 1 Brittany, 2 Flanders, 3 Navarre
+#   fao_hyw_partner      England's chosen way in: 1 Brittany, 2 Flanders
 #   fao_hyw_bribed       France paid to keep the partner loyal
 #   fao_hyw_rolled       the partner has given its answer
 #   fao_hyw_pact         the partner said yes and has yet to join the war
@@ -928,26 +928,11 @@ fao_hyw_alt_monthly = {
 	}
 }
 
-# Navarre (partner 3) is harder to win than Brittany or Flanders
 fao_hyw_roll_pact = {
 	set_global_variable = fao_hyw_rolled
 	if = {
 		limit = { NOT = { fao_hyw_partner_available = yes } }
 		fao_hyw_pact_fails = yes
-	}
-	else_if = {
-		limit = { global_var:fao_hyw_partner = 3 has_global_variable = fao_hyw_bribed }
-		random_list = {
-			20 = { fao_hyw_pact_succeeds = yes }
-			80 = { fao_hyw_pact_fails = yes }
-		}
-	}
-	else_if = {
-		limit = { global_var:fao_hyw_partner = 3 }
-		random_list = {
-			45 = { fao_hyw_pact_succeeds = yes }
-			55 = { fao_hyw_pact_fails = yes }
-		}
 	}
 	else_if = {
 		limit = { has_global_variable = fao_hyw_bribed }
@@ -970,12 +955,8 @@ fao_hyw_pact_succeeds = {
 		limit = { global_var:fao_hyw_partner = 1 }
 		fao_hyw_win_partner = { tag = BRI }
 	}
-	else_if = {
-		limit = { global_var:fao_hyw_partner = 2 }
-		fao_hyw_win_partner = { tag = FLA }
-	}
 	else = {
-		fao_hyw_win_partner = { tag = NAV }
+		fao_hyw_win_partner = { tag = FLA }
 	}
 	fao_audit_realms = yes
 	c:ENG = { trigger_event_non_silently = fao_hyw.10 }
@@ -1015,12 +996,8 @@ fao_hyw_partner_joins = {
 				limit = { global_var:fao_hyw_partner = 1 }
 				fao_hyw_join_alt_war = { tag = BRI }
 			}
-			else_if = {
-				limit = { global_var:fao_hyw_partner = 2 }
-				fao_hyw_join_alt_war = { tag = FLA }
-			}
 			else = {
-				fao_hyw_join_alt_war = { tag = NAV }
+				fao_hyw_join_alt_war = { tag = FLA }
 			}
 			remove_global_variable = fao_hyw_pact
 		}

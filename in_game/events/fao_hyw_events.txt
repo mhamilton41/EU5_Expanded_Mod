@@ -158,17 +158,6 @@ fao_hyw.8 = {
 		c:FRA = { trigger_event_non_silently = fao_hyw.9 }
 	}
 	option = {
-		name = fao_hyw.8.c
-		trigger = {
-			fao_hyw_can_court = { tag = NAV }
-			gold >= { value = monthly_income_trade_and_tax multiply = 6 }
-		}
-		ai_chance = { base = 10 }
-		add_gold = { value = monthly_income_trade_and_tax multiply = -6 }
-		set_global_variable = { name = fao_hyw_partner value = 3 }
-		c:FRA = { trigger_event_non_silently = fao_hyw.9 }
-	}
-	option = {
 		name = fao_hyw.8.d
 		ai_chance = { base = 5 }
 	}
@@ -188,12 +177,7 @@ fao_hyw.9 = {
 			triggered_desc = {
 				trigger = { global_var:fao_hyw_partner = 2 }
 				desc = fao_hyw.9.desc_fla
-			}
-			triggered_desc = {
-				trigger = { global_var:fao_hyw_partner = 3 }
-				desc = fao_hyw.9.desc_nav
-			}
-		}
+			}		}
 	}
 	outcome = neutral
 	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
@@ -224,12 +208,7 @@ fao_hyw.10 = {
 			triggered_desc = {
 				trigger = { global_var:fao_hyw_partner = 2 }
 				desc = fao_hyw.10.desc_fla
-			}
-			triggered_desc = {
-				trigger = { global_var:fao_hyw_partner = 3 }
-				desc = fao_hyw.10.desc_nav
-			}
-		}
+			}		}
 	}
 	outcome = neutral
 	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
@@ -252,12 +231,7 @@ fao_hyw.11 = {
 			triggered_desc = {
 				trigger = { global_var:fao_hyw_partner = 2 }
 				desc = fao_hyw.11.desc_fla
-			}
-			triggered_desc = {
-				trigger = { global_var:fao_hyw_partner = 3 }
-				desc = fao_hyw.11.desc_nav
-			}
-		}
+			}		}
 	}
 	outcome = neutral
 	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
