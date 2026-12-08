@@ -1,0 +1,18 @@
+﻿# Scope: war
+fao_is_hyw_war = {
+	casus_belli ?= {
+		OR = {
+			this = casus_belli:cb_hundred_years_war
+			this = casus_belli:cb_hundred_years_war_fra
+		}
+	}
+	OR = {
+		AND = { attacker_leader = c:ENG defender_leader = c:FRA }
+		AND = { attacker_leader = c:FRA defender_leader = c:ENG }
+	}
+}
+
+# Scope: c:FRA
+fao_hyw_at_war = {
+	any_current_war = { fao_is_hyw_war = yes }
+}

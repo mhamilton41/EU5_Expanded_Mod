@@ -1,0 +1,98 @@
+# French Administrative Overhaul - v0.5.0 notes
+
+Built against EU5 1.4.9. Needs a new campaign.
+The full development log, including test details, is in DEVELOPMENT_LOG.md.
+
+## What it does
+
+### Administration map mode
+Layers are worked out from the current situation. Search for it in the map mode picker; it is
+not in the Government list.
+
+| Layer | Rule | Colour |
+|---|---|---|
+| 1 Direct control | crown-owned, within 110 map units (about 180 km) of the capital | royal blue |
+| 2 Local administration | other crown-owned land; English crown land outside Great Britain | light blue |
+| 3 Semi-autonomous region | direct appanage, fiefdom, dominion or Aquitaine homage | teal |
+| 4 Autonomous region | vassals and everyone further down | gold |
+| 5 Military control | integration level "conquered" | orange |
+
+French crown land in layer 2 has -10% max control. There are no other control penalties.
+
+### Aquitaine
+Starts as a French fief in union with England. Homage ends when the Hundred Years' War is
+active or France and England are at war.
+
+### Subjects
+- -50 loyalty for a direct French subject in a union with England or with a country outside the war.
+- Involved subjects cannot declare independence or use an independence movement during the war.
+- Subjects of England, France and past participants fall under the 160% strength rule
+  before and after the war.
+- Scripted event wars are not covered.
+
+### Phased Hundred Years' War
+No surrender or negotiated peace. A war ends by script at 99.5 war score, checked daily.
+
+| War | Historical winner | Result when they win | Truce (months) |
+|---|---|---|---|
+| 1 | England | greater Aquitaine and Calais | 108 |
+| 2 | France | Aquitaine cut to the Gascon coast | 120 |
+| 3 | England | the north and Paris; Burgundy allied | 60 |
+| 4 | France | total French victory | none |
+
+- The same side winning two wars in a row wins everything.
+- So the only white peace is a French win in war 1 (60-month truce, then England declares
+  again). A second French win is then a total French victory.
+- A total victory has no pop-up of the mod's own.
+
+## Tested in game
+- Aquitaine setup: overlordship, union, label, Political map stripes.
+- Loyalty penalty (Aquitaine, Mortain).
+- Daily war score check; wars 1 to 3 resolve and advance; war 4 French victory.
+- French white peace in war 1.
+- Map mode colours (before the five-layer rewrite).
+
+## Not yet tested in game
+- Text and layout of the treaty pop-ups, especially war 3.
+- Contested-country stripes after wars 1 to 4, and Terrain map mode stripes.
+- Independence war button and independence movement screen (triggers checked only).
+- The 160% strength rule for English subjects.
+- Five-layer administration rules.
+- Unconditional Surrender button being blocked.
+- English total victory.
+
+## Known cosmetic issues
+- War names read "Nth Phase of the Hundred Years War" and count wars, not the mod's phases
+  (war 4 is the mod's phase 3). Extra England-France wars push the number up. Key:
+  HUNDRED_YEARS_WAR_NAME.
+- "England has won!" can show on a French result. It is the game's WAR_WON_OTHER_COUNTRY
+  message, shared by all wars, so changing it would affect every war.
+
+## Open design points
+- Whether the French white peace in war 1 should do more.
+- Dominions are in layer 3.
+- Starting values, land lists and truce lengths are first proposals (fao_hyw_effects.txt).
+- Imperial Flanders is not separated from Crown Flanders.
+
+## After a game patch
+These are full copies of vanilla files under in_game. Compare each original's hash with the
+1.4.9 value; if it differs, rebuild the copy and re-apply the mod's changes.
+
+| File | SHA256 of vanilla original (first 16) |
+|---|---|
+| gfx/map/map_modes/map_modes.txt | BE150357FB1DACDB |
+| common/casus_belli/independence.txt | EE70620AE357B015 |
+| common/casus_belli/resist_annexation.txt | 2889CD9FD0AD9667 |
+| common/casus_belli/hundred_years_war.txt | F32F6C72E127D441 |
+| common/international_organizations/independence_movement.txt | 5E1A7085DDF95C04 |
+| common/situations/hundred_years_war.txt | C4B8528F292F0C9B |
+| common/peace_treaties/claim_french_throne.txt | 937C7B4D245DF597 |
+| common/generic_actions/hundred_years_war.txt | F30739C6C490ED45 |
+
+Hash command (run in the game's `game\in_game` folder):
+
+```powershell
+Get-FileHash common\situations\hundred_years_war.txt
+```
+
+Edit script files with the game closed (editing while it ran was followed by a crash).

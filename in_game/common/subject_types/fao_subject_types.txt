@@ -1,0 +1,43 @@
+﻿# Feudal homage to France for a fief that is in personal union with another crown.
+# No payments and no war duties in either direction. Only created by script.
+fao_french_fief_union = {
+	color = fao_vassal_of_france
+	level = 1
+	annullment_favours_required = 100
+
+	can_be_annexed = no
+	annexation_speed = 0
+	annexation_min_years_before = 100
+	annexation_min_opinion = 200
+	annexation_stall_opinion = 200
+	minimum_opinion_for_offer = 200
+
+	join_offensive_wars_always = { always = no }
+	join_offensive_wars_auto_call = { always = no }
+	join_offensive_wars_can_call = { always = no }
+	join_defensive_wars_always = { always = no }
+	join_defensive_wars_auto_call = { always = no }
+	join_defensive_wars_can_call = { always = no }
+	allow_declaring_wars = { always = no }
+
+	has_overlords_ruler = no
+	has_overlords_religion = no
+	has_limited_diplomacy = yes
+	can_change_rank = no
+	can_change_heir_selection = no
+	subject_can_cancel = no
+	overlord_can_cancel = no
+	annulled_by_peace_treaty = no
+	can_be_force_broken_in_peace_treaty = no
+	will_join_independence_wars = no
+	fleet_basing_rights = no
+	food_access = no
+
+	strength_vs_overlord = 0
+	diplomatic_capacity_cost_scale = 0
+	great_power_score_transfer = 0
+
+	creation_visible = { always = no }
+	visible_through_diplomacy = { always = no }
+	visible_through_treaty = { always = no }
+}

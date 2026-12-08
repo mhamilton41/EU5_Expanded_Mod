@@ -1,0 +1,49 @@
+﻿colors = {
+	# Aquitaine stripes: dark band = French vassal, light band = English vassal
+	fao_vassal_of_france = hsv360 { 232 68 70 }
+	fao_vassal_of_england = hsv360 { 0 68 98 }
+	# Administration map mode. Names are historical: layer 1 uses fao_admin_5 ... layer 5 uses fao_admin_1
+	fao_admin_5 = hsv360 { 232 82 62 }
+	fao_admin_4 = hsv360 { 208 72 80 }
+	fao_admin_3 = hsv360 { 165 60 70 }
+	fao_admin_2 = hsv360 { 48 75 88 }
+	fao_admin_1 = hsv360 { 20 75 82 }
+	fao_map_none = hsv360 { 0 0 32 }
+	# Original country colours, restored when a fief stops being contested
+	fao_orig_ALE = rgb { 162 116 225 }
+	fao_orig_AMG = rgb { 187 206 247 }
+	fao_orig_ANG = rgb { 156 65 224 }
+	fao_orig_ANJ = rgb { 197 50 53 }
+	fao_orig_ARS = rgb { 227 136 216 }
+	fao_orig_AST = rgb { 253 243 111 }
+	fao_orig_AUM = rgb { 152 152 152 }
+	fao_orig_AUX = rgb { 102 116 205 }
+	fao_orig_BAR = rgb { 178 163 143 }
+	fao_orig_BGN = rgb { 185 60 165 }
+	fao_orig_BLS = rgb { 16 41 202 }
+	fao_orig_BRR = rgb { 251 212 72 }
+	fao_orig_CLT = rgb { 56 215 2 }
+	fao_orig_COM = rgb { 231 66 66 }
+	fao_orig_DRE = rgb { 254 229 110 }
+	fao_orig_ETA = rgb { 213 65 65 }
+	fao_orig_FOI = rgb { 105 106 182 }
+	fao_orig_FRZ = rgb { 211 150 35 }
+	fao_orig_IJO = rgb { 235 210 49 }
+	fao_orig_MDM = rgb { 188 46 46 }
+	fao_orig_MON = rgb { 219 44 44 }
+	fao_orig_MRC = rgb { 12 241 122 }
+	fao_orig_MRT = rgb { 110 41 250 }
+	fao_orig_NAM = rgb { 193 185 95 }
+	fao_orig_NEV = rgb { 195 104 228 }
+	fao_orig_PER = rgb { 230 66 66 }
+	fao_orig_PRC = rgb { 83 164 130 }
+	fao_orig_RCC = rgb { 87 13 135 }
+	fao_orig_RET = rgb { 166 223 215 }
+	fao_orig_ROU = rgb { 94 132 244 }
+	fao_orig_SAN = rgb { 204 116 245 }
+	fao_orig_STP = rgb { 133 95 185 }
+	fao_orig_TON = rgb { 252 242 107 }
+	fao_orig_VDM = rgb { 216 38 38 }
+	fao_orig_VLN = rgb { 107 142 246 }
+	fao_orig_VNT = rgb { 211 21 22 }
+}

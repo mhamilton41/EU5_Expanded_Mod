@@ -1,0 +1,24 @@
+﻿# Required by the Hundred Years' War casus belli and never allowed, so no negotiated peace
+# is possible. The war is ended by script at 100% war score (fao_hyw_check_war_score).
+fao_hyw_fought_to_the_end = {
+	cost = { value = 100 }
+
+	potential = {
+		scope:war = {
+			casus_belli ?= {
+				OR = {
+					this = casus_belli:cb_hundred_years_war
+					this = casus_belli:cb_hundred_years_war_fra
+				}
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			text = fao_hyw_no_surrender_tt
+			always = no
+		}
+	}
+	effect = { }
+	ai_desire = { value = 0 }
+}

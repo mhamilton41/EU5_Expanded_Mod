@@ -1,0 +1,106 @@
+﻿namespace = fao_hyw
+
+fao_hyw.1 = {
+	type = country_event
+	category = situation_event
+	title = fao_hyw.1.title
+	desc = fao_hyw.1.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = ENG
+			tag = FRA
+			is_subject_of = c:ENG
+			is_subject_of = c:FRA
+		}
+	}
+	option = {
+		name = fao_hyw.1.a
+	}
+}
+
+fao_hyw.2 = {
+	type = country_event
+	category = situation_event
+	title = fao_hyw.2.title
+	desc = fao_hyw.2.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = ENG
+			tag = FRA
+			is_subject_of = c:ENG
+			is_subject_of = c:FRA
+		}
+	}
+	option = {
+		name = fao_hyw.2.a
+	}
+}
+
+fao_hyw.3 = {
+	type = country_event
+	category = situation_event
+	title = fao_hyw.3.title
+	desc = fao_hyw.3.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = ENG
+			tag = FRA
+			is_subject_of = c:ENG
+			is_subject_of = c:FRA
+		}
+	}
+	option = {
+		name = fao_hyw.3.a
+	}
+}
+
+fao_hyw.4 = {
+	type = country_event
+	category = situation_event
+	title = fao_hyw.4.title
+	desc = fao_hyw.4.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = ENG
+			tag = FRA
+			is_subject_of = c:ENG
+			is_subject_of = c:FRA
+		}
+	}
+	option = {
+		name = fao_hyw.4.a
+	}
+}
+
+fao_hyw.6 = {
+	type = country_event
+	category = situation_event
+	title = fao_hyw.6.title
+	desc = fao_hyw.6.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = ENG
+			tag = FRA
+			is_subject_of = c:ENG
+			is_subject_of = c:FRA
+		}
+	}
+	option = {
+		name = fao_hyw.6.a
+	}
+}

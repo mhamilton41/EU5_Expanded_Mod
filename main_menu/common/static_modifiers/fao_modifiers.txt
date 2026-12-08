@@ -1,0 +1,101 @@
+﻿# fao_rel_* and fao_tier_* are labels only. fao_weak_control_* carry the zone effects.
+fao_rel_royal_domain = {
+	game_data = {
+		category = location
+	}
+}
+
+fao_rel_appanage = {
+	game_data = {
+		category = location
+	}
+}
+
+fao_rel_autonomous_duchy = {
+	game_data = {
+		category = location
+	}
+}
+
+fao_rel_autonomous_county = {
+	game_data = {
+		category = location
+	}
+}
+
+fao_rel_vassal = {
+	game_data = {
+		category = location
+	}
+}
+
+fao_rel_foreign_fief = {
+	game_data = {
+		category = location
+	}
+}
+
+fao_rel_outside = {
+	game_data = {
+		category = location
+	}
+}
+
+fao_tier_1 = {
+	game_data = {
+		category = location
+	}
+}
+
+fao_tier_2 = {
+	game_data = {
+		category = location
+	}
+}
+
+fao_tier_3 = {
+	game_data = {
+		category = location
+	}
+}
+
+fao_tier_4 = {
+	game_data = {
+		category = location
+	}
+}
+
+fao_tier_5 = {
+	game_data = {
+		category = location
+	}
+}
+
+# A French subject sharing a crown with a foreign union
+fao_foreign_union_loyalty = {
+	game_data = { category = country }
+	loyalty_to_overlord = -50
+}
+
+# Only fao_weak_control_2 is applied now (French crown land in layer 2); 1 and 3 are removed on refresh
+fao_weak_control_1 = {
+	game_data = {
+		category = location
+	}
+	local_max_control = -0.20
+}
+
+fao_weak_control_2 = {
+	game_data = {
+		category = location
+	}
+	local_max_control = -0.10
+}
+
+fao_weak_control_3 = {
+	game_data = {
+		category = location
+	}
+	local_max_control = -0.05
+}
+
