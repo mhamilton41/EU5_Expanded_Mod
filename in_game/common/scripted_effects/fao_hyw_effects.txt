@@ -14,6 +14,7 @@
 #   fao_hyw_bribed       France paid to keep the partner loyal
 #   fao_hyw_rolled       the partner has given its answer
 #   fao_hyw_pact         the partner said yes and has yet to join the war
+#   fao_hyw_pact_held    Flanders counted as aligned because England already held it
 # Location variable:
 #   fao_hyw_forfeited    taken from England or Aquitaine by that treaty
 
@@ -908,6 +909,10 @@ fao_hyw_clear_alt = {
 		limit = { has_global_variable = fao_hyw_pact }
 		remove_global_variable = fao_hyw_pact
 	}
+	if = {
+		limit = { has_global_variable = fao_hyw_pact_held }
+		remove_global_variable = fao_hyw_pact_held
+	}
 	remove_global_variable = fao_hyw_alt
 }
 
@@ -931,6 +936,11 @@ fao_hyw_alt_monthly = {
 fao_hyw_roll_pact = {
 	set_global_variable = fao_hyw_rolled
 	if = {
+		# England has come to hold Flanders since paying for it
+		limit = { global_var:fao_hyw_partner = 2 fao_hyw_flanders_english = yes }
+		fao_hyw_flanders_aligned = yes
+	}
+	else_if = {
 		limit = { NOT = { fao_hyw_partner_available = yes } }
 		fao_hyw_pact_fails = yes
 	}
@@ -959,6 +969,15 @@ fao_hyw_pact_succeeds = {
 		fao_hyw_win_partner = { tag = FLA }
 	}
 	fao_audit_realms = yes
+	c:ENG = { trigger_event_non_silently = fao_hyw.10 }
+	c:FRA = { trigger_event_non_silently = fao_hyw.10 }
+}
+
+# Flanders is already England's: settled with no roll, alliance or change of overlord
+fao_hyw_flanders_aligned = {
+	set_global_variable = fao_hyw_rolled
+	set_global_variable = fao_hyw_pact
+	set_global_variable = fao_hyw_pact_held
 	c:ENG = { trigger_event_non_silently = fao_hyw.10 }
 	c:FRA = { trigger_event_non_silently = fao_hyw.10 }
 }
@@ -1004,12 +1023,17 @@ fao_hyw_partner_joins = {
 	}
 }
 
+# An independent partner joins. So does a Flanders held by England that was not called with it.
+# A Flanders that was only aligned because England held it stays out once England has lost it.
 fao_hyw_join_alt_war = {
 	if = {
 		limit = {
 			country_exists = c:$tag$
 			c:$tag$ = {
-				is_subject = no
+				OR = {
+					AND = { is_subject = no NOT = { has_global_variable = fao_hyw_pact_held } }
+					AND = { tag = FLA is_subject_or_below_of = c:ENG }
+				}
 				NOT = { any_current_war = { this = scope:fao_alt_war } }
 			}
 		}

@@ -31,6 +31,12 @@ fao_hyw_can_court = {
 	}
 }
 
+# Flanders is already held by England, directly or further down: aligned without any pact
+fao_hyw_flanders_english = {
+	country_exists = c:FLA
+	c:FLA = { is_subject_or_below_of = c:ENG }
+}
+
 # The partner England chose is still there to be won
 fao_hyw_partner_available = {
 	OR = {
