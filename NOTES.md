@@ -50,6 +50,8 @@ No surrender or negotiated peace. A war ends by script at 99.5 war score, checke
 - Loyalty penalty (Aquitaine, Mortain).
 - Daily war score check; wars 1 to 3 resolve and advance; war 4 French victory.
 - French white peace in war 1.
+- Unconditional Surrender is blocked in a Hundred Years' War war.
+- War names: 1st and 2nd War; other war names unchanged.
 - Map mode colours (before the five-layer rewrite).
 
 ## Not yet tested in game
@@ -58,15 +60,14 @@ No surrender or negotiated peace. A war ends by script at 99.5 war score, checke
 - Independence war button and independence movement screen (triggers checked only).
 - The 160% strength rule for English subjects.
 - Five-layer administration rules.
-- Unconditional Surrender button being blocked.
 - English total victory.
 
 ## Known cosmetic issues
-- War names are overridden to "Nth War of the Hundred Years War" (NOT yet tested in game), in
+- War names are overridden to "Nth War of the Hundred Years War" (tested in game), in
   main_menu/localization/english/replace/fao_war_names_l_english.yml. The number counts every war
-  under this name, so extra England-France wars push it up. The `replace` folder is inferred from
-  the game executable, not documented: if names still say "Phase", check that first. After a
-  patch, confirm HUNDRED_YEARS_WAR_NAME still exists with the same placeholders.
+  under this name, so extra England-France wars push it up. debug.log notes the key as "defined in
+  multiple files"; that is expected for an override. After a patch, confirm HUNDRED_YEARS_WAR_NAME
+  still exists with the same placeholders.
 - "England has won!" can show on a French result. It is the game's WAR_WON_OTHER_COUNTRY
   message, shared by all wars, so changing it would affect every war.
 

@@ -14,8 +14,9 @@ mod is a local repository (no remote). Tasks are classed simple, medium, complex
 Review a week of usage before adding any more tooling.
 
 **Outstanding tasks**
-0. Workflow trial done: war-name override on branch `task/war-names`, reviewer approved, awaiting
-   the user's OK to merge. In-game test still needed (war name, no duplicate-key line in error.log).
+0. Workflow trial done: war-name override on branch `task/war-names`, reviewer approved and passed
+   the in-game test on 7 Dec 2026 (new 1337 campaign as France). Awaiting the user's OK to merge.
+   Simple low-risk changes are now never delegated (CLAUDE.md).
    Found: agent shells did not have git on PATH and the reviewer believed there was no repository,
    probably because the app was started before Git was installed. Restart the app.
 1. Decide whether the French white peace in war 1 stays as is (recommended) or does more.
