@@ -91,11 +91,13 @@ English subjecthood, independent Flanders and English-subject Flanders; re-test 
 - The fao_hyw.8 options recheck their conditions when chosen.
 - France is refunded (6 months of income at the time of the roll) if Flanders is English at the
   roll after France paid; fao_hyw.9 has its own text when England holds Flanders.
-- A French win in the revenge war breaks England's alliance with its chosen partner, and French
-  total victory leaves independent countries independent (was finding 4).
+- A French win in the revenge war breaks England's alliance with its chosen partner. French total
+  victory no longer makes independent contested or settled fiefs, such as a war partner, French
+  subjects; Normandy and Burgundy are still handled separately (was finding 4).
 - Subjects taken by the war 1 treaty return on an English revenge win (was part of finding 5).
 
-Minor review findings, not fixed (5 partly confirmed in game; the others not tested):
+Minor review findings, not fixed (old finding 5 was partly confirmed in game, which part is not
+recorded; the others not tested):
 1. A partner England has allied itself before the roll is reported as refusing.
 2. A player-controlled partner gets no choice.
 3. If England chooses late, France's payment can come after the roll and do nothing.
