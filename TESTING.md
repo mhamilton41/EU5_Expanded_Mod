@@ -11,6 +11,8 @@ effect c:ENG = { remove_truce_with = c:FRA declare_war_with_cb = { target = c:FR
 In order: set up the mod's war state, declare, end the war, clear the truce and declare again.
 
 - Enter one command at a time; a multi-line paste runs as one.
+- Computer-use typing of long strings goes through the clipboard and can paste old text. Type in
+  pieces of 15 characters or fewer, and click the input again after clicking elsewhere.
 - The end command picks a random French war: use it only while France has one war. It is a console
   white peace, so none of the mod's victory results apply.
 - Victory: `occupy_war_enemies` while playing the winner (`tag ENG` / `tag FRA`). `run_months N`

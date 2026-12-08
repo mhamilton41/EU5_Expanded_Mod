@@ -69,6 +69,7 @@ Open problems (found 7 Dec 2026):
 Review findings on the partner changes, not fixed:
 - The free Flanders option gives up the chance of Brittany; the AI picks it about half the time.
 - The free option does not recheck that Flanders is still English when chosen (one-line guard).
+  Seen in game: an open event kept offering it after Flanders was freed (not clicked).
 - English-held Brittany, or Flanders in union (not subject) with England, is not offered.
 - France is not refunded if Flanders turns English after France paid, and the fao_hyw.9 text then
   mentions gold with no payment option.
@@ -87,7 +88,8 @@ Minor review findings, not fixed (4 confirmed in game; 5 partly; the others not 
 Passed tests are listed in DEVELOPMENT_LOG.md.
 
 ## Not yet tested in game
-- Partner cost of 4 months; English-held Flanders (free option, joining, leaving).
+- English-held Flanders freed before the revenge war (should stay out); Flanders turning English
+  after England or France paid; AI choice between the partner options.
 - Revenge chain: Flanders as partner, a failed roll, a player England declaring by itself.
 - Contested-country stripes after wars 1, 2 and 4, and Terrain map mode stripes.
 - The 160% strength rule for English subjects.
