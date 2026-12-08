@@ -22,14 +22,23 @@ Review a week of usage before adding any more tooling.
    Next priority: development efficiency. First step done: "Testing reference" in CLAUDE.md.
    Found: agent shells did not have git on PATH and the reviewer believed there was no repository,
    probably because the app was started before Git was installed. Restart the app.
-1. Decide whether the French white peace in war 1 stays as is (recommended) or does more.
-2. In-game check of treaty pop-ups and contested stripes.
-3. In-game check of the greyed-out independence button.
-4. War-name rename: done on the branch (see 0).
+1. DECIDED (user, 7 Dec 2026): a French win in war 1 stays a white peace with a 60-month truce.
+2. Approved in-game playtest, run directly with no agents. Record any failure here before
+   investigating it; change gameplay scripts only for a genuine bug.
+   a. War 3 treaty pop-up, "The Dual Monarchy's Frontier" (event fao_hyw.4, option "So it is
+      agreed"): wording, option and information shown.
+   b. It appears at the right moment (after England wins war 3), and the land and subject changes
+      it describes have happened on the map.
+   c. Contested-country stripes mark the correct countries.
+   d. Independence button is greyed out when independence should be unavailable.
+3. After testing passes: make a release copy without `.claude/`, `CLAUDE.md`, `DEVELOPMENT_LOG.md`
+   and `.git/`, keeping all mod files and metadata. Don't upload until the user has reviewed it.
+4. No new features until the existing war has been tested.
+(War-name rename: merged, see 0.)
 
 **Known issues:** see "Known cosmetic issues" and "Not yet tested in game" in NOTES.md.
 
-**Next steps:** task 1, then a short playthrough covering tasks 2 and 3.
+**Next steps:** restart the app, open a new session and run task 2.
 
 ---
 
