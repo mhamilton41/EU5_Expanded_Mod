@@ -39,9 +39,16 @@ Review a week of usage before adding any more tooling.
 4. No new features until the existing war has been tested.
 (War-name rename: merged, see 0.)
 
-**Known issues:** see "Known cosmetic issues" and "Not yet tested in game" in NOTES.md.
+**In-game test, 7 Dec 2026 (`task/french-war1-treaty`, testing only, no script changes)**
+Task 2 (a-d) is done and passed (stripes note in NOTES.md). The war 1 treaty, the Brittany revenge
+chain and both revenge war results passed. Failures A-D are listed in NOTES.md. Not merged.
+Console shortcuts used: countdown set by hand, gold added for England, wars won with
+`occupy_war_enemies`. Enter console commands one at a time (a multi-line paste runs as one).
+Save games were copied to `save games backup 2026-12-07` beforehand.
 
-**Next steps:** in a new campaign, test the war 1 treaty chain (list in NOTES.md) and task 2.
+**Known issues:** see NOTES.md.
+
+**Next steps:** the user decides on failures A-D, then whether to merge.
 
 ---
 

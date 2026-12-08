@@ -53,7 +53,17 @@ No surrender or negotiated peace. A war ends by script at 99.5 war score, checke
 - Revenge war: a French win is total victory; an English win returns the forfeited land and
   cores, then applies the 1360 treaty (war 2 follows).
 
-Minor review findings, not fixed:
+Failures found in game (7 Dec 2026), not fixed:
+- A. England usually cannot afford a partner (12 months of trade and tax income): with 335 gold at
+  the 24-month event, only "sail alone" was offered.
+- B. Flanders was not offered even with enough gold: it had become an English subject (cause not
+  established), and `fao_hyw_can_court` excludes English subjects.
+- C. The war 1 treaty pop-up (fao_hyw.7) did not appear when the war ended (one run). It displays
+  correctly when fired from the console. Other treaty pop-ups appeared.
+- D. England is not Scotland's overlord at the start and the Balliol civil war carries on, so the
+  Scotland clause has little visible effect (the England-Scotland truce is added).
+
+Minor review findings, not fixed (4 confirmed in game; 5 partly; the others not tested):
 1. A partner England has allied itself before the roll is reported as refusing.
 2. A player-controlled partner gets no choice.
 3. If England chooses late, France's payment can come after the roll and do nothing.
@@ -72,16 +82,25 @@ Minor review findings, not fixed:
 - War names: 1st and 2nd War; other war names unchanged.
 - Map mode colours (before the five-layer rewrite).
 
+- War 1 French treaty: Aquitaine and Ponthieu to France, Jersey stays English, English cores in
+  France gone, homage modifier, England-Scotland truce, 240-month countdown, situation stays active.
+- Revenge chain with Brittany: 24-month event, French warning and payment, 12-month roll,
+  Brittany leaves France, allies England and joins the war England declares.
+- Revenge war: French win is total victory; English win returns land and cores, removes homage,
+  applies the 1360 treaty and moves to war 2.
+- War 3 pop-up "The Dual Monarchy's Frontier": text, option, timing, Paris, Normandy, Burgundy.
+- Contested stripes appear on English subjects once the treaty is torn up (plain English shade
+  during the truce). They are faint and the base colour looks more English than French.
+- A French subject's independence movement action is greyed out during the war (vanilla rules may
+  contribute).
+- error.log: no mod entries during these runs.
+
 ## Not yet tested in game
-- Text and layout of the treaty pop-ups, especially war 3.
-- Contested-country stripes after wars 1 to 4, and Terrain map mode stripes.
-- Independence war button and independence movement screen (triggers checked only).
+- Revenge chain: Flanders as partner, a failed roll, a player England declaring by itself.
+- Contested-country stripes after wars 1, 2 and 4, and Terrain map mode stripes.
 - The 160% strength rule for English subjects.
 - Five-layer administration rules.
 - English total victory.
-- The whole French war 1 treaty and revenge chain: land and subject transfer, Scotland, homage
-  modifier, situation staying active, events at 24 and 12 months, partner joining the war,
-  both revenge war results, error.log.
 
 ## Known cosmetic issues
 - War names are overridden to "Nth War of the Hundred Years War" (tested in game), in
