@@ -104,3 +104,164 @@ fao_hyw.6 = {
 		name = fao_hyw.6.a
 	}
 }
+
+# French victory in war 1
+fao_hyw.7 = {
+	type = country_event
+	category = situation_event
+	title = fao_hyw.7.title
+	desc = fao_hyw.7.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = ENG
+			tag = FRA
+			is_subject_of = c:ENG
+			is_subject_of = c:FRA
+		}
+	}
+	option = {
+		name = fao_hyw.7.a
+	}
+}
+
+# England chooses its way back into France
+fao_hyw.8 = {
+	type = country_event
+	category = situation_event
+	title = fao_hyw.8.title
+	desc = fao_hyw.8.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	option = {
+		name = fao_hyw.8.a
+		trigger = {
+			fao_hyw_can_court = { tag = BRI }
+			gold >= { value = monthly_income_trade_and_tax multiply = 12 }
+		}
+		ai_chance = { base = 45 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = -12 }
+		set_global_variable = { name = fao_hyw_partner value = 1 }
+		c:FRA = { trigger_event_non_silently = fao_hyw.9 }
+	}
+	option = {
+		name = fao_hyw.8.b
+		trigger = {
+			fao_hyw_can_court = { tag = FLA }
+			gold >= { value = monthly_income_trade_and_tax multiply = 12 }
+		}
+		ai_chance = { base = 45 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = -12 }
+		set_global_variable = { name = fao_hyw_partner value = 2 }
+		c:FRA = { trigger_event_non_silently = fao_hyw.9 }
+	}
+	option = {
+		name = fao_hyw.8.c
+		trigger = {
+			fao_hyw_can_court = { tag = NAV }
+			gold >= { value = monthly_income_trade_and_tax multiply = 6 }
+		}
+		ai_chance = { base = 10 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = -6 }
+		set_global_variable = { name = fao_hyw_partner value = 3 }
+		c:FRA = { trigger_event_non_silently = fao_hyw.9 }
+	}
+	option = {
+		name = fao_hyw.8.d
+		ai_chance = { base = 5 }
+	}
+}
+
+# France hears of it
+fao_hyw.9 = {
+	type = country_event
+	category = situation_event
+	title = fao_hyw.9.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { global_var:fao_hyw_partner = 1 }
+				desc = fao_hyw.9.desc_bri
+			}
+			triggered_desc = {
+				trigger = { global_var:fao_hyw_partner = 2 }
+				desc = fao_hyw.9.desc_fla
+			}
+			triggered_desc = {
+				trigger = { global_var:fao_hyw_partner = 3 }
+				desc = fao_hyw.9.desc_nav
+			}
+		}
+	}
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	option = {
+		name = fao_hyw.9.a
+		trigger = { gold >= { value = monthly_income_trade_and_tax multiply = 6 } }
+		ai_chance = { base = 50 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = -6 }
+		set_global_variable = fao_hyw_bribed
+	}
+	option = {
+		name = fao_hyw.9.b
+		ai_chance = { base = 50 }
+	}
+}
+
+# The partner sides with England
+fao_hyw.10 = {
+	type = country_event
+	category = situation_event
+	title = fao_hyw.10.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { global_var:fao_hyw_partner = 1 }
+				desc = fao_hyw.10.desc_bri
+			}
+			triggered_desc = {
+				trigger = { global_var:fao_hyw_partner = 2 }
+				desc = fao_hyw.10.desc_fla
+			}
+			triggered_desc = {
+				trigger = { global_var:fao_hyw_partner = 3 }
+				desc = fao_hyw.10.desc_nav
+			}
+		}
+	}
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	option = {
+		name = fao_hyw.10.a
+	}
+}
+
+# The partner stays out
+fao_hyw.11 = {
+	type = country_event
+	category = situation_event
+	title = fao_hyw.11.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { global_var:fao_hyw_partner = 1 }
+				desc = fao_hyw.11.desc_bri
+			}
+			triggered_desc = {
+				trigger = { global_var:fao_hyw_partner = 2 }
+				desc = fao_hyw.11.desc_fla
+			}
+			triggered_desc = {
+				trigger = { global_var:fao_hyw_partner = 3 }
+				desc = fao_hyw.11.desc_nav
+			}
+		}
+	}
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	option = {
+		name = fao_hyw.11.a
+	}
+}

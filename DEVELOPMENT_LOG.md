@@ -22,7 +22,10 @@ Review a week of usage before adding any more tooling.
    Next priority: development efficiency. First step done: "Testing reference" in CLAUDE.md.
    Found: agent shells did not have git on PATH and the reviewer believed there was no repository,
    probably because the app was started before Git was installed. Restart the app.
-1. DECIDED (user, 7 Dec 2026): a French win in war 1 stays a white peace with a 60-month truce.
+1. REPLACED (user, 7 Dec 2026): the war 1 white peace is dropped for a treaty favouring France, a
+   20-year truce and an England-only revenge chain (see NOTES.md). Built on
+   `task/french-war1-treaty`, reviewer approved, NOT tested in game, NOT merged. Test it on that
+   branch (it is checked out), then merge only with the user's approval.
 2. Approved in-game playtest, run directly with no agents. Record any failure here before
    investigating it; change gameplay scripts only for a genuine bug.
    a. War 3 treaty pop-up, "The Dual Monarchy's Frontier" (event fao_hyw.4, option "So it is
@@ -38,7 +41,7 @@ Review a week of usage before adding any more tooling.
 
 **Known issues:** see "Known cosmetic issues" and "Not yet tested in game" in NOTES.md.
 
-**Next steps:** restart the app, open a new session and run task 2.
+**Next steps:** in a new campaign, test the war 1 treaty chain (list in NOTES.md) and task 2.
 
 ---
 

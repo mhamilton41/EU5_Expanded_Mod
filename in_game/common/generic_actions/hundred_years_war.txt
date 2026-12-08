@@ -1044,6 +1044,14 @@ procure_core_claim = {	#Procure Core Claim
 			scope:actor = {
 				can_declare_war_on = root.owner
 			}
+			# FAO: after a French win in war 1, the French side gets no claim on England
+			NOT = {
+				AND = {
+					has_global_variable = fao_hyw_alt
+					owner = c:ENG
+					scope:actor = { OR = { this = c:FRA is_subject_or_below_of = c:FRA } }
+				}
+			}
 		}
 	}
 

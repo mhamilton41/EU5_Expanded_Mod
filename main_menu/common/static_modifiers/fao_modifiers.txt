@@ -77,6 +77,13 @@ fao_foreign_union_loyalty = {
 	loyalty_to_overlord = -50
 }
 
+# England after doing homage and renouncing the French throne
+fao_hyw_homage = {
+	game_data = { category = country }
+	monthly_prestige = -0.05
+	monthly_legitimacy = -0.05
+}
+
 # Only fao_weak_control_2 is applied now (French crown land in layer 2); 1 and 3 are removed on refresh
 fao_weak_control_1 = {
 	game_data = {

@@ -153,6 +153,8 @@
 				# give cb to france
 				20 = {
 					trigger = {
+						# FAO: only England may start the war after a French win in war 1
+						NOT = { has_global_variable = fao_hyw_alt }
 						c:FRA ?= {
 							NOT = {	has_casus_belli_on = c:ENG	}
 							NOT = {	has_truce_with = c:ENG	}
@@ -186,6 +188,8 @@
 				# attempt a war for france
 				20 = {
 					trigger = {
+						# FAO: only England may start the war after a French win in war 1
+						NOT = { has_global_variable = fao_hyw_alt }
 						c:FRA ?= {
 							has_casus_belli_on = c:ENG
 							NOT = {	has_truce_with = c:ENG	}

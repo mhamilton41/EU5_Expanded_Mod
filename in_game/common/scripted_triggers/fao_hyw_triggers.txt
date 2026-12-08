@@ -16,3 +16,26 @@ fao_is_hyw_war = {
 fao_hyw_at_war = {
 	any_current_war = { fao_is_hyw_war = yes }
 }
+
+# England can still win this country over: it is free or held straight from France
+fao_hyw_can_court = {
+	country_exists = c:$tag$
+	c:$tag$ = {
+		OR = { is_subject = no is_subject_of = c:FRA }
+		NOR = {
+			is_allied_with = { target = c:ENG }
+			is_at_war_with = c:ENG
+			in_union_with = c:ENG
+			in_union_with = c:FRA
+		}
+	}
+}
+
+# The partner England chose is still there to be won
+fao_hyw_partner_available = {
+	OR = {
+		AND = { global_var:fao_hyw_partner = 1 fao_hyw_can_court = { tag = BRI } }
+		AND = { global_var:fao_hyw_partner = 2 fao_hyw_can_court = { tag = FLA } }
+		AND = { global_var:fao_hyw_partner = 3 fao_hyw_can_court = { tag = NAV } }
+	}
+}

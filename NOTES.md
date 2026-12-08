@@ -41,15 +41,33 @@ No surrender or negotiated peace. A war ends by script at 99.5 war score, checke
 | 4 | France | total French victory | none |
 
 - The same side winning two wars in a row wins everything.
-- So the only white peace is a French win in war 1 (60-month truce, then England declares
-  again). A second French win is then a total French victory.
 - A total victory has no pop-up of the mod's own.
+
+### French win in war 1 (alternate history)
+- Treaty: France takes Aquitaine and English land in France (Channel Islands stay English) and
+  English subjects there; English cores in France removed; England gets a 20-year homage
+  modifier; English overlordship of Scotland ends. 240-month truce. Only England restarts.
+- 24 months before the truce ends England courts Brittany, Flanders or Navarre, or sails alone.
+  France may pay to keep the partner loyal. 12 months before, the partner decides: Brittany or
+  Flanders 65% (35% if France paid), Navarre 45% (20%).
+- Revenge war: a French win is total victory; an English win returns the forfeited land and
+  cores, then applies the 1360 treaty (war 2 follows).
+
+Minor review findings, not fixed:
+1. A partner England has allied itself before the roll is reported as refusing.
+2. A player-controlled partner gets no choice.
+3. If England chooses late, France's payment can come after the roll and do nothing.
+4. A total French victory leaves the partner independent and allied to England.
+5. After an English revenge win Aquitaine does not exist (possible error.log noise in war 2),
+   and subjects moved to France are not returned.
+6. Aquitaine land outside France and Flanders is not returned.
+7. The Scotland white peace only covers a war where England and Scotland are the leaders.
+8. Vanilla flavor_eng.2 (1400+) could end the situation if England also loses Jersey.
 
 ## Tested in game
 - Aquitaine setup: overlordship, union, label, Political map stripes.
 - Loyalty penalty (Aquitaine, Mortain).
 - Daily war score check; wars 1 to 3 resolve and advance; war 4 French victory.
-- French white peace in war 1.
 - Unconditional Surrender is blocked in a Hundred Years' War war.
 - War names: 1st and 2nd War; other war names unchanged.
 - Map mode colours (before the five-layer rewrite).
@@ -61,6 +79,9 @@ No surrender or negotiated peace. A war ends by script at 99.5 war score, checke
 - The 160% strength rule for English subjects.
 - Five-layer administration rules.
 - English total victory.
+- The whole French war 1 treaty and revenge chain: land and subject transfer, Scotland, homage
+  modifier, situation staying active, events at 24 and 12 months, partner joining the war,
+  both revenge war results, error.log.
 
 ## Known cosmetic issues
 - War names are overridden to "Nth War of the Hundred Years War" (tested in game), in
@@ -72,7 +93,6 @@ No surrender or negotiated peace. A war ends by script at 99.5 war score, checke
   message, shared by all wars, so changing it would affect every war.
 
 ## Open design points
-- Whether the French white peace in war 1 should do more.
 - Dominions are in layer 3.
 - Starting values, land lists and truce lengths are first proposals (fao_hyw_effects.txt).
 - Imperial Flanders is not separated from Crown Flanders.
