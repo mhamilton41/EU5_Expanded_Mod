@@ -142,9 +142,16 @@ fao_hyw.8 = {
 			gold >= { value = monthly_income_trade_and_tax multiply = 4 }
 		}
 		ai_chance = { base = 45 }
-		add_gold = { value = monthly_income_trade_and_tax multiply = -4 }
-		set_global_variable = { name = fao_hyw_partner value = 1 }
-		c:FRA = { trigger_event_non_silently = fao_hyw.9 }
+		# FAO: checked again, the event may have stayed open while things changed
+		if = {
+			limit = {
+				fao_hyw_can_court = { tag = BRI }
+				gold >= { value = monthly_income_trade_and_tax multiply = 4 }
+			}
+			add_gold = { value = monthly_income_trade_and_tax multiply = -4 }
+			set_global_variable = { name = fao_hyw_partner value = 1 }
+			c:FRA = { trigger_event_non_silently = fao_hyw.9 }
+		}
 	}
 	option = {
 		name = fao_hyw.8.b
@@ -153,9 +160,16 @@ fao_hyw.8 = {
 			gold >= { value = monthly_income_trade_and_tax multiply = 4 }
 		}
 		ai_chance = { base = 45 }
-		add_gold = { value = monthly_income_trade_and_tax multiply = -4 }
-		set_global_variable = { name = fao_hyw_partner value = 2 }
-		c:FRA = { trigger_event_non_silently = fao_hyw.9 }
+		# FAO: checked again, the event may have stayed open while things changed
+		if = {
+			limit = {
+				fao_hyw_can_court = { tag = FLA }
+				gold >= { value = monthly_income_trade_and_tax multiply = 4 }
+			}
+			add_gold = { value = monthly_income_trade_and_tax multiply = -4 }
+			set_global_variable = { name = fao_hyw_partner value = 2 }
+			c:FRA = { trigger_event_non_silently = fao_hyw.9 }
+		}
 	}
 	# Flanders is already English: nothing to buy and nothing to decide
 	option = {
@@ -163,8 +177,12 @@ fao_hyw.8 = {
 		trigger = { fao_hyw_flanders_english = yes }
 		ai_chance = { base = 45 }
 		custom_tooltip = fao_hyw.8.c_tt
-		set_global_variable = { name = fao_hyw_partner value = 2 }
-		fao_hyw_flanders_aligned = yes
+		# FAO: Flanders may have been freed while this stayed open
+		if = {
+			limit = { fao_hyw_flanders_english = yes }
+			set_global_variable = { name = fao_hyw_partner value = 2 }
+			fao_hyw_flanders_aligned = yes
+		}
 	}
 	option = {
 		name = fao_hyw.8.d
@@ -179,6 +197,11 @@ fao_hyw.9 = {
 	title = fao_hyw.9.title
 	desc = {
 		first_valid = {
+			# FAO: Flanders turned English after England chose it: nothing left to pay for
+			triggered_desc = {
+				trigger = { global_var:fao_hyw_partner = 2 fao_hyw_flanders_english = yes }
+				desc = fao_hyw.9.desc_fla_held
+			}
 			triggered_desc = {
 				trigger = { global_var:fao_hyw_partner = 1 }
 				desc = fao_hyw.9.desc_bri
