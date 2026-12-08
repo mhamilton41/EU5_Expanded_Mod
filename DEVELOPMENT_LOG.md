@@ -1,10 +1,16 @@
 # Development log
 Older history is in DEVELOPMENT_ARCHIVE.md. Open problems are in NOTES.md.
 
-## Current handoff (7 Dec 2026)
-**Branch:** `task/french-war1-treaty`, not merged.
+## Current handoff (8 Dec 2026)
+**Branch:** `task/hyw-cleanup` (on top of `task/french-war1-treaty`), not merged.
 
 **State**
+- HYW cleanup (af0b2ab): saved variable `fao_hyw_taken` (user-approved, see NOTES.md);
+  `fao_hyw_stall_fallback` removed after reviewer rejection. Open gap: a HYW war ending without a
+  scripted result leaves no countdown; redesign and test separately.
+- Four cleanup paths checked by code inspection on 8 Dec; in-game re-test still to do.
+- GitHub `main` (4ec9909) and local `main` (7488429) have unrelated histories: GitHub's is a
+  one-commit import matching a83958c plus README.md. Neither changed; user to decide.
 - War 1 French treaty and England revenge chain: built, reviewed, tested in game.
 - Partner cost (4 months of income) and English-held Flanders: built, reviewed, the four England
   cases passed in game.
@@ -13,7 +19,8 @@ Older history is in DEVELOPMENT_ARCHIVE.md. Open problems are in NOTES.md.
 - Workflow made leaner (CLAUDE.md, TESTING.md, agents).
 
 **Next steps**
-1. User decides on merging, including the new saved variable `fao_hyw_pact_held`.
+1. User re-tests the four cleanup paths, then decides on merging, including the saved variables
+   `fao_hyw_pact_held` and `fao_hyw_taken`, and on what to do about the two `main`s.
 2. Work through ALLEGIANCE_DESIGN.md with the user, one question per step, no agents: legitimate
    defection; how a liege can prevent it; what happens after it; how treaties affect it; then
    implement what is approved.
