@@ -104,6 +104,66 @@ Forfeiture need not be all-or-nothing. A claimant might seize several towns, los
 
 **Still open:** the rendability of castles; whether liege homage actually took precedence in 1337 (the 1331 clarification at Edward III's homage is from memory); how much the prevention tools worked inside France's greater fiefs outside the royal demesne.
 
+
+### Research findings (14 December 2026): what happened after a defection
+
+*Provisional and encyclopaedia-level (Wikipedia pages, with a gasconrolls.org note on Brétigny), not checked against scholarship. Items marked "from memory" were not checked in this session. This asks what became of the defector, the liege and the patron once a vassal had changed sides, not how it was prevented or punished in law.*
+
+**Cases (France, England and Flanders, 1340–1435)**
+
+1. **Geoffroy d'Harcourt, 1344–56 (medium).** Exiled in 1344, he paid homage to Edward III, was promised English lands and his Norman strongholds, and co-led a Crécy-campaign army in 1346. After his brother died fighting for France he negotiated his way back. Edward confiscated his English property. Philip VI pardoned him, probably because the crown was weakened by defeat, and from 1347 he held Rouen and Caen as captain with powers to tax and levy. He broke with the crown again in 1355 after John II had his nephew executed, re-allied with Edward in 1356 and died fighting in November 1356. Defection was reversible in both directions, and the price of pardon was set by the crown's weakness.
+2. **Brittany, 1341–65 (medium).** On John III's death in 1341 most of the nobility backed Charles of Blois, and France made him its candidate when Montfort received English agents. Edward III backed Montfort. The Truce of Malestroit (1343) bound the kings but Charles of Blois claimed it did not bind him, so the fighting went on in Brittany. The Montfortist party collapsed in 1344 when its allies judged the fight futile, and many captains went over to Charles. The war ended at Guérande (12 April 1365) with Montfort recognised as duke. In December 1366 he swore an oath to Charles V as sovereign. The patron's candidate won, but the settlement returned the duchy to French sovereignty. Clisson's execution (1343) is from memory (executed by Philip VI on suspicion of treason) and is not confirmed here.
+3. **Gascon lords and Charles V, 1368–69 (medium).** Albret, Armagnac, Comminges and Périgord appealed against the Black Prince's hearth tax. On 30 June 1368 Albret signed a secret treaty with Charles V, who promised aid and affirmed his sovereignty over Gascony, and the lords agreed to serve him for pay and swear him an oath. Albret stayed with the French crown until his death in 1401. The defection was a way for a lord to leave a lord he disliked without leaving the system. The summons of the Black Prince to Paris in 1369 is from memory. See also the treaty section below.
+4. **Philip the Good, 1435 (medium).** Burgundy recognised Charles VII at Arras and was excused homage, fealty and service while either lived, with the homage to resume after a death. Charles apologised for the 1419 murder and Burgundy gained Auxerre, Boulogne, the Somme towns, Ponthieu and Vermandois. A defector switching back received lands and a personal release, and the patron England lost its ally.
+5. **Flemish towns, 1339–40 (medium, repeated from above).** Ghent recognised Edward as king of France, which left the towns' obligations to the French crown legally intact until they changed the person they owed them to.
+
+**What seems to follow a defection**
+
+- **Reversal was normal, and it was priced.** Harcourt returned for pardon and office, and Burgundy for lands and a release from homage. The crown paid more when it was weak and demanded more when strong (compare the penalties on Flanders in 1305 above).
+- **The patron's gain depended on whether the defector could hold his own lands.** The Montfortists lost allies and captains once the war looked unwinnable. Harcourt's English promises (lands, and support for his Norman strongholds) came with an invasion in 1346, so his patron's reward and his own restoration depended on the same campaign.
+- **The liege's response was usually diplomatic or legal first.** Philip VI named a candidate, Charles V accepted appeals and made a secret treaty, and the Black Prince was summoned. Force came after the legal position was built (compare Gascony 1294 above).
+- **Defectors who failed were punished harshly, and those who succeeded were rewarded.** Captured Breton and Norman prisoners were executed in Paris for treason after the Quimper massacre (per the Wikipedia page, not checked), while Albret became count of Dreux in the French service.
+- **Defection was often followed by a second move.** Harcourt (1344, 1347, 1355) and Burgundy (1419–35) both changed sides more than once, so a defector's ruler should not be treated as permanently French or English.
+
+**Implications for the mod (candidates for discussion, not decisions)**
+
+- A defection could end in the same three outcomes as a forfeiture: the defector is **confirmed** with his new lord, **restored** by pardon with a price, or **lost** through defeat. These are not new states, just the same shape as Enforced, Contested and Reversed seen from the vassal's side.
+- The liege's first moves were legal or diplomatic (name a rival, accept appeals, summon the defector). Force came later. This fits the existing "contest diplomatically before enforcing" order in section 6.
+- A defector should be able to change sides again, with the cost of pardon rising with the liege's strength. This is something the AI could weigh.
+- The patron receives a defector's loyalty but not necessarily his land, so the patron's reward should depend on the defector's local support (compare H3).
+
+**Still open:** Clisson 1343 (what he was accused of, and what became of his son's loyalties); the Harcourt pardon date and terms; whether the Quimper execution account holds; what happened to the lands and heirs of defectors who lost, which this session did not check.
+
+
+### Research findings (14 December 2026): how treaties affected defection
+
+*Provisional and encyclopaedia-level, like the sections above. This asks how a peace treaty or truce changed whether and how a vassal could change sides. Items marked "from memory" were not checked.*
+
+**Cases**
+
+1. **Paris, 1259 (medium).** Henry III kept Aquitaine as duke and owed Louis IX **liege** homage, receiving Limoges, Cahors, Périgueux, Agenais, Saintonge and Quercy, and giving up Normandy, Maine, Anjou, Touraine and Poitou. Homage meant he could not aid the French king's enemies, and the French king gained full jurisdiction, with appeals going to the Parlement of Paris. Doubts arose almost at once, and Perroy is cited as calling it "at the very root of the Hundred Years' War". One treaty bound the duke and gave the liege a legal route into the duchy.
+2. **Paris, 1303 (high on outline, from above).** Gascony restored with fealty renewed, so the treaty put the vassal's status back to the previous position.
+3. **Athis-sur-Orge, 1305 (medium, from above).** Heavy guarantees did not stop later revolt in Flanders.
+4. **Brétigny and Calais, 1360 (medium).** Edward held Aquitaine and more **without homage**, as "lord of Aquitaine" and not duke, and renounced the French crown, while John II renounced sovereignty. A separate clause at Calais (24 October 1360) tied each renunciation to the handover of territories and the removal of routier garrisons, and mutual distrust held it up. The renunciations were never exchanged. Charles V later used that gap to reclaim the ceded lands after Gascon lords complained of the Black Prince's taxes, and the war resumed in 1369. A treaty that left sovereignty unsettled gave the liege a ready-made case, and it let the lords appeal over their lord's head.
+5. **Guérande, 1365 (medium).** Fixed the Breton succession, and the new duke swore to Charles V as sovereign in December 1366. The treaty ended a contested succession by naming the heir and restoring the allegiance.
+6. **Arras, 1435 (medium, above).** Terms for the defector included a release from homage for life, which was a clause tied to persons, not to the office.
+
+**What seems to follow**
+
+- **Treaties that left the status of homage unclear created the occasions for defection.** 1259 and 1360 both left a loophole: appeals in 1259, unexchanged renunciations in 1360.
+- **A treaty could fix allegiance for a time.** 1303, 1365 and 1435 restored or reset an allegiance. They held while the settlement's balance of power held.
+- **Homage clauses could be personal and temporary.** Arras excused Philip while either man lived, so a new succession reopened the question.
+- **A truce bound the kings, not necessarily their vassals.** Charles of Blois claimed Malestroit (1343) did not bind him, so the Breton war went on. A truce stops war between the parties and not what a vassal does (this supports the existing section 7 note that a truce does not stop realignment).
+- **Treaties paired territory with obligations, and failure on one let the other side walk away.** Calais made the renunciations depend on territory and garrisons. This is a condition the AI could track: a clause is "in force" until its conditions fail.
+
+**Implications for the mod (candidates for discussion, not decisions)**
+
+- Section 7's clause table fits the cases. Two additions are worth discussing: a clause **tied to a person** (expires on a death, as at Arras), and a **conditional clause** that falls if its counterpart condition fails (as at Calais).
+- A treaty that **leaves sovereignty unsettled** (like Brétigny) could set a flag giving the liege a case to re-open later, rather than a clean restoration.
+- A truce should keep the existing rule: it stops the war between the crowns and not the realignment of a vassal.
+
+**Still open:** the date and place of the intended renunciation exchange after Calais (the gasconrolls page does not give one, and a Bruges meeting in November 1361 is from memory); whether the 1369 summons of the Black Prince is accurate; whether Paris 1259 liege homage actually gave the Parlement the appellate role it later claimed or whether this was an 1290s development; whether personal release at Arras is typical or unique.
+
 ---
 
 ## 1. Design principle
