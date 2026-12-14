@@ -17,6 +17,13 @@ In order: set up the mod's war state, declare, end the war, clear the truce and 
   white peace, so none of the mod's victory results apply.
 - Victory: `occupy_war_enemies` while playing the winner (`tag ENG` / `tag FRA`). `run_months N`
   advances time (there is no `run_days`). The score can slip, so the daily check must be running.
+- Skip the wait for a war result: after `occupy_war_enemies`, `effect c:FRA = { fao_hyw_check_war_score = yes }`.
+- Move a subject: `effect c:FOI = { fao_move_subject = { to = c:ENG type = vassal } }`. Release one:
+  `effect c:FRA = { cancel_subject = c:AUV }`.
+- Partner chain: `effect set_global_variable = { name = fao_hyw_partner value = 1 }` (1 Brittany, 2
+  Flanders), then as France `event fao_hyw.9`, or `effect c:FRA = { fao_hyw_pact_succeeds = yes }`,
+  `fao_hyw_partner_joins` once the war is on, or `fao_hyw_roll_pact`.
+- The console prints gold changes (`We gain +N`), which gives exact refund amounts.
 - Gold: `effect c:ENG = { add_gold = N }` (`add_gold N` alone is not a command).
 - Test a condition: `effect if = { limit = { <triggers> } add_gold = 1 }` reports gold only if true.
 - Events and state: `event fao_hyw.8`, `effect set_global_variable = { name = fao_hyw_countdown value = N }`.
@@ -25,8 +32,11 @@ In order: set up the mod's war state, declare, end the war, clear the truce and 
 - A player-controlled country does not declare automatically.
 
 ## Logs (`Documents\Paradox Interactive\Europa Universalis V\logs`)
+- Check every log written during the run, not only `error.log`.
 - `error.log`: check first.
-- `debug.log`: loader detail, including keys "defined in multiple files" (not in error.log).
+- `debug.log`: loader detail, including keys "defined in multiple files" (not in error.log). It also
+  echoes console commands, so filter out `console.cpp` lines when searching.
+- `game.log`: events loaded, save loading. The `error_*.log` files are snapshots of earlier tests.
 
 ## Overriding vanilla text
 `main_menu/localization/english/replace/<name>_l_english.yml`, UTF-8 with BOM, vanilla key and

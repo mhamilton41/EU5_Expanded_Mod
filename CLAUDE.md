@@ -72,7 +72,7 @@ State the level in one line.
 ## Testing
 Match effort to risk, and say which was done: code inspection, static check (braces, keys, vanilla
 syntax), in-game test, full playthrough. "Not tested in game" when that is so. Don't repeat a
-passed test without a reason. Check `error.log` after in-game tests.
+passed test without a reason. Check all logs in the logs folder after in-game tests, not just `error.log`.
 
 ## Git
 - `origin` is the GitHub repository. `main` holds accepted work. Pushing follows the policy below.

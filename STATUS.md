@@ -26,7 +26,7 @@ No script changed.
 
 ## Next steps
 
-1. **Owner:** re-test the four cleanup paths below, then accept or reject them and the saved
+1. **Owner:** accept or reject the four cleanup paths (all passed in game, below) and the saved
    variables `fao_hyw_pact_held` and `fao_hyw_taken`.
 2. **Owner and lead:** work through [the allegiance design](docs/design/ALLEGIANCE_DESIGN.md), one
    question at a time, no agents: legitimate defection, how a liege can prevent it, what happens
@@ -36,15 +36,27 @@ No script changed.
 4. Later: a release copy without `.claude/`, `CLAUDE.md`, `STATUS.md`, `docs/` and `.git/`. No
    upload until the owner has reviewed it.
 
-### The four paths to re-test (code inspection only, not tested in game)
+### Cleanup paths: in-game results (13 Dec, game 1.4.10)
 
-All are in the alternate branch (France wins war 1). Console commands: [docs/TESTING.md](docs/TESTING.md).
+All passed in the alternate branch (France wins war 1), from a new 1337 campaign, with the script
+of `main` at `6fb34bb`. Effects were run from the console on a paused game, so the monthly and daily
+hooks and England's choice event `fao_hyw.8` were not exercised.
 
-1. England wins the revenge war: subjects marked `fao_hyw_taken` that are still French subjects
-   become English vassals.
-2. France wins the revenge war: England's alliance with its chosen partner breaks.
-3. France pays to keep Flanders, England holds Flanders at the roll: France is refunded.
-4. England takes Flanders after choosing it: France's event `fao_hyw.9` shows the held-Flanders text.
+| Path | Result | What was checked |
+|---|---|---|
+| England wins the revenge war | **Pass** | Foix (taken, still a French subject) became an English vassal; Auvergne (taken, released first) stayed independent; `fao_hyw_taken` and `fao_hyw_alt` cleared, step 2 |
+| France wins the revenge war | **Pass** | Brittany, allied to England and in the war, was no longer England's ally afterwards and stayed independent; `fao_hyw_partner` cleared, war over |
+| France pays, England holds Flanders at the roll | **Pass** | Refund `+128.90`; treasury 1.13K before paying and after the refund; `fao_hyw_bribed` removed, `fao_hyw_pact_held` set |
+| England takes Flanders after choosing it | **Pass** | `fao_hyw.9` showed the held-Flanders text with only "Idle rumours" (the normal text and pay option showed while Flanders was French) |
+
+Both wins went through a declared war, `occupy_war_enemies` and `fao_hyw_check_war_score`, and the
+war 1 homage event (`fao_hyw.7`) appeared this time. Flanders as the partner whose alliance breaks
+was not tested.
+
+Logs (all logs written during the run were checked): no mod errors. `error.log` holds startup noise
+and two `Invalid size of trigger container input evaluation weights` lines, both logged while
+compiling a console test command. Elsewhere, the mod appears only in loader lines, including the
+expected duplicate key `HUNDRED_YEARS_WAR_NAME`.
 
 ## Waiting on the owner
 
@@ -58,8 +70,8 @@ All are in the alternate branch (France wins war 1). Console commands: [docs/TES
 
 - **No countdown after an unscripted end** (found 8 Dec): a Hundred Years' War war that ends without
   a scripted result schedules no next war. In the alternate branch its variables also stay.
-- War 1 treaty pop-up (`fao_hyw.7`) did not appear when the war ended (one run, 7 Dec). It displays
-  from the console.
+- War 1 treaty pop-up (`fao_hyw.7`) did not appear when the war ended (one run, 7 Dec; it did appear
+  on 13 Dec). It displays from the console.
 - England is not Scotland's overlord at the start and the Balliol civil war carries on, so the
   treaty's Scotland clause has little visible effect.
 - Vassals can defect during a truce (vanilla `hyw_defect_action`). To be handled by the allegiance
@@ -70,6 +82,9 @@ All are in the alternate branch (France wins war 1). Console commands: [docs/TES
 - `fao_hyw.6` (white peace for a win against history) looks unreachable since the war 1 treaty was
   added: every such win is now either that treaty or the same side winning twice. Code inspection
   only (13 Dec).
+- The 1360 treaty moves AMG, IJO, AST, COM, PER, VNT and ANG to England even if they have left
+  France, so after an English revenge win the rule "anyone who has left France stays" does not hold
+  for those seven. Code inspection only (13 Dec).
 
 ### Review findings on the revenge chain, not fixed
 
@@ -89,7 +104,8 @@ Finding 5 was partly confirmed in game (which part is not recorded); the others 
 
 ## Not yet tested in game
 
-- The four cleanup paths above.
+- Cleanup paths: Flanders as the partner whose alliance breaks; the same paths reached by monthly
+  play instead of console effects.
 - English-held Flanders freed before the revenge war (should stay out); Flanders turning English
   after England or France paid; AI choice between the partner options.
 - Revenge chain: Flanders as partner, a failed roll, a player England declaring by itself.
