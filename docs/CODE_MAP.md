@@ -61,7 +61,7 @@ Full copies of 1.4.9 files. Changes are marked `FAO`. All paths are under `in_ga
 | `common/peace_treaties/claim_french_throne.txt` | disabled | 937C7B4D245DF597 |
 | `common/generic_actions/hundred_years_war.txt` | papal mediation disabled; no French claim on England in the alternate branch | F30739C6C490ED45 |
 
-All eight hashes matched the installed game on 13 Dec 2026. After a game patch, compare each
+All eight hashes matched the installed game on 13 Dec 2026 (game 1.4.10). After a game patch, compare each
 original's hash; if it differs, rebuild the copy and re-apply the mod's changes. In the game's
 `game\in_game` folder:
 

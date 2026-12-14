@@ -77,6 +77,10 @@ Saved country variable `fao_hyw_taken` (user-approved):
 - Cleared from every country by `fao_hyw_clear_alt`, which runs after either scripted result of the
   revenge war (after the return on an English win; on a French win it is only removed).
 
+The partner-alliance break, the return of taken subjects, the refund and the held-Flanders text passed
+in game on 13 Dec (results in [STATUS.md](../STATUS.md)). The 1360 treaty moves AMG, IJO, AST, COM,
+PER, VNT and ANG to England even if they have left France (code inspection).
+
 A proposed `fao_hyw_stall_fallback` was removed after the reviewer rejected it: it left partner
 variables behind and fired outside Hundred Years' War wars. It is not in the mod.
 
