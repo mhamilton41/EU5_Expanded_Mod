@@ -48,6 +48,34 @@ Forfeiture need not be all-or-nothing. A claimant might seize several towns, los
 
 **Open questions:** English examples before 1337 (Robert of Bellême, 1102, unverified); whether the accused's absence from court affected recognition; Holy Roman Empire cases beyond Henry the Lion.
 
+### Research findings (14 December 2026): what made forfeiture stick
+
+*Provisional, encyclopaedia-level (Wikipedia, Britannica and similar), not checked against scholarship. Confidence is noted per case. Nothing here is an agreed principle or a mechanic.*
+
+**Cases added (France, England and Flanders, 1202–1340)**
+
+1. **Gascony, 1294–1303 (high confidence on the outline).** Philip IV summoned Edward I as duke of Aquitaine to the Parlement of Paris in January 1294. Edward did not appear and Gascony was declared forfeit. Philip's forces occupied it, but Edward never accepted the judgment. The pope's envoys mediated in 1299, and the Treaty of Paris (20 May 1303) restored Gascony. Edward was to swear fealty again at Amiens, and Aquitaine returned to being a French fief. This is the nearest precedent to 1337, and it ended in a reversal by negotiation, not by a court.
+2. **Flanders, 1297–1305 (medium).** Philip IV conquered Flanders in 1300 after Count Guy of Dampierre's conduct. The guild militias destroyed the French army at Courtrai (1302). The 1305 treaty of Athis-sur-Orge restored Flanders as a French fief, with heavy fines and the loss of some towns (sources differ on which: Lille and Douai are the usual ones). The conquest held where the patrician towns accepted it and failed when the guilds rose.
+3. **Toulouse, 1215–29 (medium).** The Fourth Lateran Council gave Raymond VI's conquered lands to Simon de Montfort. Raymond and his son returned in 1216 and raised troops from disaffected towns. Raymond VII had recovered everything by 1222. The 1229 Treaty of Paris (Meaux) recognised him as count, on conditions. A grant recognised by the highest authority in Christendom did not stick, because the beneficiary could not hold the country against its own people.
+4. **Flemish towns and Edward III, 1339–40 (medium, mechanism not verified).** Ghent and other towns recognised Edward as king of France, and he was proclaimed at Ghent in January 1340. The usual explanation is that the towns were bound by earlier penalties for rebelling against the French king, and that recognising a different king let them act without breaching them. A third party's recognition can therefore depend on whether it can itself be accused.
+5. **Robert of Artois, 1331–37 (from memory, unverified).** Robert was condemned and his lands confiscated, and he took refuge in England. The usual account is that Philip VI cited Edward's sheltering of him as the breach in the 1337 declaration over Gascony. This fits the principle that the act that counts as breach must be one the fief's duties cover.
+
+**What seems to make a forfeiture stick**
+
+- **Jurisdiction.** A default judgment after a refused summons (Gascony 1294) gave the claimant a legal case but not the accused's acceptance. Where the accused kept refusing, the judgment never became settled.
+- **Force and local support.** Occupation alone was not enough. Each case where the occupation held (Normandy 1204, Henry the Lion) had local lords or towns that accepted the change. Each case where it failed (Flanders 1302, Toulouse 1216) had a population willing to rise. This confirms H1 and H3 and suggests H3 is usually the deciding one.
+- **A beneficiary who can hold it.** Naming a recipient only helped where the recipient had local capacity (H2). Montfort at Toulouse is the counter-example.
+- **Recognition by outside authority** (pope, emperor, towns) set the terms of the end, as at Montreuil in 1299, more than it decided who held the land. It rarely made a forfeiture stick on its own.
+- **Settlement by treaty.** In the three treaty cases (Gascony, Flanders, Toulouse), where force did not settle it, the end was a negotiated treaty, usually near the previous position, with homage renewed, indemnities and sometimes a partial cession. A forfeiture that is "reversed" was a normal ending, not a failure of the mechanic.
+
+**Implications for the three outcomes (candidates for discussion, not decisions)**
+
+- *Enforced* would need the claimant to have force on the ground plus local acceptance (or a beneficiary who can hold the land).
+- *Contested* is the normal state for an unaccepted judgment, and for Gascony in 1337 it lasted years.
+- *Reversed* could be the usual peace result: the fief goes back with renewed homage and a cost to the accused, as in 1303 and 1305. A partial cession (some towns) fits the Flemish case.
+
+**Still open:** whether the Gascony case needs checking against scholarship (Prestwich on Edward I; Sumption on the 1337 forfeiture) before event text uses it; whether the Flemish penalty mechanism in case 4 holds up; whether the Artois sheltering was the stated breach in 1337.
+
 ---
 
 ## 1. Design principle
