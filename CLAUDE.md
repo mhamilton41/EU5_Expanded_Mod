@@ -3,20 +3,23 @@
 Paradox script mod for Europa Universalis V 1.4.9. No build step, no automated tests.
 
 ## Where things are
-- `NOTES.md`: current behaviour, open bugs, review findings, untested items.
-- `DEVELOPMENT_LOG.md`: handoff, decisions, test results. Older history: `DEVELOPMENT_ARCHIVE.md`
+- `README.md`: index of documents and folders.
+- `STATUS.md`: current handoff, open work and questions, bugs, untested items.
+- `docs/CODE_MAP.md`: which file does what, saved variables, vanilla copies.
+- `docs/BEHAVIOUR.md`: how the mod behaves. Older history: `docs/history/DEVELOPMENT_ARCHIVE.md`
   (search it; never read it whole).
-- `TESTING.md`: console commands, logs, text overrides. Read only when testing.
+- `docs/TESTING.md`: console commands, logs, text overrides. Read only when testing.
 - `in_game/`: script and events. `main_menu/`: localization, modifiers, icons. Prefix `fao_`.
 - Vanilla game (read only): `C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis V\game`
 
 ## Rules
-- Files that override vanilla are full copies, listed with hashes in NOTES.md. Mark changes `FAO`.
+- Files that override vanilla are full copies, listed with hashes in docs/CODE_MAP.md. Mark changes `FAO`.
 - Edit script files only with the game closed. Script changes need a restart, most a new campaign.
 - Keep each file's encoding (localization .yml needs UTF-8 with BOM).
 - Ask first: publishing or uploading, deleting files or established mechanics, major design or
   architecture changes, new or changed saved variables, rewriting a vanilla copy, anything
-  irreversible. This applies however small the change is.
+  irreversible. This applies however small the change is. The one exception is a `task/*` push that
+  meets the push and merge policy under Git.
 - Never write to the game folder, expose secrets, bypass security controls, or add third-party
   tools or services. Don't change unrelated files.
 
@@ -35,17 +38,23 @@ State the level in one line.
 |---|---|---|
 | Simple | text, lookups, documentation, few-line fix | lead; never delegated |
 | Medium | contained feature or bug in a few files | lead, unless delegation clearly helps |
-| Complex | new system, long event chain, unclear cause | developer + reviewer |
+| Complex | new system, long event chain, unclear cause | developer; add a reviewer only with the user's approval |
 
 - Design is a discussion between the user and the lead, one scoped question at a time with a short
   answer, kept separate from implementation. No agents for design. Use Opus only when the user
   agrees a question is hard enough.
 - Settle the historical principles with the user before proposing implementation details.
-- Usage budgets are real limits. If a task expands beyond its scope (a simple question heading into
-  tens of thousands of tokens), stop, explain why and ask to narrow it.
+- Usage budgets are stopping limits, not targets. Default: stop and report at about 300K tokens per
+  task, 150K for research or design. Count total task usage including agents and retries where
+  measurable; if it can't be measured reliably, say so. If a task expands beyond its scope (a simple
+  question heading into tens of thousands of tokens), stop, explain why and ask to narrow it.
+  Budgets set scope and when to ask; they never justify skipping necessary testing.
+- Research and design: one question per session. Write the conclusion to a short file, then start a
+  new session. Don't web-research and draft in the same session.
 
-- A reviewer is required for developer work, and for any change to war, truce, territory or subject
-  effects, saved variables or vanilla copies. Never merge unreviewed developer changes.
+- No reviewer by default. A reviewer is required for saved-variable changes and changes to vanilla
+  copies, and is used when the user asks. Never merge developer changes that required a review
+  without one.
 - At most one developer and one reviewer. Models: `haiku` lookups and mechanical edits, `sonnet`
   (default) implementation and review, `opus` hard debugging.
 - Brief an agent with only the task, acceptance criteria, relevant paths and checks. Give the
@@ -54,7 +63,9 @@ State the level in one line.
 - Rejected: one correction. Rejected again: find the cause, one more attempt, then stop and report.
 
 ## Context
-- Session start: read NOTES.md and "Current handoff" only; check `git status` and the branch.
+- Session start: read STATUS.md only; check `git status` and the branch.
+- Don't load docs/design/ALLEGIANCE_DESIGN.md, docs/TESTING.md or any file under `in_game/` unless the task
+  specifically requires it.
 - Search before reading; read only the needed lines; keep tool output short; don't reread.
 - New topic, new session. Update the handoff instead of relying on compaction.
 
@@ -64,7 +75,7 @@ syntax), in-game test, full playthrough. "Not tested in game" when that is so. D
 passed test without a reason. Check `error.log` after in-game tests.
 
 ## Git
-- Local only; no remote or push without approval. `main` holds accepted work.
+- `origin` is the GitHub repository. `main` holds accepted work. Pushing follows the policy below.
 - Gameplay changes of medium size or more go on `task/<name>`. Merge only after any required review
   AND the user's explicit approval. The lead commits; agents don't. Never discard uncommitted work
   without asking.
@@ -72,10 +83,24 @@ passed test without a reason. Check `error.log` after in-game tests.
   intended changes are included. Never commit unrelated or unreviewed changes (reviewed means that
   diff check, plus the reviewer where required above).
 - The game loads this folder, so switch branches with the game closed.
+- Never attempt Git network operations (push, fetch, clone) from the blocked Cowork cloud VM. Use
+  the established Windows Remote Control session for authorized fetches and pushes.
 - PowerShell may lack git on PATH:
   `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + $env:Path`
 
+### Push and merge policy
+- Feature branches (`task/*`): may be pushed to `origin` without separate approval, after the
+  commit checks above and verifying the intended changes.
+- Never force-push: force pushes, history rewriting and destructive remote operations are
+  prohibited unless the user explicitly approves.
+- `main`: merging into it, pushing to it or otherwise changing it requires explicit user approval.
+- Other branches: pushing anything outside `task/*` requires explicit user approval.
+- Verification: after every push, verify the remote commit hash and report the branch and commit.
+- Uncertain state: if the remote has unexpected commits, the local branch is behind, or the push
+  would not be a plain fast-forward, stop and ask.
+- Pushing a feature branch does not authorize merging, publishing or releasing the mod.
+
 ## Reporting and ending
 Report: what changed, files, what was tested and the result, commit, open problems. Ask only when a
-design decision blocks the work. After substantial work, update "Current handoff" (and NOTES.md if
+design decision blocks the work. After substantial work, update STATUS.md (and docs/BEHAVIOUR.md if
 behaviour or test status changed).

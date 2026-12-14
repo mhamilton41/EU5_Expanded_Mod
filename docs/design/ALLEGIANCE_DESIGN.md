@@ -2,7 +2,7 @@
 
 *French Administrative Overhaul, EU5 1.4.9. Status: design draft. This document contains no gameplay scripts.*
 
-Path shorthand: **[V]** = `C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis V\game`, **[M]** = `C:\Users\Mhamilton\Documents\Paradox Interactive\Europa Universalis V\mod\french_overhaul`. A claim marked *(unverified)* could not be confirmed from the game files. Historical examples marked *(uncertain)* need checking before they are used in event text.
+Path shorthand: **[V]** = `C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis V\game`, **[M]** = `C:\Users\Mhamilton\Documents\Paradox Interactive\Europa Universalis V\mod\eu5_expanded`. A claim marked *(unverified)* could not be confirmed from the game files. Historical examples marked *(uncertain)* need checking before they are used in event text.
 
 ---
 
@@ -20,6 +20,33 @@ Path shorthand: **[V]** = `C:\Program Files (x86)\Steam\steamapps\common\Europa 
 **Current EU5 implementation constraint**
 - Aquitaine already exists as a separate country sharing England's ruler, so it is compatible with this model.
 - Ponthieu is currently owned directly by England and cannot yet represent separate fief-specific obligations.
+
+---
+
+## Provisional — Recognition and Enforcement of Forfeiture
+
+*Provisional (draft of 8 December 2026). Hypotheses under investigation, not agreed principles and not mechanics. Nothing in the Working Principles or sections 1–12 is changed by this section. Supporting evidence and its confidence ratings are in the separate evidence table; most of it is encyclopaedia-level and needs checking against scholarship before use in event text.*
+
+A forfeiture judgment and a forfeiture that holds are different things. The cases reviewed suggest the result depended on who recognised the judgment and who could enforce it. Three hypotheses to test, none yet shown to matter independently of the others:
+
+- **H1. Enforcement capacity.** A forfeiture tended to hold where the claimant could bring force to the holding (Philip II in Normandy, 1202–04; Frederick I against Henry the Lion, 1180–82). Where he could not, it was only partly enforced: Philip VI's 1337 confiscation of Gascony yielded a few towns (Saint-Macaire and Blaye, 1338) but did not remove English control of the duchy.
+- **H2. Beneficiaries.** A judgment that gave the holding, or shares of it, to identifiable parties gave them a stake in enforcing it (Henry the Lion's lands went to Cologne, Anhalt and the Wittelsbachs). The Arthur and Lusignan case in 1202 is a candidate but needs closer scrutiny.
+- **H3. Local political support.** Where local lords preferred the accused, enforcement met resistance (Gascon lords such as Albret in 1339; Breton barons in 1379). Where they deserted him, it succeeded (Henry the Lion's vassals, 1181–82).
+
+**Possible outcomes (a way to avoid a binary forfeited / not forfeited state):**
+- **Enforced:** the claimant establishes effective control.
+- **Contested:** forfeiture is declared, but the accused keeps some or all of the holding.
+- **Reversed:** later political or military developments overturn the settlement.
+
+Forfeiture need not be all-or-nothing. A claimant might seize several towns, lose the countryside, retain a legal claim, or eventually settle by negotiation. This may be especially useful for Aquitaine.
+
+**Cautions.**
+- Henry the Lion lost most of his territory but kept the Brunswick area, so even a strongly enforced forfeiture was not total.
+- Charles V's 1378 move on Brittany was an attempted annexation, not clearly a formal judicial forfeiture. John IV's restoration shows political resistance could undo it, but it should not be used as a straightforward reversal of a judgment without further evidence.
+- Norgate argues that the 1202 condemnation of John by the court of France is fictitious, so the case should be described as a summons, refusal and declaration of breach.
+- The three factors usually acted together.
+
+**Open questions:** English examples before 1337 (Robert of Bellême, 1102, unverified); whether the accused's absence from court affected recognition; Holy Roman Empire cases beyond Henry the Lion.
 
 ---
 
@@ -111,7 +138,7 @@ The mod carries a full copy of this file at [M]`in_game/common/generic_actions/h
 - **`hundred_years_war.230`** ([V]`in_game/events/situations/hundred_years_war.txt:2732`).
   - The receiving crown's AI accepts with weight 150 against 10.
   - On acceptance it applies `make_subject_of` (type `vassal`), severe liberty desire, a truce between the defector and its new overlord, and a 10-year cooldown.
-  - **The old liege gets no event, no casus belli and no choice.** This is NOTES.md failure E and probably the cause of B.
+  - **The old liege gets no event, no casus belli and no choice.** This is the truce-defection bug in STATUS.md, and probably why Flanders turned English.
 - **`influence_french_subject` and `hundred_years_war.209`.** England pays a French vassal to stay neutral: yearly gold plus `diplomatic_betrayal_modifier`. Unlike defection, this is **blocked during a truce** (`NOT has_truce_with c:FRA`, line 221).
 - **`fra_diplomacy_with_subjects`.** France's counter-move: +15 loyalty through `strong_diplomacy_modifier`.
 - **`betray_our_allegiance` (line 731).** A separate action: a side switch or separate peace in wartime (`hundred_years_war.215`).
@@ -240,18 +267,18 @@ Represent clauses as mod variables with an expiry, set by the mod's scripted pea
 
 | Restriction | Source | Assessment | Recommendation |
 |---|---|---|---|
-| No independence war or movement for "involved" subjects while the war situation is active | [M]`common/scripted_triggers/fao_triggers.txt:2–34`; [M]`common/casus_belli/independence.txt:16`, `resist_annexation.txt:8`, `international_organizations/independence_movement.txt:64,94,144` | Too broad: "involved" includes every ally of England or France and all their subjects anywhere. Too long: there is no `at_war` check, so the block lasts **through every truce** as long as the situation is active. NOTES.md says "during the war". Historically, outright sovereignty was rare but realignment was common, so blocking independence while leaving defection open is the reverse of history | Keep a narrower block: direct subjects of England or France, while the crowns are actually at war. Offer the defection path as the outlet |
+| No independence war or movement for "involved" subjects while the war situation is active | [M]`common/scripted_triggers/fao_triggers.txt:2–34`; [M]`common/casus_belli/independence.txt:16`, `resist_annexation.txt:8`, `international_organizations/independence_movement.txt:64,94,144` | Too broad: "involved" includes every ally of England or France and all their subjects anywhere. Too long: there is no `at_war` check, so the block lasts **through every truce** as long as the situation is active. docs/BEHAVIOUR.md notes that this includes truces. Historically, outright sovereignty was rare but realignment was common, so blocking independence while leaving defection open is the reverse of history | Keep a narrower block: direct subjects of England or France, while the crowns are actually at war. Offer the defection path as the outlet |
 | 160% strength rule for participants, before and after the war | [M]`common/script_values/fao_values.txt`; veteran flag [M]`common/on_action/fao_on_actions.txt:81–88` | Counts only the rebel and its independence movement and **ignores the foreign patron** (Montfort only stood with English backing). The veteran flag is never removed, so it is permanent. The comment in on_actions says "60% rule" | Replace with Pull plus the strength of a committed patron. Expire the veteran flag about 20 years after that country's last war in the conflict |
 | −50 loyalty for a French subject in a union with England or an outsider | [M]`fao_triggers.txt:65–79`, `fao_update_union_loyalty` | Historically right as pressure (Aquitaine; Navarre and Évreux), but it feeds straight into `is_disloyal_subject` and so unlocks the current instant defection | Keep, but read it through the treaty and claim inputs once Pull exists |
 | Vanilla `hyw_defect_action` / `hundred_years_war.230` left unchanged | [M]`common/generic_actions/hundred_years_war.txt:1479–1645` | No negotiation, no liege response, allowed in a truce, accepted almost automatically | Do not disable it. **Point its effect at the new mod chain.** This avoids copying the vanilla events file |
-| Fixed 65%/35% partner roll in the revenge chain | NOTES.md | A scripted defection | Replace the roll with Pull for Brittany or Flanders |
+| Fixed 65%/35% partner roll in the revenge chain | docs/BEHAVIOUR.md | A scripted defection | Replace the roll with Pull for Brittany or Flanders |
 | Aquitaine homage ends at war | [M]`fao_effects.txt:421` | Matches the 1337 confiscation | Keep |
 
 ---
 
 ## 10. Smallest first slice and phasing
 
-**Slice 1: "The liege answers"** (fixes failure E; England and France only, but built to be generic).
+**Slice 1: "The liege answers"** (fixes the truce-defection bug; England and France only, but built to be generic).
 1. Add the script value `fao_allegiance_pull`, with `$liege$` and `$patron$` parameters. Use only the inputs that are certain: liege weakness, opinion difference, distance, claim (situation active plus casus belli), dynasty, and treaty variables.
 2. Change the effect of `hyw_defect_action` in the existing copy: fire a mod event to the patron. The AI decides using Pull and its own protection capacity. Change its AI weight to use Pull.
 3. Add a new liege event with three options: accept, contest (opinion and trust penalties for the patron, plus a forfeiture casus belli), or enforce (`cb_subjugation` against the defector). If the patron received the vassal during a truce, the liege may end the truce with the patron without penalty.

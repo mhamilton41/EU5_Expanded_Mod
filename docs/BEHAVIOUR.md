@@ -1,0 +1,96 @@
+# How the mod behaves (v0.5.0)
+
+Built against EU5 1.4.9. Needs a new campaign. Bugs and test status are in
+[STATUS.md](../STATUS.md); the files behind each system are in [CODE_MAP.md](CODE_MAP.md).
+
+## Administration map mode
+
+Layers are worked out from the current situation, for the French and English realms. Search for
+"Administration" in the map mode picker; it is not in the Government list.
+
+| Layer | Rule | Colour |
+|---|---|---|
+| 1 Direct control | crown-owned, within 110 map units (about 180 km) of the capital | royal blue |
+| 2 Local administration | other crown-owned land; English crown land outside Great Britain | light blue |
+| 3 Semi-autonomous region | direct appanage, fiefdom, dominion or Aquitaine homage | teal |
+| 4 Autonomous region | vassals and everyone further down | gold |
+| 5 Military control | integration level "conquered" | orange |
+
+French crown land in layer 2 has -10% max control. There are no other control penalties. Zone names
+(Champagne, Picardy and so on) are tooltip text only.
+
+## Aquitaine
+
+Starts as a French fief in union with England. Homage ends when the Hundred Years' War is active or
+France and England are at war; it then returns to the vanilla English fiefdom.
+
+## Subjects
+
+- -50 loyalty for a direct French subject in a union with England or with a country outside the war.
+- Involved subjects cannot declare independence or use an independence movement while the Hundred
+  Years' War situation is active (including truces).
+- Subjects of England, France and past participants fall under the 160% strength rule before and
+  after the war.
+- Scripted event wars are not covered.
+
+## Phased Hundred Years' War
+
+No surrender or negotiated peace. A war ends by script at 99.5 war score, checked daily. When the
+truce ends, the historical winner of the next war declares it (a player gets the casus belli).
+
+| War | Historical winner | Result when they win | Truce (months) |
+|---|---|---|---|
+| 1 | England | greater Aquitaine and Calais | 108 |
+| 2 | France | Aquitaine cut to the Gascon coast | 120 |
+| 3 | England | the north and Paris; Burgundy allied | 60 |
+| 4 | France | total French victory | none |
+
+- The same side winning two wars in a row wins everything. England: union with France as senior
+  partner. France: English vassals in France become French, Normandy is annexed, England keeps only
+  Calais and loses its cores in France.
+- A total victory has no pop-up of the mod's own.
+- Disabled: claiming the French throne by treaty, papal mediation, the location-count victories and
+  the dated stalemate (the Reformation-age stalemate remains).
+- Land lists and truce lengths are first proposals (`fao_hyw_effects.txt`).
+
+## French win in war 1 (alternate history)
+
+- Treaty: France takes Aquitaine and English land in France (Channel Islands stay English) and
+  English subjects there; English cores in France removed; England gets a 20-year homage modifier;
+  English overlordship of Scotland ends. 240-month truce. Only England restarts.
+- 24 months before the truce ends England courts Brittany or Flanders (4 months of trade and tax
+  income), or sails alone. France may pay (6 months) to keep the partner loyal. 12 months before,
+  the partner decides: 65% yes (35% if France paid).
+- If Flanders is already an English subject, a free option records it as aligned: no roll, no French
+  payment. It stays out if England loses it (saved variable `fao_hyw_pact_held`).
+- France is refunded if Flanders is English at the roll after France paid.
+- Revenge war: a French win is total victory and breaks England's alliance with its partner.
+  Independent countries such as that partner stay independent. An English win returns the forfeited
+  land, cores and taken subjects, then applies the 1360 treaty (war 2 follows).
+
+Saved country variable `fao_hyw_taken` (user-approved):
+
+- Set by `fao_hyw_treaty_homage`: on each subject of England or Aquitaine (capital in France or
+  Flanders; Aquitaine itself excluded) that is a French subject after the treaty moves it.
+- Read by `fao_hyw_return_forfeited` (English win in the revenge war): marked countries that are
+  still direct French subjects become English vassals. Any that have left France stay put.
+- Cleared from every country by `fao_hyw_clear_alt`, which runs after either scripted result of the
+  revenge war (after the return on an English win; on a French win it is only removed).
+
+A proposed `fao_hyw_stall_fallback` was removed after the reviewer rejected it: it left partner
+variables behind and fired outside Hundred Years' War wars. It is not in the mod.
+
+## Known cosmetic issues
+
+- War names are overridden to "Nth War of the Hundred Years War" (tested in game). The number counts
+  every war under this name, so extra England-France wars push it up. debug.log notes the key as
+  "defined in multiple files"; that is expected for an override. After a patch, confirm
+  `HUNDRED_YEARS_WAR_NAME` still exists with the same placeholders.
+- "England has won!" can show on a French result. It is the game's `WAR_WON_OTHER_COUNTRY` message,
+  shared by all wars, so changing it would affect every war.
+
+## Open design points
+
+- Dominions are in layer 3.
+- Starting values, land lists and truce lengths are first proposals.
+- Imperial Flanders is not separated from Crown Flanders.

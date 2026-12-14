@@ -15,6 +15,8 @@
 #   fao_hyw_rolled       the partner has given its answer
 #   fao_hyw_pact         the partner said yes and has yet to join the war
 #   fao_hyw_pact_held    Flanders counted as aligned because England already held it
+# Country variable:
+#   fao_hyw_taken        taken into the French crown by the war 1 treaty
 # Location variable:
 #   fao_hyw_forfeited    taken from England or Aquitaine by that treaty
 
@@ -128,6 +130,7 @@ fao_hyw_france_wins_war = {
 		limit = { OR = { global_var:fao_hyw_last = 2 global_var:fao_hyw_step = 4 } }
 		if = {
 			limit = { has_global_variable = fao_hyw_alt }
+			fao_hyw_break_partner_alliance = yes
 			fao_hyw_clear_alt = yes
 		}
 		fao_hyw_french_triumph = yes
@@ -493,7 +496,7 @@ fao_return_to_france = {
 	if = {
 		limit = {
 			country_exists = c:$tag$
-			c:$tag$ = { OR = { is_subject_of = c:ENG is_subject_of = c:AQN } }
+			c:$tag$ = { OR = { is_subject_of = c:ENG AND = { country_exists = c:AQN is_subject_of = c:AQN } } }
 		}
 		c:$tag$ = {
 			fao_move_subject = { to = c:FRA type = $type$ }
@@ -783,6 +786,11 @@ fao_hyw_treaty_homage = {
 		fao_clear_contested = yes
 		fao_join_french_crown = yes
 		fao_restore_color = yes
+		# FAO: remember who France took by this treaty, so only they can be returned
+		if = {
+			limit = { is_subject_of = c:FRA }
+			set_variable = fao_hyw_taken
+		}
 	}
 	if = {
 		limit = { country_exists = c:AQN }
@@ -871,10 +879,32 @@ fao_hyw_return_forfeited = {
 			fao_hyw_return_location = yes
 		}
 	}
+	# FAO: subjects France took by the treaty go back to England if they are still French subjects.
+	# Anyone who has since left France stays where they are.
+	every_country = {
+		limit = { has_variable = fao_hyw_taken is_subject_of = c:FRA }
+		fao_move_subject = { to = c:ENG type = vassal }
+		fao_clear_contested = yes
+	}
 	c:ENG = {
 		if = {
 			limit = { has_country_modifier = fao_hyw_homage }
 			remove_country_modifier = fao_hyw_homage
+		}
+	}
+}
+
+# Scope: c:FRA. The partner that sided with England is left independent, but no longer England's ally
+fao_hyw_break_partner_alliance = {
+	if = {
+		limit = { has_global_variable = fao_hyw_partner }
+		if = {
+			limit = { global_var:fao_hyw_partner = 1 country_exists = c:BRI c:ENG = { is_allied_with = { target = c:BRI } } }
+			c:ENG = { break_alliance = { target = c:BRI } }
+		}
+		if = {
+			limit = { global_var:fao_hyw_partner = 2 country_exists = c:FLA c:ENG = { is_allied_with = { target = c:FLA } } }
+			c:ENG = { break_alliance = { target = c:FLA } }
 		}
 	}
 }
@@ -892,6 +922,10 @@ fao_hyw_clear_alt = {
 			limit = { has_variable = fao_hyw_forfeited }
 			remove_variable = fao_hyw_forfeited
 		}
+	}
+	every_country = {
+		limit = { has_variable = fao_hyw_taken }
+		remove_variable = fao_hyw_taken
 	}
 	if = {
 		limit = { has_global_variable = fao_hyw_partner }
@@ -938,6 +972,12 @@ fao_hyw_roll_pact = {
 	if = {
 		# England has come to hold Flanders since paying for it
 		limit = { global_var:fao_hyw_partner = 2 fao_hyw_flanders_english = yes }
+		# FAO: France paid to keep Flanders loyal: the pension comes back (recomputed, not exact)
+		if = {
+			limit = { has_global_variable = fao_hyw_bribed }
+			add_gold = { value = monthly_income_trade_and_tax multiply = 6 }
+			remove_global_variable = fao_hyw_bribed
+		}
 		fao_hyw_flanders_aligned = yes
 	}
 	else_if = {
@@ -1082,9 +1122,21 @@ fao_hyw_english_triumph = {
 # England keeps only Calais and loses every claim
 fao_hyw_french_triumph = {
 	set_global_variable = fao_hyw_over
+	# FAO: a country that is no longer a subject (an independent war partner such as Brittany or Flanders)
+	# stays independent; it only loses any stale fief marker
 	every_country = {
 		limit = {
 			NOR = { tag = ENG tag = FRA tag = NRM }
+			is_subject = no
+			OR = { has_variable = fao_disputed_fief has_variable = fao_settled_fief }
+		}
+		fao_clear_contested = yes
+		fao_restore_color = yes
+	}
+	every_country = {
+		limit = {
+			NOR = { tag = ENG tag = FRA tag = NRM }
+			is_subject = yes
 			OR = {
 				has_variable = fao_disputed_fief
 				has_variable = fao_settled_fief
