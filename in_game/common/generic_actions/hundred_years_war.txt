@@ -1581,32 +1581,26 @@ hyw_defect_action = {	#Betray our Allegiance
 
 		custom_tooltip = able_to_defect_via_event_tt
 
+		# FAO: the other crown decides in fao_allegiance.1 (vanilla hundred_years_war.230 is no
+		# longer used), and the old liege answers in fao_allegiance.2
 		if = {
 			limit = { scope:actor.overlord ?= c:FRA }
-			c:ENG = { trigger_event_non_silently = hundred_years_war.230 }
+			c:ENG = { trigger_event_non_silently = fao_allegiance.1 }
 		}
 		else_if = {
 			limit = { scope:actor.overlord ?= c:ENG }
-			c:FRA = { trigger_event_non_silently = hundred_years_war.230 }
+			c:FRA = { trigger_event_non_silently = fao_allegiance.1 }
 		}
 	}
 
 	ai_will_do = {
 
-		if = {
-			limit = { c:FRA = { is_at_war_with = c:ENG } }
-			add = {
-				value = 45
-				subtract = scope:actor.subject_loyalty
-				desc = "lack of loyalty (wartime threshold)"
-			}
-		}
-		else = {
-			add = {
-				value = 40
-				subtract = scope:actor.subject_loyalty
-				desc = "lack of loyalty (peacetime threshold)"
-			}
+		# FAO: the pull of the other crown (fao_allegiance_pull) replaces the loyalty, liberty
+		# desire and distance to England terms. The overlord's prestige term is vanilla.
+		add = {
+			value = fao_allegiance_pull
+			subtract = 35
+			desc = "pull towards the other crown"
 		}
 
 		scope:actor = {
@@ -1615,29 +1609,6 @@ hyw_defect_action = {	#Betray our Allegiance
 					value = prestige
 					desc = "overlord prestige"
 					subtract = 10
-				}
-			}
-		}
-
-		if = {
-			limit = { 
-				scope:actor = { liberty_desire > 0 }
-			}
-			add = {
-				value = scope:actor.liberty_desire
-				desc = "actor liberty desire"
-			}
-		}
-
-		if = {
-			limit = { 
-				scope:actor = { overlord = c:FRA }
-			}
-			add = {
-				desc = "Distance to England"
-				c:ENG = {
-					value = "border_distance_to(scope:actor)"
-					multiply = -0.1
 				}
 			}
 		}

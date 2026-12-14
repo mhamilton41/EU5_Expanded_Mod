@@ -1,0 +1,5 @@
+﻿# Allegiance Slice 1. The old liege's view of the crown that took its vassal.
+fao_opinion_took_our_vassal = {
+	value = -50
+	yearly_decay = 3
+}
