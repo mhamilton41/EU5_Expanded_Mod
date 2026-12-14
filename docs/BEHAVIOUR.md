@@ -29,7 +29,7 @@ France and England are at war; it then returns to the vanilla English fiefdom.
 - -50 loyalty for a direct French subject in a union with England or with a country outside the war.
 - Involved subjects cannot declare independence or use an independence movement while the Hundred
   Years' War situation is active (including truces).
-- Subjects of England, France and past participants fall under the 160% strength rule before and
+- Subjects of England, France and past participants fall under the 125% strength rule before and
   after the war.
 - Scripted event wars are not covered.
 

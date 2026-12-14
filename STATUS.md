@@ -111,7 +111,7 @@ Finding 5 was partly confirmed in game (which part is not recorded); the others 
   after England or France paid; AI choice between the partner options.
 - Revenge chain: Flanders as partner, a failed roll, a player England declaring by itself.
 - Contested-country stripes after wars 1, 2 and 4, and Terrain map mode stripes.
-- The 160% strength rule for English subjects.
+- The 125% strength rule for English subjects.
 - Five-layer administration rules.
 - English total victory.
 

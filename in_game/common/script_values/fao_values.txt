@@ -1,4 +1,4 @@
-﻿# Rebel side strength minus 160% of the overlord's strength. 0 or more = strong enough.
+﻿# Rebel side strength minus 125% of the overlord's strength. 0 or more = strong enough.
 # Rebel side = the independence movement against the overlord, otherwise the subject alone.
 # Scope: the rebelling subject. scope:target = its overlord
 fao_independence_strength_margin = {
@@ -21,6 +21,6 @@ fao_independence_strength_margin = {
 	else = { add = country_strength }
 	subtract = {
 		value = scope:target.country_strength
-		multiply = 1.6
+		multiply = 1.25 # FAO: was 1.6, owner set 125% on 14 Dec 2026
 	}
 }
