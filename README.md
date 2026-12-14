@@ -21,6 +21,7 @@ tighter subject rules. Needs a new campaign. The game loads this folder directly
 | [docs/BEHAVIOUR.md](docs/BEHAVIOUR.md) | How the mod behaves in game, system by system | changing or explaining a feature |
 | [docs/TESTING.md](docs/TESTING.md) | Verified console commands, logs, text overrides | testing |
 | [docs/design/ALLEGIANCE_DESIGN.md](docs/design/ALLEGIANCE_DESIGN.md) | Draft design for defection and forfeiture, not implemented | allegiance work |
+| [docs/design/PATH_TO_1836.md](docs/design/PATH_TO_1836.md) | Proposed plan for reaching the 1836 map, not approved | 1836-goal work |
 | [docs/history/DEVELOPMENT_ARCHIVE.md](docs/history/DEVELOPMENT_ARCHIVE.md) | Old notes and test results, oldest first | search it, never read it whole |
 
 ## Folders
