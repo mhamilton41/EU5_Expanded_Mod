@@ -27,10 +27,13 @@ France and England are at war; it then returns to the vanilla English fiefdom.
 ## Subjects
 
 - -50 loyalty for a direct French subject in a union with England or with a country outside the war.
-- Direct subjects of England and France cannot declare independence or use an independence movement
-  while the Hundred Years' War situation is active (including truces). Subjects of their allies are free.
-- Every subject in the world falls under the 125% strength rule: an independence war (or resisting
-  annexation) is allowed only if the rebel side is at least 25% stronger than the overlord.
+- **General (whole world):** every subject falls under the 125% strength rule. An independence war
+  (or resisting annexation) is allowed only if the rebel side is at least 25% stronger than the
+  overlord. The base game's threshold is far lower, which would let France or the Golden Horde be
+  torn apart soon after the start.
+- **Hundred Years' War only:** direct subjects of England and France cannot declare independence or
+  use an independence movement while the war situation is active (including truces). Subjects of
+  their allies are free.
 - Scripted event wars are not covered.
 
 ## Defecting subjects (allegiance Slice 1, built 14 Dec 2026, not tested in game)

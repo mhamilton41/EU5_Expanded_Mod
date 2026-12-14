@@ -45,17 +45,6 @@ fao_hyw_participant = {
 	}
 }
 
-# Scope: the rebelling subject. scope:target = its overlord
-# FAO: the strength rule (125%) now covers every subject in the world, not only those tied
-# to the Hundred Years' War (owner, 14 Dec 2026). fao_hyw_participant is no longer used here.
-fao_independence_war_allowed = {
-	fao_hyw_allows_independence = yes
-	custom_tooltip = {
-		text = fao_independence_strength_tt
-		fao_independence_strength_margin >= 0
-	}
-}
-
 # Scope: country. A French subject in a union with England, or with a country that is
 # not part of the Hundred Years' War. Unions with France, or only with others involved
 # in the war, do not count.

@@ -1,4 +1,5 @@
-﻿# Rebel side strength minus 125% of the overlord's strength. 0 or more = strong enough.
+﻿# General rule, every subject in the world (not Hundred Years' War only).
+# Rebel side strength minus 125% of the overlord's strength. 0 or more = strong enough.
 # Rebel side = the independence movement against the overlord, otherwise the subject alone.
 # Scope: the rebelling subject. scope:target = its overlord
 fao_independence_strength_margin = {

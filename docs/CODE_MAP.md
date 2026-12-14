@@ -4,6 +4,12 @@ Paths are relative to the mod root. Behaviour is described in [BEHAVIOUR.md](BEH
 
 ## Mod files by system
 
+**Where general changes go.** A change that applies outside the Hundred Years' War (the 125%
+independence rule, for instance) lives in a neutral file with a neutral name, not in an `fao_hyw_*`
+file. Only Hundred Years' War content uses `hyw` in names. The base game's independence threshold is
+very low (France would see independence wars a few months after the start, and the Golden Horde the
+same), so such rules are meant for the whole world. (Owner, 14 Dec 2026.)
+
 ### Phased Hundred Years' War
 
 | File | Contents |
@@ -35,8 +41,9 @@ stays out.
 | File | Contents |
 |---|---|
 | `in_game/common/scripted_effects/fao_effects.txt` | Location classification (relationship, zone, realm, layer), location modifiers, Aquitaine setup and end of homage, union loyalty |
-| `in_game/common/scripted_triggers/fao_triggers.txt` | War involvement, independence rules, disloyal union, realm and distance tests |
-| `in_game/common/script_values/fao_values.txt` | 125% strength margin, for every subject |
+| `in_game/common/scripted_triggers/fao_triggers.txt` | War involvement, the Hundred Years' War independence block, disloyal union, realm and distance tests |
+| `in_game/common/script_values/fao_values.txt` | 125% strength margin, for every subject in the world |
+| `in_game/common/scripted_triggers/fao_independence_triggers.txt` | `fao_independence_war_allowed`: the world-wide independence war rule |
 | `in_game/common/subject_types/fao_subject_types.txt` | `fao_french_fief_union` |
 | `in_game/gfx/map/map_modes/map_modes.txt` | Vanilla copy plus the Administration map mode and fief stripes |
 | `main_menu/common/static_modifiers/fao_modifiers.txt` | Label, loyalty, homage and control modifiers |
