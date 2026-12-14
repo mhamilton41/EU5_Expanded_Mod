@@ -57,15 +57,15 @@ mostly settled by about 1650 and neither depends on the other sets.
 
 1. Widening the mod from a French overhaul to a worldwide one, and whether that is the same mod or a
    separate one.
-2. How hard to push toward the map (the first open question below).
-3. Where this sits against the roadmap, the allegiance design and the cleanup retests.
-4. Per change, later: overriding any vanilla file, new saved variables, any forced border transfer.
+2. Where this sits against the roadmap, the allegiance design and the cleanup retests.
+3. Per change, later: overriding any vanilla file, new saved variables, any forced border transfer
+   (fallback events included).
 
-## First open question
+## Decided
 
-How hard should the mod push?
+**How hard the mod pushes (owner, 13 Dec 2026): mixed.** Pressure first (remove blockers, weight the
+AI), with fallback events for a few anchor outcomes.
 
-- **A. Pressure (recommended):** remove blockers and weight the AI, so the map is the usual outcome but
-  not guaranteed. Fits "historically grounded, not historically inevitable".
-- **B. Guaranteed:** dated events move land.
-- **C. Mixed:** pressure, with fallback events for a few anchors.
+## Open question
+
+Which outcomes are anchors that get a fallback event?
