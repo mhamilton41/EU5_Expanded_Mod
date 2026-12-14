@@ -6,11 +6,11 @@ in [docs/CODE_MAP.md](docs/CODE_MAP.md), older history in
 
 ## Current handoff (13 Dec 2026)
 
-**Where the work is.** The newest state is local branch `claude/project-thread-7l07dr` (13 Dec, not
-pushed). It contains all the `task/*` branches, including `task/hyw-cleanup`,
-`task/french-war1-treaty`, `task/war-names` and `task/join-github-main`. GitHub `main`
-(`mhamilton41/EU5_Expanded_Mod`) is still the older import; pull request 1 (from
-`task/join-github-main`) is open. Check `git log` and the branch before relying on this.
+**Where the work is.** The newest state is branch `claude/project-thread-7l07dr` (13 Dec). It
+contains all the `task/*` branches, including `task/hyw-cleanup`, `task/french-war1-treaty`,
+`task/war-names` and `task/join-github-main`. When this was written it was not on GitHub and
+`main` there (`mhamilton41/EU5_Expanded_Mod`) was still the older import, with pull request 1
+open. Run `git fetch` and check `git log` and the branch before relying on this.
 
 To bring it into the mod folder, with the game closed and no uncommitted work:
 `git merge claude/project-thread-7l07dr` (a fast-forward from `task/hyw-cleanup`).
