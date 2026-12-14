@@ -18,11 +18,14 @@ fao_hyw_involved = {
 	}
 }
 
-# Scope: country
+# Scope: country. FAO: only direct subjects of England and France, for as long as the
+# situation is active, truces included (owner, 14 Dec 2026). Allies' subjects are free.
 fao_independence_barred_by_hyw = {
-	is_subject = yes
 	is_situation_active = situation:hundred_years_war
-	fao_hyw_involved = yes
+	OR = {
+		is_subject_of = c:ENG
+		is_subject_of = c:FRA
+	}
 }
 
 # Scope: country. For joining or creating an independence movement
