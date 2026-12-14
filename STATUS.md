@@ -26,14 +26,15 @@ No script changed.
 
 ## Next steps
 
-1. **Owner:** accept or reject the four cleanup paths (all passed in game, below) and the saved
-   variables `fao_hyw_pact_held` and `fao_hyw_taken`.
-2. **Owner and lead:** work through [the allegiance design](docs/design/ALLEGIANCE_DESIGN.md), one
+The owner accepted the four cleanup paths and the saved variables `fao_hyw_pact_held` and
+`fao_hyw_taken` on 13 Dec (in-game results below).
+
+1. **Owner and lead:** work through [the allegiance design](docs/design/ALLEGIANCE_DESIGN.md), one
    question at a time, no agents: legitimate defection, how a liege can prevent it, what happens
    after it, how treaties affect it. Implement only what is approved. Do not simply block "Betray
    our Allegiance".
-3. Redesign the missing countdown (first open bug) and test it separately.
-4. Later: a release copy without `.claude/`, `CLAUDE.md`, `STATUS.md`, `docs/` and `.git/`. No
+2. Redesign the missing countdown (first open bug) and test it separately.
+3. Later: a release copy without `.claude/`, `CLAUDE.md`, `STATUS.md`, `docs/` and `.git/`. No
    upload until the owner has reviewed it.
 
 ### Cleanup paths: in-game results (13 Dec, game 1.4.10)
