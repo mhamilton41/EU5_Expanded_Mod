@@ -46,19 +46,13 @@ fao_hyw_participant = {
 }
 
 # Scope: the rebelling subject. scope:target = its overlord
+# FAO: the strength rule (125%) now covers every subject in the world, not only those tied
+# to the Hundred Years' War (owner, 14 Dec 2026). fao_hyw_participant is no longer used here.
 fao_independence_war_allowed = {
 	fao_hyw_allows_independence = yes
-	trigger_if = {
-		limit = {
-			OR = {
-				fao_hyw_participant = yes
-				any_overlord_or_above = { fao_hyw_participant = yes }
-			}
-		}
-		custom_tooltip = {
-			text = fao_independence_strength_tt
-			fao_independence_strength_margin >= 0
-		}
+	custom_tooltip = {
+		text = fao_independence_strength_tt
+		fao_independence_strength_margin >= 0
 	}
 }
 

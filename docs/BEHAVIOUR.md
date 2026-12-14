@@ -29,8 +29,8 @@ France and England are at war; it then returns to the vanilla English fiefdom.
 - -50 loyalty for a direct French subject in a union with England or with a country outside the war.
 - Direct subjects of England and France cannot declare independence or use an independence movement
   while the Hundred Years' War situation is active (including truces). Subjects of their allies are free.
-- Subjects of England, France and past participants fall under the 125% strength rule before and
-  after the war.
+- Every subject in the world falls under the 125% strength rule: an independence war (or resisting
+  annexation) is allowed only if the rebel side is at least 25% stronger than the overlord.
 - Scripted event wars are not covered.
 
 ## Phased Hundred Years' War
