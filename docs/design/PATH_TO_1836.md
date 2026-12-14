@@ -66,6 +66,9 @@ mostly settled by about 1650 and neither depends on the other sets.
 **How hard the mod pushes (owner, 13 Dec 2026): mixed.** Pressure first (remove blockers, weight the
 AI), with fallback events for a few anchor outcomes.
 
+**Which outcomes get a fallback event (owner, 13 Dec 2026): "all the great powers".** Read as the
+United Kingdom, France, Russia, Austria, Prussia, Qing China and the United States.
+
 ## Open question
 
-Which outcomes are anchors that get a fallback event?
+Do the worldwide changes go in this mod or a separate one?
