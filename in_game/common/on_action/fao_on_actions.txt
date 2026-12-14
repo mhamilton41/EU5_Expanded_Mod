@@ -77,7 +77,7 @@ fao_monthly_hyw_phases = {
 	}
 	effect = { fao_hyw_monthly = yes }
 }
-# Remember who took a side, so the 60% rule still covers them after the war
+# Remember who took a side, so the 125% rule still covers them after the war
 fao_monthly_hyw_veteran = {
 	trigger = {
 		is_situation_active = situation:hundred_years_war

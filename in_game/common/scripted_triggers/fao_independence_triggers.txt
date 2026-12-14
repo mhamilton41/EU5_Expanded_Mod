@@ -1,0 +1,14 @@
+﻿# General rules for independence wars. They apply to every subject in the world, not only to
+# the Hundred Years' War (the Hundred Years' War block is in fao_triggers.txt).
+#
+# Scope: the rebelling subject. scope:target = its overlord
+# FAO: the strength rule (125%, see fao_independence_strength_margin in fao_values.txt) covers
+# every subject, so France or the Golden Horde cannot be torn apart a few months after the start
+# (the base game asks for far less). Owner, 14 Dec 2026.
+fao_independence_war_allowed = {
+	fao_hyw_allows_independence = yes
+	custom_tooltip = {
+		text = fao_independence_strength_tt
+		fao_independence_strength_margin >= 0
+	}
+}

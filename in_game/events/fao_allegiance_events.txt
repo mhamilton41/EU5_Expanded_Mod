@@ -1,0 +1,173 @@
+﻿namespace = fao_allegiance
+
+# Allegiance Slice 1. A subject of England or France offers itself to the other crown
+# (Betray our Allegiance, hyw_defect_action). Replaces vanilla hundred_years_war.230.
+# root = the other crown (the patron). scope:actor = the subject, from the action.
+
+# The patron decides. The AI weighs the Pull of the subject and its own reach
+fao_allegiance.1 = {
+	type = country_event
+	category = situation_event
+	title = fao_allegiance.1.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:actor = { has_variable = fao_treaty_allegiance } }
+				desc = fao_allegiance.1.desc_treaty
+			}
+			triggered_desc = {
+				trigger = { has_truce_with = scope:fao_liege }
+				desc = fao_allegiance.1.desc_truce
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = fao_allegiance.1.desc
+			}
+		}
+	}
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = ENG
+			tag = FRA
+			this = scope:actor
+		}
+	}
+
+	immediate = {
+		save_scope_as = fao_patron
+		scope:actor.overlord = { save_scope_as = fao_liege }
+	}
+
+	option = {	# Receive them
+		name = fao_allegiance.1.a
+		ai_will_select = {
+			value = 10
+			if = {
+				limit = { scope:actor = { fao_allegiance_pull >= 20 } }
+				add = 40
+			}
+			if = {
+				limit = { scope:actor = { fao_allegiance_pull >= 40 } }
+				add = 100
+			}
+		}
+		scope:actor = {
+			if = {
+				limit = { is_at_war_with = root }
+				leave_all_wars_with = root
+			}
+			make_subject_of = {
+				target = root
+				type = subject_type:vassal
+			}
+			add_liberty_desire = liberty_desire_severe_plus
+			add_truce_with = { target = root }
+			add_cooldown = {
+				type = hyw_defect_action
+				years = 10
+			}
+			if = {
+				limit = { has_country_modifier = diplomatic_betrayal_modifier }
+				remove_country_modifier = diplomatic_betrayal_modifier
+			}
+		}
+		# The old liege is told and answers
+		scope:fao_liege = { trigger_event_non_silently = fao_allegiance.2 }
+	}
+
+	option = {	# Turn them away
+		name = fao_allegiance.1.b
+		ai_will_select = { value = 60 }
+		custom_tooltip = slightly_discourage_existing_subjects_from_defecting_tt
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+# The old liege answers: let them go, protest, or end the truce and fight.
+# root = the old liege. scope:actor = the subject, scope:fao_patron = the crown that took it
+fao_allegiance.2 = {
+	type = country_event
+	category = situation_event
+	title = fao_allegiance.2.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:actor = { has_variable = fao_treaty_allegiance } }
+				desc = fao_allegiance.2.desc_treaty
+			}
+			triggered_desc = {
+				trigger = { has_truce_with = scope:fao_patron }
+				desc = fao_allegiance.2.desc_truce
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = fao_allegiance.2.desc
+			}
+		}
+	}
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = ENG
+			tag = FRA
+			this = scope:actor
+		}
+	}
+
+	option = {	# Let them go
+		name = fao_allegiance.2.a
+		ai_will_select = {
+			value = 10
+			if = {
+				limit = {
+					relative_strength = {
+						target = scope:fao_patron
+						value < 0.3
+					}
+				}
+				add = 60
+			}
+		}
+		add_prestige = prestige_mild_penalty
+	}
+
+	option = {	# Protest to the crown that took it: opinion only, no war
+		name = fao_allegiance.2.b
+		ai_will_select = { value = 40 }
+		add_opinion = {
+			target = scope:fao_patron
+			modifier = fao_opinion_took_our_vassal
+		}
+	}
+
+	option = {	# End the truce with the crown that took it, without penalty, and make them pay
+		name = fao_allegiance.2.c
+		ai_will_select = {
+			value = 10
+			if = {
+				limit = {
+					relative_strength = {
+						target = scope:fao_patron
+						value >= 0.5
+					}
+					at_war = no
+				}
+				add = 60
+			}
+		}
+		if = {
+			limit = { has_truce_with = scope:fao_patron }
+			remove_truce_with = scope:fao_patron
+		}
+		add_casus_belli = {
+			target = scope:actor
+			type = casus_belli:cb_subjugation
+			years = 15
+		}
+	}
+}

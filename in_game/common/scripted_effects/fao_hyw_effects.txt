@@ -485,10 +485,16 @@ fao_move_subject = {
 	}
 }
 
+# $days$ = how long the treaty holds (the truce), for fao_treaty_allegiance
 fao_switch_to_england = {
 	if = {
 		limit = { country_exists = c:$tag$ c:$tag$ = { NOT = { is_subject_of = c:ENG } } }
 		c:$tag$ = { fao_move_subject = { to = c:ENG type = vassal } }
+	}
+	# FAO: the treaty names this subject as England's; taking it for France is a breach
+	if = {
+		limit = { country_exists = c:$tag$ c:$tag$ = { is_subject_of = c:ENG } }
+		c:$tag$ = { set_variable = { name = fao_treaty_allegiance days = $days$ } }
 	}
 }
 
@@ -503,6 +509,11 @@ fao_return_to_france = {
 			fao_clear_contested = yes
 			fao_restore_color = yes
 		}
+	}
+	# FAO: the treaty names this subject as France's; taking it for England is a breach
+	if = {
+		limit = { country_exists = c:$tag$ c:$tag$ = { is_subject_of = c:FRA } }
+		c:$tag$ = { set_variable = { name = fao_treaty_allegiance days = $days$ } }
 	}
 }
 
@@ -589,13 +600,13 @@ fao_hyw_treaty_1360 = {
 		fao_hyw_bretigny_land = { to = c:ENG }
 	}
 	location:calais = { fao_cede_calais = yes }
-	fao_switch_to_england = { tag = AMG }
-	fao_switch_to_england = { tag = IJO }
-	fao_switch_to_england = { tag = AST }
-	fao_switch_to_england = { tag = COM }
-	fao_switch_to_england = { tag = PER }
-	fao_switch_to_england = { tag = VNT }
-	fao_switch_to_england = { tag = ANG }
+	fao_switch_to_england = { tag = AMG days = 3240 }
+	fao_switch_to_england = { tag = IJO days = 3240 }
+	fao_switch_to_england = { tag = AST days = 3240 }
+	fao_switch_to_england = { tag = COM days = 3240 }
+	fao_switch_to_england = { tag = PER days = 3240 }
+	fao_switch_to_england = { tag = VNT days = 3240 }
+	fao_switch_to_england = { tag = ANG days = 3240 }
 }
 
 # French reconquest: Aquitaine is cut back to the Gascon coast; England keeps Calais
@@ -651,13 +662,13 @@ fao_hyw_treaty_reconquest = {
 	location:royan = { fao_recover_french_land = yes }
 	location:rochefort = { fao_recover_french_land = yes }
 	location:jonzac = { fao_recover_french_land = yes }
-	fao_return_to_france = { tag = AMG type = vassal }
-	fao_return_to_france = { tag = IJO type = vassal }
-	fao_return_to_france = { tag = AST type = vassal }
-	fao_return_to_france = { tag = COM type = vassal }
-	fao_return_to_france = { tag = PER type = vassal }
-	fao_return_to_france = { tag = VNT type = vassal }
-	fao_return_to_france = { tag = ANG type = appanage }
+	fao_return_to_france = { tag = AMG type = vassal days = 3600 }
+	fao_return_to_france = { tag = IJO type = vassal days = 3600 }
+	fao_return_to_france = { tag = AST type = vassal days = 3600 }
+	fao_return_to_france = { tag = COM type = vassal days = 3600 }
+	fao_return_to_france = { tag = PER type = vassal days = 3600 }
+	fao_return_to_france = { tag = VNT type = vassal days = 3600 }
+	fao_return_to_france = { tag = ANG type = appanage days = 3600 }
 }
 
 # 1429: the north to England, Burgundy allied with England
@@ -715,17 +726,17 @@ fao_hyw_treaty_1429 = {
 	location:chartres = { fao_cede_french_crown_land = { to = c:ENG } }
 	location:auneau = { fao_cede_french_crown_land = { to = c:ENG } }
 	location:calais = { fao_cede_calais = yes }
-	fao_switch_to_england = { tag = NRM }
-	fao_switch_to_england = { tag = BRI }
-	fao_switch_to_england = { tag = MIE }
-	fao_switch_to_england = { tag = EVR }
-	fao_switch_to_england = { tag = AUM }
-	fao_switch_to_england = { tag = MRT }
-	fao_switch_to_england = { tag = ALE }
-	fao_switch_to_england = { tag = MON }
-	fao_switch_to_england = { tag = ROU }
-	fao_switch_to_england = { tag = DRE }
-	fao_switch_to_england = { tag = BGN }
+	fao_switch_to_england = { tag = NRM days = 1800 }
+	fao_switch_to_england = { tag = BRI days = 1800 }
+	fao_switch_to_england = { tag = MIE days = 1800 }
+	fao_switch_to_england = { tag = EVR days = 1800 }
+	fao_switch_to_england = { tag = AUM days = 1800 }
+	fao_switch_to_england = { tag = MRT days = 1800 }
+	fao_switch_to_england = { tag = ALE days = 1800 }
+	fao_switch_to_england = { tag = MON days = 1800 }
+	fao_switch_to_england = { tag = ROU days = 1800 }
+	fao_switch_to_england = { tag = DRE days = 1800 }
+	fao_switch_to_england = { tag = BGN days = 1800 }
 	fao_hyw_burgundy_joins_england = yes
 	if = {
 		limit = { location:bourges = { owner ?= c:FRA } NOT = { location:paris = { owner ?= c:FRA } } }

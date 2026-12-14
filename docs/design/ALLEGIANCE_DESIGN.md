@@ -1,6 +1,6 @@
 # Medieval Allegiance and Defection: Historical and Mechanical Design
 
-*French Administrative Overhaul, EU5 1.4.9. Status: design draft. This document contains no gameplay scripts.*
+*French Administrative Overhaul, EU5 1.4.9. Status: design draft; Slice 1 (section 10) built on a branch on 14 Dec 2026 and not yet tested in game.*
 
 Path shorthand: **[V]** = `C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis V\game`, **[M]** = `C:\Users\Mhamilton\Documents\Paradox Interactive\Europa Universalis V\mod\eu5_expanded`. A claim marked *(unverified)* could not be confirmed from the game files. Historical examples marked *(uncertain)* need checking before they are used in event text.
 
@@ -364,12 +364,12 @@ Slice 1 adds no new subject type, no Europe-wide yearly pulse and no conspiracy 
 
 ---
 
-## 12. Decisions for you
+## 12. Decisions (answered 14 December 2026)
 
-1. **Independence block.** Narrow it to direct subjects of England and France, and only while the crowns are at war. *Recommended: yes.*
-2. **160% rule.** Replace it with Pull plus committed patron strength, and let the veteran flag expire. *Recommended: yes, in Slice 1 or straight after it.*
-3. **Receiving a vassal during a truce.** Let the wronged liege end the truce with the receiving crown without penalty. *Recommended: yes, but only within 24 months of the defection and only against that crown.*
-4. **Visibility.** Keep the number hidden, but show a label ("loyal", "wavering", "in talks") to the liege once its spy network is high enough, and always to the subject. *Recommended: yes.*
-5. **Editing the vanilla copy.** Slice 1 edits the `hyw_defect_action` block in the already-copied `generic_actions/hundred_years_war.txt`. Under CLAUDE.md this is high-risk and needs your approval. *Recommended: approve, limited to that block's `effect` and `ai_will_do`.*
+1. **Independence block.** *Answered:* narrow it to direct subjects of England and France, and make it constant for the whole of the Hundred Years' War (truces included), not only while the crowns are at war. **Built** (Slice 1 branch).
+2. **160% rule.** *Answered:* keep the rule but set it at 125% (the rebel side must be 25% stronger than the overlord) and apply it to every subject in the world. **Built.** The replacement with Pull plus committed patron strength, and the expiring veteran flag, are **not** decided or built; the `fao_hyw_veteran` flag is now unused by this rule.
+3. **Receiving a vassal during a truce.** *Answered:* yes. The wronged liege may end the truce with the receiving crown without penalty, within 24 months of the defection and only against that crown. **Built in part:** the option is in the liege's event at the moment of defection. A right that stays open for 24 months needs an extra event or action and is not built.
+4. **Visibility.** *Answered:* yes. Hidden loyalty number; a label (loyal, wavering, in talks) shown to the liege at a high enough spy network, and always to the subject. **Not built:** it needs the yearly Pull check and the secret-talks stage (roadmap 0.4).
+5. **Editing the vanilla copy.** *Answered:* approved, and the owner says no further permission is needed for the `effect` and `ai_will_do` of the `hyw_defect_action` block. **Built.**
 
-Also note: NOTES.md describes the mod as v0.5.0, while the roadmap starts at 0.1. Please confirm whether Slice 1 should be counted under roadmap 0.1 or 0.6.
+Slice 1 counts under **roadmap 0.6** (Hundred Years' War events and treaties).

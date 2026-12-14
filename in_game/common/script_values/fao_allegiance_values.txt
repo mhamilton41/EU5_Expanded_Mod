@@ -1,0 +1,127 @@
+﻿# Allegiance Slice 1. How far a subject of England or France leans towards the other crown,
+# about -100 to +100. Hidden: never stored, worked out when someone needs it.
+# Needs scope:actor = the subject. Can be read from any scope.
+# Parts: A liege weakness (0-20), B discontent (0-20), C claim (0-20), D opinion (-20 to 20),
+# E protection by distance (0-20), F treaty and truce (-35 to 0)
+# Bands (design section 5): below 20 loyal, 20-40 restless, 40-60 wavering, 60 and up ready.
+fao_allegiance_pull = {
+	value = 0
+
+	# A. The patron's share of the two crowns' combined strength, and trouble at home
+	if = {
+		limit = { scope:actor = { is_subject_of = c:FRA } }
+		add = {
+			value = "c:ENG.relative_strength(c:FRA)"
+			multiply = 12
+		}
+	}
+	else = {
+		add = {
+			value = "c:FRA.relative_strength(c:ENG)"
+			multiply = 12
+		}
+	}
+	if = {
+		limit = { scope:actor.overlord ?= { is_during_bankruptcy = yes } }
+		add = 4
+	}
+	if = {
+		limit = { scope:actor.overlord ?= { in_civil_war = yes } }
+		add = 4
+	}
+
+	# B. Discontent: liberty desire and missing loyalty
+	add = {
+		value = scope:actor.liberty_desire
+		multiply = 0.1
+		min = 0
+		max = 10
+	}
+	add = {
+		value = 50
+		subtract = scope:actor.subject_loyalty
+		multiply = 0.2
+		min = 0
+		max = 10
+	}
+
+	# C. A competing claim: the war is on, and the subject's ruler is of the patron's dynasty
+	if = {
+		limit = { situation:hundred_years_war = { situation_is_active = yes } }
+		add = 10
+	}
+	if = {
+		limit = {
+			scope:actor = {
+				OR = {
+					AND = {
+						is_subject_of = c:FRA
+						c:ENG = { ruler_or_regent = { has_dynasty = yes } }
+						ruler_or_regent ?= { dynasty ?= c:ENG.ruler_or_regent.dynasty }
+					}
+					AND = {
+						is_subject_of = c:ENG
+						c:FRA = { ruler_or_regent = { has_dynasty = yes } }
+						ruler_or_regent ?= { dynasty ?= c:FRA.ruler_or_regent.dynasty }
+					}
+				}
+			}
+		}
+		add = 10
+	}
+
+	# D. Whom the subject likes better: its opinion of the patron minus its opinion of the liege
+	if = {
+		limit = { scope:actor = { is_subject_of = c:FRA } }
+		add = {
+			value = "scope:actor.opinion(c:ENG)"
+			subtract = "scope:actor.opinion(c:FRA)"
+			multiply = 0.1
+			min = -20
+			max = 20
+		}
+	}
+	else = {
+		add = {
+			value = "scope:actor.opinion(c:FRA)"
+			subtract = "scope:actor.opinion(c:ENG)"
+			multiply = 0.1
+			min = -20
+			max = 20
+		}
+	}
+
+	# E. Protection: the nearer the patron's border, the better. Same scale as the old AI rule
+	if = {
+		limit = { scope:actor = { is_subject_of = c:FRA } }
+		add = {
+			value = "c:ENG.border_distance_to(scope:actor)"
+			multiply = -0.1
+			add = 20
+			min = 0
+			max = 20
+		}
+	}
+	else = {
+		add = {
+			value = "c:FRA.border_distance_to(scope:actor)"
+			multiply = -0.1
+			add = 20
+			min = 0
+			max = 20
+		}
+	}
+
+	# F. A treaty names the subject's lord (fao_treaty_allegiance), and a truce between the crowns
+	if = {
+		limit = { scope:actor = { has_variable = fao_treaty_allegiance } }
+		add = -30
+	}
+	if = {
+		limit = { c:FRA = { has_truce_with = c:ENG } }
+		add = -5
+	}
+
+	min = -100
+	max = 100
+}
