@@ -33,6 +33,32 @@ France and England are at war; it then returns to the vanilla English fiefdom.
   annexation) is allowed only if the rebel side is at least 25% stronger than the overlord.
 - Scripted event wars are not covered.
 
+## Defecting subjects (allegiance Slice 1, built 14 Dec 2026, not tested in game)
+
+"Betray our Allegiance" (`hyw_defect_action`) is still available to a disloyal subject of England or
+France, in a truce too. What changed is what follows:
+
+1. The other crown gets event `fao_allegiance.1` and decides. The AI weighs the subject's Pull
+   (`fao_allegiance_pull`, hidden, about -100 to +100): below 20 it nearly always refuses, from 40 it
+   nearly always accepts. Refusing gives a little prestige.
+2. If accepted, the subject becomes a vassal of the other crown, as before (severe liberty desire,
+   truce with its new lord, 10-year cooldown on the action).
+3. The old liege gets event `fao_allegiance.2` and chooses: let them go (prestige loss); protest and
+   keep the claim (opinion penalty against the other crown, plus a casus belli on the defector for 15
+   years); or end the truce with the other crown without penalty (only that crown, only at this
+   moment) and take the same casus belli. The AI fights when it is stronger than the other crown
+   and not at war.
+4. Pull counts: the other crown's share of the two crowns' strength, bankruptcy and civil war at home,
+   liberty desire and missing loyalty, a competing claim (the war situation, a ruler of the other
+   crown's dynasty), the subject's opinions of both crowns, the border distance to the other crown,
+   -30 if a treaty names the subject, -5 if the crowns are in a truce.
+5. The 1360 treaty, the reconquest and the 1429 treaty set `fao_treaty_allegiance` on the subjects they
+   move, for the length of the truce. Taking such a subject is a breach: Pull is lower, and both
+   events say so.
+
+Not in this slice: secret talks, a yearly check across Europe, the hidden-number labels (loyal,
+wavering, in talks), a deferred right to end the truce within 24 months, trust penalties.
+
 ## Phased Hundred Years' War
 
 No surrender or negotiated peace. A war ends by script at 99.5 war score, checked daily. When the

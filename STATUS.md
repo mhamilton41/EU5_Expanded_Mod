@@ -24,6 +24,36 @@ cost and the English-held Flanders options.
 **Last documentation work** (13 Dec): docs reorganised into `README.md`, `STATUS.md` and `docs/`.
 No script changed.
 
+## Allegiance Slice 1 (14 Dec 2026): built, not tested in game
+
+Branch `claude/project-thread-bpkh3q`, draft pull request. Needs the owner's approval for the new saved
+variable `fao_treaty_allegiance` and a reviewer pass before merging. What it does is in
+[BEHAVIOUR.md](docs/BEHAVIOUR.md); the decisions behind it are section 12 of the design.
+
+**Test steps** (new 1337 campaign, game closed while the files are copied; check every log in the
+logs folder afterwards, not only `error.log`):
+1. Start the game and check the logs for errors naming `fao_allegiance`, `fao_opinion_took_our_vassal`
+   or `fao_independence_strength_margin`. Syntax mistakes would show here first.
+2. Play France or England. Make a subject disloyal: `effect c:BRI = { add_liberty_desire = 100 }`
+   (adjust the tag), settle the Robert d'Artois event so the situation is active, then use "Betray our
+   Allegiance" as that subject (or play England and wait for the AI). Expect `fao_allegiance.1` for the
+   other crown.
+3. Accept: the subject becomes a vassal of the other crown and `fao_allegiance.2` opens for the old
+   liege. Check each of the three options: prestige loss only; opinion penalty plus a subjugation
+   casus belli on the subject; truce ended plus the casus belli.
+4. Repeat inside a truce, after war 1 ends: `fao_allegiance.1` and `.2` should use the truce text. For
+   the treaty text, check the variable first: `effect c:AMG = { if = { limit = { has_variable =
+   fao_treaty_allegiance } add_gold = 1 } }` after the 1360 treaty.
+5. Strength rule: a subject outside the war (try Granada under Castile) should be unable to declare
+   an independence war unless 25% stronger; a direct subject of England or France cannot at all
+   while the situation is active; an ally's subject can.
+6. Watch for a war that starts early after "end the truce": the scripted next war should still start
+   when the countdown ends.
+
+**Known limits.** No hidden-number labels, no 24-month standing right to end the truce, no trust
+penalty, no secret-talks stage. The war 1 French win treaty does not set `fao_treaty_allegiance`.
+The 160% replacement (patron strength, expiring flag) is not built; `fao_hyw_veteran` is now unused.
+
 ## Next steps
 
 The owner accepted the four cleanup paths and the saved variables `fao_hyw_pact_held` and
@@ -61,7 +91,8 @@ expected duplicate key `HUNDRED_YEARS_WAR_NAME`.
 
 ## Waiting on the owner
 
-- The five decisions in section 12 of the allegiance design.
+- Approval of the new saved variable `fao_treaty_allegiance`, and a test of Slice 1 in game.
+- Decided (14 Dec): the five decisions in section 12 of the allegiance design (answers recorded there).
 - Decided (14 Dec): allegiance "Slice 1" counts under roadmap 0.6.
 - Whether dominions belong in administration layer 3.
 - Decided (14 Dec): the old "local only" Git rule may change. `CLAUDE.md` already carries the push
@@ -75,8 +106,8 @@ expected duplicate key `HUNDRED_YEARS_WAR_NAME`.
   on 13 Dec). It displays from the console.
 - England is not Scotland's overlord at the start and the Balliol civil war carries on, so the
   treaty's Scotland clause has little visible effect.
-- Vassals can defect during a truce (vanilla `hyw_defect_action`). To be handled by the allegiance
-  design, not blocked outright.
+- Vassals can defect during a truce (vanilla `hyw_defect_action`). Allegiance Slice 1 gives the old
+  liege an answer (built, not tested in game). The defection itself is still not blocked.
 - Likely cause of Flanders turning English (from game files and a "Brewer of Gent" notification, not
   observed): vanilla `hundred_years_war.220` raises liberty desire, the disloyal vassal uses
   `hyw_defect_action`, and `hundred_years_war.230` makes it an English vassal.
