@@ -86,7 +86,7 @@ fao_allegiance.1 = {
 	}
 }
 
-# The old liege answers: let them go, protest and keep the claim, or end the truce and fight.
+# The old liege answers: let them go, protest, or end the truce and fight.
 # root = the old liege. scope:actor = the subject, scope:fao_patron = the crown that took it
 fao_allegiance.2 = {
 	type = country_event
@@ -124,23 +124,24 @@ fao_allegiance.2 = {
 		ai_will_select = {
 			value = 10
 			if = {
-				limit = { "relative_strength(scope:fao_patron)" < 0.3 }
+				limit = {
+					relative_strength = {
+						target = scope:fao_patron
+						value < 0.3
+					}
+				}
 				add = 60
 			}
 		}
 		add_prestige = prestige_mild_penalty
 	}
 
-	option = {	# Protest, and keep the claim for later
+	option = {	# Protest to the crown that took it: opinion only, no war
 		name = fao_allegiance.2.b
 		ai_will_select = { value = 40 }
 		add_opinion = {
 			target = scope:fao_patron
 			modifier = fao_opinion_took_our_vassal
-		}
-		add_casus_belli = {
-			target = scope:actor
-			type = casus_belli:cb_subjugation
 		}
 	}
 
@@ -150,7 +151,10 @@ fao_allegiance.2 = {
 			value = 10
 			if = {
 				limit = {
-					"relative_strength(scope:fao_patron)" >= 0.5
+					relative_strength = {
+						target = scope:fao_patron
+						value >= 0.5
+					}
 					at_war = no
 				}
 				add = 60
@@ -163,6 +167,7 @@ fao_allegiance.2 = {
 		add_casus_belli = {
 			target = scope:actor
 			type = casus_belli:cb_subjugation
+			years = 15
 		}
 	}
 }

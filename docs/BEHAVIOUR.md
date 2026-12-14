@@ -42,14 +42,14 @@ France and England are at war; it then returns to the vanilla English fiefdom.
 France, in a truce too. What changed is what follows:
 
 1. The other crown gets event `fao_allegiance.1` and decides. The AI weighs the subject's Pull
-   (`fao_allegiance_pull`, hidden, about -100 to +100): below 20 it nearly always refuses, from 40 it
-   nearly always accepts. Refusing gives a little prestige.
+   (`fao_allegiance_pull`, hidden, about -100 to +100): below 20 it mostly refuses, from 40 it
+   usually accepts (about 70%). Refusing gives a little prestige.
 2. If accepted, the subject becomes a vassal of the other crown, as before (severe liberty desire,
    truce with its new lord, 10-year cooldown on the action).
-3. The old liege gets event `fao_allegiance.2` and chooses: let them go (prestige loss); protest and
-   keep the claim (opinion penalty against the other crown, plus a casus belli on the defector for 15
-   years); or end the truce with the other crown without penalty (only that crown, only at this
-   moment) and take the same casus belli. The AI fights when it is stronger than the other crown
+3. The old liege gets event `fao_allegiance.2` and chooses: let them go (prestige loss); protest
+   (opinion penalty against the other crown, no war); or end the truce with the other crown without
+   penalty (only that crown, only at this moment) and take a subjugation casus belli on the
+   defector for 15 years. The AI fights when it is stronger than the other crown
    and not at war.
 4. Pull counts: the other crown's share of the two crowns' strength, bankruptcy and civil war at home,
    liberty desire and missing loyalty, a competing claim (the war situation, a ruler of the other

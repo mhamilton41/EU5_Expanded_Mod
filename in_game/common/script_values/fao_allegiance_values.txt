@@ -95,26 +95,18 @@ fao_allegiance_pull = {
 	if = {
 		limit = { scope:actor = { is_subject_of = c:FRA } }
 		add = {
-			value = 20
-			c:ENG = {
-				subtract = {
-					value = "border_distance_to(scope:actor)"
-					multiply = 0.1
-				}
-			}
+			value = "c:ENG.border_distance_to(scope:actor)"
+			multiply = -0.1
+			add = 20
 			min = 0
 			max = 20
 		}
 	}
 	else = {
 		add = {
-			value = 20
-			c:FRA = {
-				subtract = {
-					value = "border_distance_to(scope:actor)"
-					multiply = 0.1
-				}
-			}
+			value = "c:FRA.border_distance_to(scope:actor)"
+			multiply = -0.1
+			add = 20
 			min = 0
 			max = 20
 		}

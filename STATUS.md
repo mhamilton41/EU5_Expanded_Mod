@@ -39,8 +39,8 @@ logs folder afterwards, not only `error.log`):
    Allegiance" as that subject (or play England and wait for the AI). Expect `fao_allegiance.1` for the
    other crown.
 3. Accept: the subject becomes a vassal of the other crown and `fao_allegiance.2` opens for the old
-   liege. Check each of the three options: prestige loss only; opinion penalty plus a subjugation
-   casus belli on the subject; truce ended plus the casus belli.
+   liege. Check each of the three options: prestige loss only; opinion penalty only; truce ended plus a
+   subjugation casus belli on the subject.
 4. Repeat inside a truce, after war 1 ends: `fao_allegiance.1` and `.2` should use the truce text. For
    the treaty text, check the variable first: `effect c:AMG = { if = { limit = { has_variable =
    fao_treaty_allegiance } add_gold = 1 } }` after the 1360 treaty.
