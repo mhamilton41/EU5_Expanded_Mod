@@ -9,8 +9,9 @@ Older history is in DEVELOPMENT_ARCHIVE.md. Open problems are in NOTES.md.
   `fao_hyw_stall_fallback` removed after reviewer rejection. Open gap: a HYW war ending without a
   scripted result leaves no countdown; redesign and test separately.
 - Four cleanup paths checked by code inspection on 8 Dec; in-game re-test still to do.
-- GitHub `main` (4ec9909) and local `main` (7488429) have unrelated histories: GitHub's is a
-  one-commit import matching a83958c plus README.md. Neither changed; user to decide.
+- GitHub `main` (4ec9909) and the local work had unrelated histories. `task/join-github-main`
+  joins them (README.md kept, no mod file changed) so a pull request into `main` is possible.
+  Neither `main` changed; user decides on merging (merge commit, not squash).
 - War 1 French treaty and England revenge chain: built, reviewed, tested in game.
 - Partner cost (4 months of income) and English-held Flanders: built, reviewed, the four England
   cases passed in game.
