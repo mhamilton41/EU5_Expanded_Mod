@@ -16,6 +16,7 @@ Path shorthand: **[V]** = `C:\Program Files (x86)\Steam\steamapps\common\Europa 
 4. **Contested legitimacy.** An accusation can be technically arguable but made in bad faith or as a political pretext. The accused and third parties may accept or reject its legitimacy.
 5. **Judgment and enforcement.** Distinguish the alleged breach, who has jurisdiction to judge it, who accepts the verdict, and who has the power to enforce it.
 6. **No automatic breach.** War with a third party is not automatically disloyalty. It depends on the obligations owed, the third party's relationship with the overlord, and any applicable treaties.
+7. **Forfeiture ends as Enforced, Contested or Reversed (agreed 14 December 2026).** A forfeiture is not a yes-or-no state. It ends as one of three outcomes: the claimant establishes control (Enforced), the accused keeps some or all of the holding while the claim stands (Contested), or later developments overturn it (Reversed). This is more accurate than a binary result, and the mod should model it that way. How each outcome is reached is still open, and nothing here is implemented.
 
 **Current EU5 implementation constraint**
 - Aquitaine already exists as a separate country sharing England's ruler, so it is compatible with this model.
@@ -55,7 +56,7 @@ Forfeiture need not be all-or-nothing. A claimant might seize several towns, los
 **Cases added (France, England and Flanders, 1202–1340)**
 
 1. **Gascony, 1294–1303 (high confidence on the outline).** Philip IV summoned Edward I as duke of Aquitaine to the Parlement of Paris in January 1294. Edward did not appear and Gascony was declared forfeit. Philip's forces occupied it, but Edward never accepted the judgment. The pope's envoys mediated in 1299, and the Treaty of Paris (20 May 1303) restored Gascony. Edward was to swear fealty again at Amiens, and Aquitaine returned to being a French fief. This is the nearest precedent to 1337, and it ended in a reversal by negotiation, not by a court.
-2. **Flanders, 1297–1305 (medium).** Philip IV conquered Flanders in 1300 after Count Guy of Dampierre's conduct. The guild militias destroyed the French army at Courtrai (1302). The 1305 treaty of Athis-sur-Orge restored Flanders as a French fief, with heavy fines and the loss of some towns (sources differ on which: Lille and Douai are the usual ones). The conquest held where the patrician towns accepted it and failed when the guilds rose.
+2. **Flanders, 1297–1305 (medium).** Philip IV conquered Flanders in 1300 after Count Guy of Dampierre's conduct. The guild militias destroyed the French army at Courtrai (1302). The 1305 treaty of Athis-sur-Orge restored Flanders as a French fief, with heavy fines and the loss of Lille, Douai and Orchies to the French crown. The conquest held where the patrician towns accepted it and failed when the guilds rose.
 3. **Toulouse, 1215–29 (medium).** The Fourth Lateran Council gave Raymond VI's conquered lands to Simon de Montfort. Raymond and his son returned in 1216 and raised troops from disaffected towns. Raymond VII had recovered everything by 1222. The 1229 Treaty of Paris (Meaux) recognised him as count, on conditions. A grant recognised by the highest authority in Christendom did not stick, because the beneficiary could not hold the country against its own people.
 4. **Flemish towns and Edward III, 1339–40 (medium, mechanism not verified).** Ghent and other towns recognised Edward as king of France, and he was proclaimed at Ghent in January 1340. The usual explanation is that the towns were bound by earlier penalties for rebelling against the French king, and that recognising a different king let them act without breaching them. A third party's recognition can therefore depend on whether it can itself be accused.
 5. **Robert of Artois, 1331–37 (from memory, unverified).** Robert was condemned and his lands confiscated, and he took refuge in England. The usual account is that Philip VI cited Edward's sheltering of him as the breach in the 1337 declaration over Gascony. This fits the principle that the act that counts as breach must be one the fief's duties cover.
@@ -75,6 +76,33 @@ Forfeiture need not be all-or-nothing. A claimant might seize several towns, los
 - *Reversed* could be the usual peace result: the fief goes back with renewed homage and a cost to the accused, as in 1303 and 1305. A partial cession (some towns) fits the Flemish case.
 
 **Still open:** whether the Gascony case needs checking against scholarship (Prestwich on Edward I; Sumption on the 1337 forfeiture) before event text uses it; whether the Flemish penalty mechanism in case 4 holds up; whether the Artois sheltering was the stated breach in 1337.
+
+
+### Research findings (14 December 2026): how a liege tried to prevent defection
+
+*Provisional and encyclopaedia-level, like the section above. This asks what tools an overlord had to keep a vassal from leaving, not how to punish one afterwards. Items marked "from memory" were not checked in this session.*
+
+**Tools the liege had**
+
+1. **Renewed homage and oaths.** Homage was renewed at each succession, and a peace could require it in person: the 1303 treaty had Edward I come to Amiens to swear fealty again. The oath mattered because breaking it made the act a felony, the basis for forfeiture.
+2. **Control of heirs and marriages (wardship and marriage).** A lord could take a minor heir's fief and have a say in the marriage of a vassal's daughter or widow, which stopped hostile marriage alliances and kept a fief out of rival hands. Britannica says it took hold above all in Normandy and England, so it was weaker in France's great fiefs.
+3. **Pulling the vassal's dependants into the liege's court.** After 1303 the French crown kept chipping away at English fiefs in Gascony by hearing appeals in the Parlement of Paris. This was prevention by legal pressure, and it weakened the vassal's rule without war.
+4. **Treaty guarantees.** Athis-sur-Orge (1305) imposed a yearly penalty of 20,000 pounds, an indemnity of 400,000, 600 knights for the king, demolition of the fortresses around the large cities, and pilgrimages by Bruges. In 1310 Pope Clement V, under pressure from Philip, threatened excommunication for failing the terms. Hostages were a standard tool: the 1303 treaty freed all hostages and Edward III left hostages for his debts in Brussels in 1340.
+5. **Rendability of castles** (from memory). A vassal could be bound to hand over his castles to the lord on demand. This was a common feudal guarantee but was not checked here.
+
+**What the cases suggest**
+
+- **Heavy guarantees did not stop defection and could provoke it.** Athis-sur-Orge was widely disliked in Flanders, riots followed in 1311, and the long peasant revolt of 1323–28 followed it. The French crown had to win at Cassel in 1328 to restore the count.
+- **A competing patron weakened every tool.** Edward III paid fiefs-rentes, pensions and subsidies to many Low Countries princes and lords in 1338–40 (Lyon's study). The grants started in liege homage but later came in simple homage, so one vassal could owe several lords. The overlord's claim was weakest where a rival could pay.
+- **Prevention was mostly about the incentive to stay.** The tools above either bound the vassal (oaths, hostages, marriages, guarantees) or made leaving expensive (penalties, excommunication). Outside the royal demesne their strength depended on how much power the liege actually had.
+
+**Implications for the mod (candidates for discussion, not decisions)**
+
+- A liege could have a small set of actions: *bind* (renew the oath, take hostages, arrange a marriage), *pay* (grant money or revenue), *pressure* (summon, hear appeals), and *guarantee* (add penalties to a treaty). Each costs something.
+- Heavy guarantees should raise the risk of revolt as well as lower the risk of defection. That keeps the choice interesting, and it is something the AI can weigh.
+- A rival patron paying the vassal should weaken the liege's tools, which fits the existing idea of "pull".
+
+**Still open:** the rendability of castles; whether liege homage actually took precedence in 1337 (the 1331 clarification at Edward III's homage is from memory); how much the prevention tools worked inside France's greater fiefs outside the royal demesne.
 
 ---
 
