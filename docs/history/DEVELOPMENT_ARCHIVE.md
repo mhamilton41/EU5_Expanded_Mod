@@ -258,3 +258,27 @@ Cosmetic observations (no fix made):
 - Vanilla still says "England has won!" on a French white peace (vanilla text, not set by the mod).
 
 Open design decision (yours): what happens when the non-historical side wins any war. Today it is a white peace plus a 60-month truce (event fao_hyw.6).
+
+## Test results, 7 Dec 2026 (`task/french-war1-treaty`)
+Passed in game, no mod entries in error.log:
+- War 1 French treaty: Aquitaine and Ponthieu to France, Jersey stays English, English cores in
+  France gone, homage modifier, England-Scotland truce, 240-month countdown, situation active.
+- Brittany revenge chain: 24-month event, French payment, 12-month roll, Brittany leaves France,
+  allies England and joins the war.
+- Revenge war: French win is total victory; English win returns land and cores, removes homage,
+  applies the 1360 treaty and moves to war 2.
+- War 3 pop-up and its land and subject changes.
+- Contested stripes appear once the treaty is torn up (faint, base looks more English than French).
+- A French subject's independence movement action is greyed out (vanilla rules may contribute).
+- Console shortcuts used: countdown set by hand, gold added, `occupy_war_enemies`. Saves were
+  copied to `save games backup 2026-12-07`.
+
+Partner options (commit 08269f1), from the post-treaty 1338 save with console setup:
+- Flanders an English vassal: free option only (no paid Flanders option), held-Flanders text, no
+  French payment event, still a vassal and no alliance added, in the revenge war.
+- Flanders independent, England at 335 gold: paid option shown, cost 148 (4 months), gold fell to
+  187. This covers both "335 gold" and "enough gold".
+
+Earlier passes (on `main`): Aquitaine setup; loyalty penalty; daily war score check; wars 1-3
+resolve and advance; war 4 French victory; Unconditional Surrender blocked (intended); war names;
+map mode colours (before the five-layer rewrite).

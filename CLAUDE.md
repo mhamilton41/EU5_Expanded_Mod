@@ -3,15 +3,17 @@
 Paradox script mod for Europa Universalis V 1.4.9. No build step, no automated tests.
 
 ## Where things are
-- `NOTES.md`: current behaviour, open bugs, review findings, untested items.
-- `DEVELOPMENT_LOG.md`: handoff, decisions, test results. Older history: `DEVELOPMENT_ARCHIVE.md`
+- `README.md`: index of documents and folders.
+- `STATUS.md`: current handoff, open work and questions, bugs, untested items.
+- `docs/CODE_MAP.md`: which file does what, saved variables, vanilla copies.
+- `docs/BEHAVIOUR.md`: how the mod behaves. Older history: `docs/history/DEVELOPMENT_ARCHIVE.md`
   (search it; never read it whole).
-- `TESTING.md`: console commands, logs, text overrides. Read only when testing.
+- `docs/TESTING.md`: console commands, logs, text overrides. Read only when testing.
 - `in_game/`: script and events. `main_menu/`: localization, modifiers, icons. Prefix `fao_`.
 - Vanilla game (read only): `C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis V\game`
 
 ## Rules
-- Files that override vanilla are full copies, listed with hashes in NOTES.md. Mark changes `FAO`.
+- Files that override vanilla are full copies, listed with hashes in docs/CODE_MAP.md. Mark changes `FAO`.
 - Edit script files only with the game closed. Script changes need a restart, most a new campaign.
 - Keep each file's encoding (localization .yml needs UTF-8 with BOM).
 - Ask first: publishing or uploading, deleting files or established mechanics, major design or
@@ -61,8 +63,8 @@ State the level in one line.
 - Rejected: one correction. Rejected again: find the cause, one more attempt, then stop and report.
 
 ## Context
-- Session start: read NOTES.md and "Current handoff" only; check `git status` and the branch.
-- Don't load ALLEGIANCE_DESIGN.md, TESTING.md or any file under `in_game/` unless the task
+- Session start: read STATUS.md only; check `git status` and the branch.
+- Don't load docs/design/ALLEGIANCE_DESIGN.md, docs/TESTING.md or any file under `in_game/` unless the task
   specifically requires it.
 - Search before reading; read only the needed lines; keep tool output short; don't reread.
 - New topic, new session. Update the handoff instead of relying on compaction.
@@ -100,5 +102,5 @@ passed test without a reason. Check `error.log` after in-game tests.
 
 ## Reporting and ending
 Report: what changed, files, what was tested and the result, commit, open problems. Ask only when a
-design decision blocks the work. After substantial work, update "Current handoff" (and NOTES.md if
+design decision blocks the work. After substantial work, update STATUS.md (and docs/BEHAVIOUR.md if
 behaviour or test status changed).

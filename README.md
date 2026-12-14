@@ -1,2 +1,43 @@
-# EU5_Expanded_Mod
-My EU5 mod
+# EU5 Expanded: French Administrative Overhaul
+
+A script mod for Europa Universalis V (built against 1.4.9, version 0.5.0). It adds a phased
+Hundred Years' War, an administration map mode for France and England, a disputed Aquitaine and
+tighter subject rules. Needs a new campaign. The game loads this folder directly.
+
+## Start here
+
+1. **[STATUS.md](STATUS.md)**: what is being worked on, what is waiting on whom, open bugs and
+   untested items.
+2. **[CLAUDE.md](CLAUDE.md)**: the working rules (what needs approval, testing, git).
+3. Then only the document the task needs, from the table below.
+
+## Documents
+
+| File | What it holds | Read it when |
+|---|---|---|
+| [STATUS.md](STATUS.md) | Current handoff, open work, questions, bugs, untested items, roadmap | every session |
+| [CLAUDE.md](CLAUDE.md) | Working rules and design principles | every session |
+| [docs/CODE_MAP.md](docs/CODE_MAP.md) | Which file does what, saved variables, events, vanilla copies | before touching code |
+| [docs/BEHAVIOUR.md](docs/BEHAVIOUR.md) | How the mod behaves in game, system by system | changing or explaining a feature |
+| [docs/TESTING.md](docs/TESTING.md) | Verified console commands, logs, text overrides | testing |
+| [docs/design/ALLEGIANCE_DESIGN.md](docs/design/ALLEGIANCE_DESIGN.md) | Draft design for defection and forfeiture, not implemented | allegiance work |
+| [docs/history/DEVELOPMENT_ARCHIVE.md](docs/history/DEVELOPMENT_ARCHIVE.md) | Old notes and test results, oldest first | search it, never read it whole |
+
+## Folders
+
+| Folder | Contents |
+|---|---|
+| `in_game/` | Script, events and the map mode (see the code map) |
+| `main_menu/` | Localization, modifiers, colours, icons |
+| `.metadata/` | Mod name, version and supported game version |
+| `docs/` | Documentation; the game does not load it |
+| `.claude/` | `developer` and `reviewer` agent definitions |
+
+Script names use the `fao_` prefix.
+
+## Keeping this current
+
+- What is being worked on changes: update `STATUS.md`.
+- The mod behaves differently: update `docs/BEHAVIOUR.md`.
+- A file, variable, event or vanilla copy is added or removed: update `docs/CODE_MAP.md`.
+- A fact belongs in one of these files only. Link to it from the others.

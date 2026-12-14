@@ -1,0 +1,89 @@
+# Code map
+
+Paths are relative to the mod root. Behaviour is described in [BEHAVIOUR.md](BEHAVIOUR.md).
+
+## Mod files by system
+
+### Phased Hundred Years' War
+
+| File | Contents |
+|---|---|
+| `in_game/common/scripted_effects/fao_hyw_effects.txt` | The core: monthly and daily checks, winner logic, treaties and land lists, war 1 homage branch, partner chain, total victories. Header lists the variables |
+| `in_game/common/scripted_triggers/fao_hyw_triggers.txt` | Is this a HYW war; can the partner be courted |
+| `in_game/events/fao_hyw_events.txt` | Events `fao_hyw.1` to `.4` and `.6` to `.11` |
+| `in_game/common/peace_treaties/fao_hyw_peace.txt` | A never-allowed treaty that blocks negotiated peace |
+| `main_menu/localization/english/fao_hyw_l_english.yml` | Event and treaty text |
+| `main_menu/localization/english/replace/fao_war_names_l_english.yml` | War name override |
+
+Events: `.1` treaty torn up, `.2` 1360, `.3` reconquest, `.4` 1429, `.6` white peace, `.7` French
+win in war 1, `.8` England picks a partner, `.9` France may pay, `.10` partner joins, `.11` partner
+stays out.
+
+### Administration map mode, Aquitaine and subject rules
+
+| File | Contents |
+|---|---|
+| `in_game/common/scripted_effects/fao_effects.txt` | Location classification (relationship, zone, realm, layer), location modifiers, Aquitaine setup and end of homage, union loyalty |
+| `in_game/common/scripted_triggers/fao_triggers.txt` | War involvement, independence rules, disloyal union, realm and distance tests |
+| `in_game/common/script_values/fao_values.txt` | 160% strength margin |
+| `in_game/common/subject_types/fao_subject_types.txt` | `fao_french_fief_union` |
+| `in_game/gfx/map/map_modes/map_modes.txt` | Vanilla copy plus the Administration map mode and fief stripes |
+| `main_menu/common/static_modifiers/fao_modifiers.txt` | Label, loyalty, homage and control modifiers |
+| `main_menu/common/named_colors/fao_colors.txt` | Stripe, layer and original country colours. `fao_admin_5` is layer 1, `fao_admin_1` is layer 5 |
+| `main_menu/localization/english/fao_l_english.yml` | Modifier, map mode, tooltip and subject type text |
+| `main_menu/gfx/interface/icons/` | Map mode and subject type icons |
+
+### Hooks
+
+`in_game/common/on_action/fao_on_actions.txt` is the entry point for everything that runs:
+
+| When | Does |
+|---|---|
+| game start | set up Aquitaine, classify land, union loyalty |
+| yearly (FRA) | reclassify land |
+| owner or subject type change | update the affected land and loyalty |
+| monthly | Aquitaine and contested colours, union loyalty, veteran flag, war phases, conquest status |
+| before an England-France war | end homage, start the daily war score check |
+| daily while at war (self-scheduled) | partner joins, war score check |
+
+## Vanilla copies
+
+Full copies of 1.4.9 files. Changes are marked `FAO`. All paths are under `in_game/`.
+
+| File | The mod's change | SHA256 of vanilla original (first 16) |
+|---|---|---|
+| `gfx/map/map_modes/map_modes.txt` | stripes on Terrain and Political; Administration map mode appended | BE150357FB1DACDB |
+| `common/casus_belli/hundred_years_war.txt` | no white peace or surrender; battles give up to 75% | F32F6C72E127D441 |
+| `common/casus_belli/independence.txt` | war and strength restriction | EE70620AE357B015 |
+| `common/casus_belli/resist_annexation.txt` | same restriction | 2889CD9FD0AD9667 |
+| `common/international_organizations/independence_movement.txt` | no creating or joining while barred | 5E1A7085DDF95C04 |
+| `common/situations/hundred_years_war.txt` | location-count and dated endings removed; French claim gated in the alternate branch | C4B8528F292F0C9B |
+| `common/peace_treaties/claim_french_throne.txt` | disabled | 937C7B4D245DF597 |
+| `common/generic_actions/hundred_years_war.txt` | papal mediation disabled; no French claim on England in the alternate branch | F30739C6C490ED45 |
+
+All eight hashes matched the installed game on 13 Dec 2026. After a game patch, compare each
+original's hash; if it differs, rebuild the copy and re-apply the mod's changes. In the game's
+`game\in_game` folder:
+
+```powershell
+Get-FileHash common\situations\hundred_years_war.txt
+```
+
+## Saved variables
+
+Adding or changing one needs the owner's approval.
+
+| Scope | Variables | Meaning |
+|---|---|---|
+| global | `fao_hyw_step`, `_last`, `_countdown`, `_settled`, `_over`, `_watching` | war number, last winner, truce clock, treaty in force, war decided, daily check scheduled |
+| global | `fao_hyw_alt`, `_partner`, `_bribed`, `_rolled`, `_pact`, `_pact_held` | alternate branch and partner chain |
+| country | `fao_hyw_taken` | taken by the war 1 treaty |
+| country | `fao_disputed_fief`, `fao_settled_fief` | contested fief, or France has surrendered the claim |
+| country | `fao_hyw_veteran`, `fao_admin_v3` | took a side in the war; one-time upgrade done |
+| location | `fao_hyw_forfeited` | taken from England by the war 1 treaty |
+| location | `fao_relationship`, `fao_tier`, `fao_realm`, `fao_zone` | classification; values listed at the top of `fao_effects.txt` |
+
+## Editing
+
+Edit script only with the game closed (editing while it ran was followed by a crash). Keep each
+file's encoding; localization `.yml` needs UTF-8 with BOM.
