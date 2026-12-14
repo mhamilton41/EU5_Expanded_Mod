@@ -49,10 +49,10 @@ All are in the alternate branch (France wins war 1). Console commands: [docs/TES
 ## Waiting on the owner
 
 - The five decisions in section 12 of the allegiance design.
-- Whether allegiance "Slice 1" counts under roadmap 0.1 or 0.6.
+- Decided (14 Dec): allegiance "Slice 1" counts under roadmap 0.6.
 - Whether dominions belong in administration layer 3.
-- The Git rule in `CLAUDE.md` says "local only; no remote or push without approval", but the repo
-  now has a GitHub remote. Should the rule change?
+- Decided (14 Dec): the old "local only" Git rule may change. `CLAUDE.md` already carries the push
+  and merge policy, so nothing more is needed unless the owner wants it adjusted.
 
 ## Open bugs and gaps
 
