@@ -1,7 +1,7 @@
 # Path to the 1836 map (plan draft, 13 Dec 2026)
 
 Goal: a campaign starting 1 Jan 1337 should reach the owner's target map by 1 Jan 1836.
-Status: proposal only. Nothing here is approved or built.
+Status: plan under discussion. The owner's decisions are under "Decided". Nothing is built.
 
 ## Evidence and its limits
 
@@ -55,10 +55,8 @@ mostly settled by about 1650 and neither depends on the other sets.
 
 ## Needs the owner's approval
 
-1. Widening the mod from a French overhaul to a worldwide one, and whether that is the same mod or a
-   separate one.
-2. Where this sits against the roadmap, the allegiance design and the cleanup retests.
-3. Per change, later: overriding any vanilla file, new saved variables, any forced border transfer
+1. Where this sits against the roadmap, the allegiance design and the cleanup retests.
+2. Per change, later: overriding any vanilla file, new saved variables, any forced border transfer
    (fallback events included).
 
 ## Decided
@@ -69,6 +67,8 @@ AI), with fallback events for a few anchor outcomes.
 **Which outcomes get a fallback event (owner, 13 Dec 2026): "all the great powers".** Read as the
 United Kingdom, France, Russia, Austria, Prussia, Qing China and the United States.
 
+**Where the worldwide changes go (owner, 13 Dec 2026): in this mod.**
+
 ## Open question
 
-Do the worldwide changes go in this mod or a separate one?
+When do the Step 0 observer runs happen?
