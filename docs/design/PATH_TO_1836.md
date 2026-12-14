@@ -55,7 +55,7 @@ mostly settled by about 1650 and neither depends on the other sets.
 
 ## Needs the owner's approval
 
-1. Where this sits against the roadmap, the allegiance design and the cleanup retests.
+1. Where this sits against the roadmap.
 2. Per change, later: overriding any vanilla file, new saved variables, any forced border transfer
    (fallback events included).
 
@@ -69,6 +69,5 @@ United Kingdom, France, Russia, Austria, Prussia, Qing China and the United Stat
 
 **Where the worldwide changes go (owner, 13 Dec 2026): in this mod.**
 
-## Open question
-
-When do the Step 0 observer runs happen?
+**Timing (owner, 13 Dec 2026):** the Step 0 observer runs, and so the rest of this plan, start after
+the Hundred Years' War retests and the allegiance work. No open question until then.

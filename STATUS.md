@@ -105,7 +105,8 @@ Passed tests are in the archive under "Test results".
 **Long-range goal:** a campaign starting 1 Jan 1337 should reach the owner's 1836 target map by
 1 Jan 1836. The overview files for it (`baseline_summary_1836.md`, `baseline_vs_target_1836.md`,
 `baseline_run_notes.md`, `target_map_1836.png`) are not in this repo. The proposed plan is
-[docs/design/PATH_TO_1836.md](docs/design/PATH_TO_1836.md); it waits on the owner.
+[docs/design/PATH_TO_1836.md](docs/design/PATH_TO_1836.md); it starts after the cleanup retests and
+the allegiance work (owner, 13 Dec).
 
 **Roadmap (owner):** 0.1 relationship tiers, 0.2 revenue and taxation, 0.3 appanages and fiefs,
 0.4 centralization and resistance, 0.5 English claims and Aquitaine, 0.6 war events and treaties,
