@@ -62,17 +62,16 @@ Run by Claude on the owner's PC; results passed on by the coordinator.
 | Hidden labels `.3`, `.4`, `.5`, `.7` | **Pass** | |
 | Trust entry "Took Our Vassal" | **Pass** | -19.66 |
 | AI-list warning for `fao_end_truce_action` | **Pass** | Gone |
-| "End the Truce" removes the truce | **Fail, fixed below** | It removed the truce on the actor's side only. After France used it England still had a truce with France, and the reverse |
+| "End the Truce" removes the truce | **Fail, fixed below, then Pass on retest (15 Dec)** | It removed the truce on the actor's side only. After France used it England still had a truce with France, and the reverse |
 
 Console-only error: `add_casus_belli` target error at `fao_allegiance_events.txt:180` when the event
 option is fired from the console without scopes. Not reachable in normal play.
 
-**Fix, not tested in game (15 Dec):** new `fao_remove_truce_both_sides` in
+**Fix (15 Dec), retest passed in game the same day.** New `fao_remove_truce_both_sides` in
 `fao_allegiance_effects.txt` (neutral file) removes the truce from both countries. Used by
-`fao_end_truce_action` and by option `.2.c`, which had the same one-sided call. **Needs an in-game
-retest by the device thread:** use "End the Truce" (France and England), then check
-`has_truce_with` from both sides (England has none left). Also unknown: whether the leftover
-one-sided truce blocked a real war declaration; the early war test passed, so the leftover truce may not block it.
+`fao_end_truce_action` and by option `.2.c`, which had the same one-sided call. The pass was reported to
+this thread through the coordinator; the check details are not recorded here. Still unknown: whether the
+leftover one-sided truce blocked a real war declaration; the early war test passed, so it may not.
 
 ## Allegiance Slice 1 (14 Dec 2026): built, tested in game 15 Dec (table above)
 
@@ -257,6 +256,8 @@ wait for the allegiance work (owner, 15 Dec). The proposed plan is
 [docs/design/PATH_TO_1836.md](docs/design/PATH_TO_1836.md); it starts after the cleanup retests and
 the allegiance work (owner, 13 Dec). Step 0 started 15 Dec; its work sheet is in that file.
 
-**Roadmap (owner):** 0.1 relationship tiers, 0.2 revenue and taxation, 0.3 appanages and fiefs,
-0.4 centralization and resistance, 0.5 English claims and Aquitaine, 0.6 war events and treaties,
-0.7 Burgundy, Armagnacs and civil war, 1.0 complete.
+**Roadmap (owner, kept 15 Dec):** 0.1 relationship tiers, 0.2 revenue and taxation, 0.3 appanages and
+fiefs, 0.4 centralization and resistance, 0.5 English claims and Aquitaine, 0.6 war events and treaties,
+0.7 Burgundy, Armagnacs and civil war, 1.0 complete, **1.1 the 1836 end date and historical content**,
+**2.1 fun content (to define)**. State per version, and the proposals for the owner to decide, are in
+[docs/SCOPE.md](docs/SCOPE.md) section C.
