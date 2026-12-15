@@ -80,8 +80,11 @@ State the level in one line.
 Match effort to risk, and say which was done: code inspection, static check (braces, keys, vanilla
 syntax), in-game test, full playthrough. "Not tested in game" when that is so. Don't repeat a
 passed test without a reason. Check all logs in the logs folder after in-game tests, not just `error.log`.
-When Claude can reach the owner's device it runs the in-game tests itself and reads every log. When it
-cannot, it says so plainly in the report and leaves the test steps in STATUS.md.
+Claude runs the in-game tests itself; the owner does not. Where the game needs access, Claude requests
+it (the 24-hour grant for Europa Universalis V) and reads every log in the logs folder afterwards. Only
+when access is refused or the device cannot be reached does Claude say so plainly in the report, leave
+the test steps in STATUS.md and mark the change "not tested in game". Never hand the tests to the owner
+by default.
 
 ## Git
 - `origin` is the GitHub repository. `main` holds accepted work. Pushing follows the policy below.
@@ -97,6 +100,10 @@ cannot, it says so plainly in the report and leaves the test steps in STATUS.md.
   intended changes are included. Never commit unrelated or unreviewed changes (reviewed means that
   diff check, plus the reviewer where required above).
 - The game loads this folder, so switch branches with the game closed.
+- After every merge to `main`, Claude updates the owner's mod folder itself, without asking: check the
+  game is closed and the tree is clean (`git status`), switch the folder to `main`, pull and verify the
+  commit hash. If the game is running or the tree has uncommitted work, stop and report; never discard
+  work. The owner is never asked to do the switch or pull.
 - Never attempt Git network operations (push, fetch, clone) from the blocked Cowork cloud VM. Use
   the established Windows Remote Control session for authorized fetches and pushes.
 - PowerShell may lack git on PATH:
