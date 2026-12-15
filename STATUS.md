@@ -26,8 +26,8 @@ No script changed.
 
 ## Allegiance Slice 1 (14 Dec 2026): built, not tested in game
 
-Branch `claude/project-thread-bpkh3q`, draft pull request. Needs the owner's approval for the new saved
-variable `fao_treaty_allegiance` and a reviewer pass before merging. What it does is in
+Merged to `main` as pull request 9 (14 Dec). The owner merged it; approval of the new saved variable
+`fao_treaty_allegiance` was not stated in words. Not tested in game yet. What it does is in
 [BEHAVIOUR.md](docs/BEHAVIOUR.md); the decisions behind it are section 12 of the design.
 
 **Test steps** (new 1337 campaign, game closed while the files are copied; check every log in the
@@ -49,19 +49,30 @@ logs folder afterwards, not only `error.log`):
    while the situation is active; an ally's subject can.
 6. Watch for a war that starts early after "end the truce": the scripted next war should still start
    when the countdown ends.
+7. **24-month truce right** (built 15 Dec): after step 3 with "We cannot stop them" or "Protest" for the
+   old liege, check that it has the modifier "Right to End the Truce" (tooltip shows the time left) and,
+   in the Hundred Years' War situation, the action "End the Truce". Use it: the truce with the other
+   crown should go with no truce-break penalty (no opinion or prestige hit from `on_truce_broken`), and
+   the modifier should go too. Then check: the action is not offered once the modifier ends (advance
+   24 months, or `effect c:FRA = { remove_country_modifier = fao_truce_right }`), nor when no truce
+   exists; option "End the truce... and make them pay" also removes the modifier; the AI crown uses it
+   when strong. Check every log for errors naming `fao_end_truce_action` or `fao_truce_right`. If the
+   action shows blank text, the localization keys `fao_end_truce_action` and `_desc` are the first
+   suspects; the generic action syntax is copied from `hyw_defect_action` but nothing was run.
 
 **Trust penalty (15 Dec 2026): built, not tested in game.** Protesting in `fao_allegiance.2` now also
 adds trust modifier `fao_trust_took_our_vassal` (-20, fades 2 a year) for the old liege toward the crown
 that took its vassal (new file `in_game/common/biases/fao_trust.txt`). Extra test steps:
-7. Start the game and check all logs for errors naming `fao_trust_took_our_vassal` or
+9. Start the game and check all logs for errors naming `fao_trust_took_our_vassal` or
    `add_trust_equilibrium`.
-8. After step 3, choose "Protest" as the old liege. Open the diplomatic view of the old liege and the
+10. After step 3, choose "Protest" as the old liege. Open the diplomatic view of the old liege and the
    other crown: opinion should show "Took Our Vassal" and trust should show the same entry, about 20
    lower than before. Check the other options (let them go, end the truce) add no trust entry.
    Whether the penalty sits on the liege's trust in the patron, or the reverse, is not confirmed
    from the game files; if it is reversed, swap to `reverse_add_trust_equilibrium`.
 
-**Known limits.** No hidden-number labels, no 24-month standing right to end the truce, no secret-talks stage. The war 1 French win treaty does not set `fao_treaty_allegiance`.
+**Known limits.** No hidden-number labels, no secret-talks stage. The 24-month truce right and the trust
+penalty were added 15 Dec, untested; the truce right ends the truce only, with no casus belli on the defector. The war 1 French win treaty does not set `fao_treaty_allegiance`.
 The 160% replacement (patron strength, expiring flag) is not built; `fao_hyw_veteran` is now unused.
 
 ## Next steps
@@ -124,9 +135,12 @@ expected duplicate key `HUNDRED_YEARS_WAR_NAME`.
 - `fao_hyw.6` (white peace for a win against history) looks unreachable since the war 1 treaty was
   added: every such win is now either that treaty or the same side winning twice. Code inspection
   only (13 Dec).
-- The 1360 treaty moves AMG, IJO, AST, COM, PER, VNT and ANG to England even if they have left
-  France, so after an English revenge win the rule "anyone who has left France stays" does not hold
-  for those seven. Code inspection only (13 Dec).
+- Fixed 15 Dec, not tested in game: the 1360 treaty moved AMG, IJO, AST, COM, PER, VNT and ANG to
+  England even if they had left France. `fao_switch_to_england` (also used by the 1429 treaty) now
+  moves only a country that is still a French subject. Test: let England win war 1 (alternate or
+  normal branch) with one of the seven independent or a subject of another country, and another
+  still a French subject. After the 1360 treaty the first must stay where it was and the second must
+  be an English vassal.
 
 ### Review findings on the revenge chain, not fixed
 

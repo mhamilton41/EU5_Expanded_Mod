@@ -61,7 +61,18 @@ France, in a truce too. What changed is what follows:
    events say so.
 
 Not in this slice: secret talks, a yearly check across Europe, the hidden-number labels (loyal,
-wavering, in talks), a deferred right to end the truce within 24 months. The trust penalty is built (protest option only).
+wavering, in talks). The trust penalty is built (protest option only; `fao_trust_took_our_vassal`: -20,
+fades 2 a year).
+
+**Standing right to end the truce (built 15 Dec 2026, not tested in game).** When the other crown
+accepts a defector (`fao_allegiance.1`, option "We receive their homage"), the old liege gets the country
+modifier `fao_truce_right` for 24 months. While it lasts, England or France has the action "End the
+Truce" (`fao_end_truce_action`, in the Hundred Years' War situation): it removes the truce with the other
+crown, with no truce-break penalty, and uses the right up. It works only against the other crown, and
+only while a truce between the crowns exists. Choosing "End the truce... and make them pay" in
+`fao_allegiance.2` spends the right as well. The action ends the truce only; unlike that event option it
+gives no casus belli on the defector. The AI uses it when it is at least half as strong as the other crown
+and not at war.
 
 ## Phased Hundred Years' War
 
@@ -108,8 +119,11 @@ Saved country variable `fao_hyw_taken` (user-approved):
   revenge war (after the return on an English win; on a French win it is only removed).
 
 The partner-alliance break, the return of taken subjects, the refund and the held-Flanders text passed
-in game on 13 Dec (results in [STATUS.md](../STATUS.md)). The 1360 treaty moves AMG, IJO, AST, COM,
-PER, VNT and ANG to England even if they have left France (code inspection).
+in game on 13 Dec (results in [STATUS.md](../STATUS.md)).
+
+`fao_switch_to_england` (the 1360 treaty's AMG, IJO, AST, COM, PER, VNT and ANG, and the 1429
+treaty's list) moves a country to England only while it is still a French subject. One that has left
+France stays where it is (fixed 15 Dec 2026, not tested in game).
 
 A proposed `fao_hyw_stall_fallback` was removed after the reviewer rejected it: it left partner
 variables behind and fired outside Hundred Years' War wars. It is not in the mod.
