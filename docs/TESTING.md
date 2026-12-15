@@ -31,7 +31,37 @@ In order: set up the mod's war state, declare, end the war, clear the truce and 
 - `cb =` instead of `type =` starts a No Casus Belli war (ignored by the mod, logs a script error).
 - A player-controlled country does not declare automatically.
 
+## Driving the game with computer use (verified 15 Dec 2026, game 1.4.10)
+- Start: `Start-Process "steam://rungameid/3450310"`, wait about 25 s. The Paradox launcher is for EU4 only.
+  Request access for `Steam`, `paradox launcher.exe` and (once running) `eu5.exe`, with clipboard write.
+- Stop: `Stop-Process -Id <eu5 id>`. The playset "mod" loads the mod folder; New Game from the menu
+  starts a 1337 observer game (`tag FRA`, then "Play as France").
+- Console: backtick opens it, then click the input box (about 216,566 on a 1456x819 frame) before
+  typing every time. Typing without the box focused sends the letters to the game as hotkeys. Long
+  strings paste fine; the first Return after typing sometimes needs repeating.
+- Escape opens the game menu: do not use it to close panels. Close with the panel's own button.
+- Situation panel: click the first banner in the top bar (about 492,62). Actions are listed under
+  "Main Actions". The action named "Betray our Allegiance" is a different vanilla action; the mod's
+  defection chain is "Attempt Defection" (`hyw_defect_action`). Hovering shows requirements.
+- The situation starts after 1 June 1337 once `event hundred_years_war.200` is settled ("ill-advised"
+  option), then `run_months 2`. `run_cancel` stops a run. Event pop-ups pause the run.
+- Tags: Artois `ARS`, Brittany `BRI`, Armagnac `AMG`. `c:ART` is Arlat.
+- An event can be fired for testing with its scopes saved first, and the options then run correctly:
+  `effect c:BRI = { save_scope_as = actor c:ENG = { trigger_event_non_silently = fao_allegiance.1 } }`.
+  For `fao_allegiance.2` also `c:ENG = { save_scope_as = fao_patron }`. The console line and the
+  tooltips then show `ERROR: actor` text; ignore it.
+- `effect c:ENG = { add_spy_network = { target = c:BRI value = 60 } }` works.
+- Hidden labels: `effect c:BRI = { fao_allegiance_labels = yes }` as the subject (event .3 to .5) or
+  as the lord with a spy network of 50 or more (.6, .7).
+- Peace for the truce tests: `effect c:FRA = { random_current_war = { save_scope_as = w } white_peace = scope:w }`.
+- Ownership checks: `effect c:BRI = { if = { limit = { overlord ?= c:ENG } add_gold = 3 } }` prints a
+  gain only if true. Use a different amount per check.
+
 ## Logs (`Documents\Paradox Interactive\Europa Universalis V\logs`)
+- A long session rotates `error.log` into `error.1.log` to `error.3.log` (about 1 MB each); read all four.
+- While a `fao_allegiance.1` or `.2` pop-up is open for a country that is not its target, the game
+  redraws it every frame and logs hundreds of "Undefined event target" and `fao_patron` errors a second
+  (the tooltips have no scopes). Log noise only; it stops when the pop-up is closed.
 - Check every log written during the run, not only `error.log`.
 - `error.log`: check first.
 - `debug.log`: loader detail, including keys "defined in multiple files" (not in error.log). It also

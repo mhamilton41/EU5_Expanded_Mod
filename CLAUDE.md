@@ -83,6 +83,17 @@ passed test without a reason. Check all logs in the logs folder after in-game te
 When Claude can reach the owner's device it runs the in-game tests itself and reads every log. When it
 cannot, it says so plainly in the report and leaves the test steps in STATUS.md.
 
+**In-game testing is automatic (owner, 15 Dec 2026).** After a gameplay change is merged, Claude does
+not wait to be asked and does not hand the test steps to the owner:
+1. Confirm the game is closed and the mod folder's working tree is clean, then switch the mod folder
+   to `main` and pull. (The game loads the mod folder, not a worktree.)
+2. Request the computer-use access it needs (Steam, Paradox launcher, the game; valid for 24 hours),
+   start the game, run the STATUS.md test steps, and read every log in the logs folder.
+3. Report pass or fail per feature, and what could not be tested and why. Small fixes the test shows
+   go in a separate pull request, merged after the usual checks.
+4. Close the game when done (only the process Claude started).
+Practical notes for driving the game are in docs/TESTING.md.
+
 ## Git
 - `origin` is the GitHub repository. `main` holds accepted work. Pushing follows the policy below.
 - Gameplay changes of medium size or more go on a feature branch (`task/<name>`, or the branch a cloud

@@ -24,7 +24,33 @@ cost and the English-held Flanders options.
 **Last documentation work** (13 Dec): docs reorganised into `README.md`, `STATUS.md` and `docs/`.
 No script changed.
 
-## Allegiance Slice 1 (14 Dec 2026): built, not tested in game
+## In-game test run, 15 Dec 2026 (game 1.4.10, mod folder on `main` at 49f0215)
+
+Run by Claude on the owner's PC, new 1337 campaign, then France, England and Brittany. All logs read
+(`error.log` rotated into `error.1` to `error.3`, `game.log`, `debug.log`).
+
+| Feature | Result | What was seen |
+|---|---|---|
+| Startup, all new files | **Pass** | No parse or key errors from the mod. One warning (`fao_end_truce_action` in no AI list), now fixed by `fao_allegiance_list.txt` and confirmed gone |
+| `fao_allegiance.1` / `.2` text and options | **Pass** | Plain, truce and treaty text all show with names; three options on `.2` |
+| `.1` "Receive them" | **Pass** | Brittany became England's vassal, 10-year cooldown on the defect action, old liege got `fao_truce_right` |
+| AI defection through the real action | **Pass** | Artois defected to England from the monthly AI run; the chain ran with the right names |
+| 24-month truce right | **Pass** | After a white peace, "End the Truce" showed with text, asked to confirm, removed the truce and the modifier. Truce-break penalty not measured |
+| Hidden labels | **Pass** | `.4` for the subject, `.6` for the lord with a spy network of 60. `add_spy_network` and `spy_network` syntax are valid. `.3`, `.5`, `.7` not seen |
+| 1360 gap fix | **Pass** | `fao_switch_to_england` left an independent country alone and moved a French subject (Armagnac) to England |
+| Trust penalty | **Partly tested** | Protest ran with no error, the modifier file and effect match vanilla usage. The entry was not seen in the diplomacy view (icon-only list) |
+
+Not tested: the strength rule for independence wars (step 5), a war that starts early after "end the
+truce" (step 6), `.3`, `.5`, `.7`, the AI using "End the Truce", the opinion modifier in the UI.
+
+Findings: (1) While `fao_allegiance.1` or `.2` is open as a notification for a country that is not its
+target, the game redraws it every frame and logs hundreds of `fao_liege` / `fao_patron` errors a second
+(2,000+ in 15 s). Log noise only; not fixed (the tooltips have no scopes). (2) Vanilla `add_casus_belli`
+errors from `on_action/_hardcoded.txt:1126` and `independence_movement.txt:177` appear after
+`add_liberty_desire = 100`; vanilla, not the mod. (3) The vanilla action called "Betray our Allegiance"
+is not the mod's defection; the chain starts from "Attempt Defection" (`hyw_defect_action`).
+
+## Allegiance Slice 1 (14 Dec 2026): built, tested in game 15 Dec (table above)
 
 Merged to `main` as pull request 9 (14 Dec). The owner merged it; approval of the new saved variable
 `fao_treaty_allegiance` was not stated in words. Not tested in game yet. What it does is in
@@ -155,7 +181,7 @@ expected duplicate key `HUNDRED_YEARS_WAR_NAME`.
 - `fao_hyw.6` (white peace for a win against history) looks unreachable since the war 1 treaty was
   added: every such win is now either that treaty or the same side winning twice. Code inspection
   only (13 Dec).
-- Fixed 15 Dec, not tested in game: the 1360 treaty moved AMG, IJO, AST, COM, PER, VNT and ANG to
+- Fixed 15 Dec, tested in game 15 Dec (passed, see the test table): the 1360 treaty moved AMG, IJO, AST, COM, PER, VNT and ANG to
   England even if they had left France. `fao_switch_to_england` (also used by the 1429 treaty) now
   moves only a country that is still a French subject. Test: let England win war 1 (alternate or
   normal branch) with one of the seven independent or a subject of another country, and another
