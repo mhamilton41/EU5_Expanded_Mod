@@ -155,6 +155,7 @@ variables behind and fired outside Hundred Years' War wars. It is not in the mod
 
 ## Open design points
 
-- Dominions are in layer 3.
+- Dominions are in layer 3 in the script. The owner's tentative view (15 Dec 2026) is layer 4, because
+  they are more autonomous than vassals; not built.
 - Starting values, land lists and truce lengths are first proposals.
 - Imperial Flanders is not separated from Crown Flanders.

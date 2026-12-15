@@ -1,4 +1,4 @@
-# EU5 Expanded: French Administrative Overhaul
+# EU5 2.0 (EU5 Expanded)
 
 A script mod for Europa Universalis V (built against 1.4.9, version 0.5.0). Scope: an overhaul of
 the base game to be more historical and fun, starting with France ([docs/SCOPE.md](docs/SCOPE.md)).
@@ -24,6 +24,7 @@ disputed Aquitaine and tighter subject rules. Needs a new campaign. The game loa
 | [docs/TESTING.md](docs/TESTING.md) | Verified console commands, logs, text overrides | testing |
 | [docs/design/ALLEGIANCE_DESIGN.md](docs/design/ALLEGIANCE_DESIGN.md) | Draft design for defection and forfeiture, not implemented | allegiance work |
 | [docs/design/PATH_TO_1836.md](docs/design/PATH_TO_1836.md) | Proposed plan for reaching the 1836 map, not approved | 1836-goal work |
+| [docs/baseline/README.md](docs/baseline/README.md) | Vanilla observer run (1337 to 1836) and how it differs from the 1836 target map | 1836-goal work |
 | [docs/history/DEVELOPMENT_ARCHIVE.md](docs/history/DEVELOPMENT_ARCHIVE.md) | Old notes and test results, oldest first | search it, never read it whole |
 
 ## Folders
@@ -36,7 +37,8 @@ disputed Aquitaine and tighter subject rules. Needs a new campaign. The game loa
 | `docs/` | Documentation; the game does not load it |
 | `.claude/` | `developer` and `reviewer` agent definitions |
 
-Script names use the `fao_` prefix.
+Script names use the `fao_` prefix. The mod's display name is EU5 2.0; its id (`french_overhaul`), folder name and
+`fao_` prefix are unchanged on purpose, because changing them could break saves.
 
 ## Keeping this current
 

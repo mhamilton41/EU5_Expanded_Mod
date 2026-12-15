@@ -186,7 +186,8 @@ expected duplicate key `HUNDRED_YEARS_WAR_NAME`.
   run (request game access), not the owner's.
 - Decided (14 Dec): the five decisions in section 12 of the allegiance design (answers recorded there).
 - Decided (14 Dec): allegiance "Slice 1" counts under roadmap 0.6.
-- Whether dominions belong in administration layer 3.
+- Dominions: the owner's tentative view (15 Dec) is administration layer 4, not 3, because they are
+  more autonomous than vassals (Dominion of Canada). Not final and not built; the script still uses layer 3.
 - Decided (14 Dec): the old "local only" Git rule may change. `CLAUDE.md` already carries the push
   and merge policy, so nothing more is needed unless the owner wants it adjusted.
 
@@ -250,7 +251,9 @@ workstream are in [docs/SCOPE.md](docs/SCOPE.md).
 
 **Long-range goal:** a campaign starting 1 Jan 1337 should reach the owner's 1836 target map by
 1 Jan 1836. The overview files for it (`baseline_summary_1836.md`, `baseline_vs_target_1836.md`,
-`baseline_run_notes.md`, `target_map_1836.png`) are not in this repo. The proposed plan is
+`baseline_run_notes.md`) are in [docs/baseline/](docs/baseline/README.md); `target_map_1836.png` is
+not in the repo or the project files. The observer runs in Step 0 are vanilla (no mods) and do not
+wait for the allegiance work (owner, 15 Dec). The proposed plan is
 [docs/design/PATH_TO_1836.md](docs/design/PATH_TO_1836.md); it starts after the cleanup retests and
 the allegiance work (owner, 13 Dec). Step 0 started 15 Dec; its work sheet is in that file.
 

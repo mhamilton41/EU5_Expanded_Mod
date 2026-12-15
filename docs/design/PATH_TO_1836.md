@@ -10,7 +10,8 @@ Status: plan under discussion. The owner's decisions are under "Decided". Nothin
 - Ranked from the written comparison table; the target map image itself was not reviewed.
 - The viewer probably hides unions and subjects: the run notes show no English land in France even in
   1337, although Aquitaine starts under England's ruler. Check "missing" Portugal the same way.
-- The source files (baseline summary, comparison table, run notes) are not in this repository.
+- The source files (baseline summary, comparison table, run notes) are in [../baseline/](../baseline/README.md)
+  (added 15 Dec 2026). The target map image is still not in the repository.
 
 ## Gaps, largest first
 
@@ -68,6 +69,9 @@ United Kingdom, France, Russia, Austria, Prussia, Qing China and the United Stat
 
 **Where the worldwide changes go (owner, 13 Dec 2026): in this mod.**
 
+**Observer runs (owner, 15 Dec 2026): vanilla, no mods.** They test why existing vanilla content stalls,
+so they do not depend on the allegiance work and can run alongside it.
+
 **Timing (owner, 13 Dec 2026):** the Step 0 observer runs, and so the rest of this plan, start after
 the Hundred Years' War retests and the allegiance work. Those retests passed on 15 Dec, and the owner
 asked to start the 1836 work the same day (scope: an overhaul of the base game to be more historical
@@ -93,7 +97,8 @@ conditions):
    Tribes" and "Later Jin" never reach it?
 3. The Middle Kingdom international organisation: how a leader changes, and what breaks it up.
 
-**0b. Observer runs** (two runs, new 1337 campaign, observer mode, mod folder on `main`). Save at about
+**0b. Observer runs** (two runs, new 1337 campaign, observer mode, vanilla game with no mods: owner,
+15 Dec 2026, who already did one vanilla run). Save at about
 1450, 1575, 1650, 1750 and 1836, and record at each save:
 - Has the Hundred Years' War ended, and how? Who holds England's and France's land?
 - Does `MCH` exist, who leads the Middle Kingdom, and is anything called Qing or China?
