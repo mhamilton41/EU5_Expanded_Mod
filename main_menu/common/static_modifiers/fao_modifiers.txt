@@ -106,3 +106,8 @@ fao_weak_control_3 = {
 	local_max_control = -0.05
 }
 
+# The old liege of a subject that went over to the other crown: for 24 months it may end the truce
+# with that crown without penalty (action fao_end_truce_action). No effects, a marker only.
+fao_truce_right = {
+	game_data = { category = country }
+}

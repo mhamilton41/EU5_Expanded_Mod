@@ -49,9 +49,19 @@ logs folder afterwards, not only `error.log`):
    while the situation is active; an ally's subject can.
 6. Watch for a war that starts early after "end the truce": the scripted next war should still start
    when the countdown ends.
+7. **24-month truce right** (built 15 Dec): after step 3 with "We cannot stop them" or "Protest" for the
+   old liege, check that it has the modifier "Right to End the Truce" (tooltip shows the time left) and,
+   in the Hundred Years' War situation, the action "End the Truce". Use it: the truce with the other
+   crown should go with no truce-break penalty (no opinion or prestige hit from `on_truce_broken`), and
+   the modifier should go too. Then check: the action is not offered once the modifier ends (advance
+   24 months, or `effect c:FRA = { remove_country_modifier = fao_truce_right }`), nor when no truce
+   exists; option "End the truce... and make them pay" also removes the modifier; the AI crown uses it
+   when strong. Check every log for errors naming `fao_end_truce_action` or `fao_truce_right`. If the
+   action shows blank text, the localization keys `fao_end_truce_action` and `_desc` are the first
+   suspects; the generic action syntax is copied from `hyw_defect_action` but nothing was run.
 
-**Known limits.** No hidden-number labels, no 24-month standing right to end the truce, no trust
-penalty, no secret-talks stage. The war 1 French win treaty does not set `fao_treaty_allegiance`.
+**Known limits.** No hidden-number labels, no trust penalty (the 24-month truce right was added 15 Dec,
+untested; it ends the truce only, with no casus belli on the defector), no secret-talks stage. The war 1 French win treaty does not set `fao_treaty_allegiance`.
 The 160% replacement (patron strength, expiring flag) is not built; `fao_hyw_veteran` is now unused.
 
 ## Next steps
