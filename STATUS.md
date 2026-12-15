@@ -26,8 +26,8 @@ No script changed.
 
 ## Allegiance Slice 1 (14 Dec 2026): built, not tested in game
 
-Merged to `main` as pull request 9 (14 Dec; the owner's merge implied approval of the saved variable
-`fao_treaty_allegiance`). Not tested in game yet. What it does is in
+Merged to `main` as pull request 9 (14 Dec). The owner merged it; approval of the new saved variable
+`fao_treaty_allegiance` was not stated in words. Not tested in game yet. What it does is in
 [BEHAVIOUR.md](docs/BEHAVIOUR.md); the decisions behind it are section 12 of the design.
 
 **Test steps** (new 1337 campaign, game closed while the files are copied; check every log in the

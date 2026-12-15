@@ -109,7 +109,8 @@ cannot, it says so plainly in the report and leaves the test steps in STATUS.md.
   prohibited unless the user explicitly approves.
 - `main`: merging into it follows the rule under Git above. Pushing to it directly or otherwise
   changing it (no pull request) still requires explicit user approval.
-- Other branches: pushing anything outside `task/*` requires explicit user approval.
+- Other branches: pushing anything outside `task/*` requires explicit user approval, except the
+  branch a cloud session is assigned.
 - Verification: after every push, verify the remote commit hash and report the branch and commit.
 - Uncertain state: if the remote has unexpected commits, the local branch is behind, or the push
   would not be a plain fast-forward, stop and ask.
