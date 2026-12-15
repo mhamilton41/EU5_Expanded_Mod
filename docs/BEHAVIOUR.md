@@ -5,19 +5,28 @@ Built against EU5 1.4.9. Needs a new campaign. Bugs and test status are in
 
 ## Administration map mode
 
-Layers are worked out from the current situation, for the French and English realms. Search for
-"Administration" in the map mode picker; it is not in the Government list.
+**World-wide since 0.8 step 1 (15 Dec 2026, display only, not tested in game).** The colours and the layer
+line of the tooltip are worked out live for every country in the world, with one rule. Nothing is stored for
+them. Search for "Administration" in the map mode picker; it is not in the Government list. The legend and the
+mode's description explain the five layers; each location tooltip names its layer and the reason.
 
-| Layer | Rule | Colour |
+| Layer | Rule (every country) | Colour |
 |---|---|---|
-| 1 Direct control | crown-owned, within 110 map units (about 180 km) of the capital | royal blue |
-| 2 Local administration | other crown-owned land; English crown land outside Great Britain | light blue |
-| 3 Semi-autonomous region | direct appanage, fiefdom, dominion or Aquitaine homage | teal |
-| 4 Autonomous region | vassals and everyone further down | gold |
-| 5 Military control | integration level "conquered" | orange |
+| 1 Direct control | land of an independent country, within 110 map units (about 180 km) of its capital, reached by land | royal blue |
+| 2 Local administration | the rest of an independent country's land (far away, or English land overseas) | light blue |
+| 3 Semi-autonomous region | land of a direct subject of an independent country whose subject type is vanilla level 3 (appanage, fiefdom, dominion, familial governor, pronoia, secessionists, the mod's union fief) | teal |
+| 4 Autonomous region | land of every other subject, including subjects of subjects | gold |
+| 5 Military control | integration level "conquered" (not tributaries) | orange |
+| none | unowned land, or land held by a tributary | grey |
 
-French crown land in layer 2 has -10% max control. There are no other control penalties. Zone names
-(Champagne, Picardy and so on) are tooltip text only.
+The distance test is not scaled to realm size yet, and "across the sea" is still the English-only rule.
+French land keeps its zone and relationship tooltip text (stored variables, refreshed yearly); the layer in
+that text is the live one. The stored `fao_tier` is not read by the map mode any more; it still drives the
+modifiers below until the control step.
+
+French crown land in layer 2 has -10% max control (stored layer, French only; to be dropped in the control
+step, decision D3). There are no other control penalties. Zone names (Champagne, Picardy and so on) are
+tooltip text only.
 
 ## Aquitaine
 

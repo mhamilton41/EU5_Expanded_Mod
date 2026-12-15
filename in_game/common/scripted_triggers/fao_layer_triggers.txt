@@ -1,0 +1,75 @@
+# Administration layers, worked out live for every country (0.8 step 1: display only).
+# Nothing here is stored. The Administration map mode and its tooltips call these.
+# Scope of every layer trigger: location. Callers check has_owner = yes first.
+#
+# Layers (the same rule everywhere):
+#   5  conquered and not yet integrated (military control)
+#   3  owner is a direct subject of an independent country, and its subject type is vanilla level 3
+#   4  owner is any other subject (lower level, or a subject of a subject)
+#   1  owner is independent: land near its own capital, reached by land
+#   2  owner is independent: the rest of its land
+#   none: no owner, or the owner is a tributary
+# Layer 1 vs 2 stays on map distance (decision D2); it is not scaled to realm size yet.
+
+# Scope: country. Vanilla subject types of level 3 (readme: "subjects for annexation"), plus the mod's union fief.
+# The list follows the vanilla subject type files read on 15 Dec 2026. Add new level 3 types here.
+# fao_french_fief_union is level 1 in its file but is listed on purpose: it is a fief held straight from the
+# crown and was layer 3 under the old rule (a mod exception to the level rule).
+fao_subject_level_3 = {
+	OR = {
+		is_subject_type = appanage
+		is_subject_type = fiefdom
+		is_subject_type = dominion
+		is_subject_type = familial_governor
+		is_subject_type = pronoia
+		is_subject_type = secessionists
+		is_subject_type = fao_french_fief_union
+	}
+}
+
+# Scope: country. A direct subject of a country that is not itself a subject, with a level 3 type
+fao_direct_level_3_subject = {
+	is_subject = yes
+	overlord = { is_subject = no }
+	fao_subject_level_3 = yes
+}
+
+fao_layer_5 = {
+	has_owner = yes
+	integration_level = conquered
+	NOT = { owner = { is_subject_type = tributary } }
+}
+
+fao_layer_3 = {
+	has_owner = yes
+	NOT = { integration_level = conquered }
+	owner = { fao_direct_level_3_subject = yes }
+}
+
+fao_layer_4 = {
+	has_owner = yes
+	NOT = { integration_level = conquered }
+	owner = {
+		is_subject = yes
+		NOT = { is_subject_type = tributary }
+		NOT = { fao_direct_level_3_subject = yes }
+	}
+}
+
+fao_layer_1 = {
+	has_owner = yes
+	NOT = { integration_level = conquered }
+	owner = { is_subject = no NOT = { is_subject_type = tributary } }
+	fao_near_capital = yes
+	NOT = { fao_across_the_sea = yes }
+}
+
+fao_layer_2 = {
+	has_owner = yes
+	NOT = { integration_level = conquered }
+	owner = { is_subject = no NOT = { is_subject_type = tributary } }
+	OR = {
+		NOT = { fao_near_capital = yes }
+		fao_across_the_sea = yes
+	}
+}
