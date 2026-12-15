@@ -245,6 +245,9 @@ Passed tests are in the archive under "Test results".
 
 ## Goal and roadmap
 
+Scope (an overhaul of the base game to be more historical and fun) and the milestone timeline by
+workstream are in [docs/SCOPE.md](docs/SCOPE.md).
+
 **Long-range goal:** a campaign starting 1 Jan 1337 should reach the owner's 1836 target map by
 1 Jan 1836. The overview files for it (`baseline_summary_1836.md`, `baseline_vs_target_1836.md`,
 `baseline_run_notes.md`, `target_map_1836.png`) are not in this repo. The proposed plan is

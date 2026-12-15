@@ -1,8 +1,9 @@
 # EU5 Expanded: French Administrative Overhaul
 
-A script mod for Europa Universalis V (built against 1.4.9, version 0.5.0). It adds a phased
-Hundred Years' War, an administration map mode for France and England, a disputed Aquitaine and
-tighter subject rules. Needs a new campaign. The game loads this folder directly.
+A script mod for Europa Universalis V (built against 1.4.9, version 0.5.0). Scope: an overhaul of
+the base game to be more historical and fun, starting with France ([docs/SCOPE.md](docs/SCOPE.md)).
+So far it adds a phased Hundred Years' War, an administration map mode for France and England, a
+disputed Aquitaine and tighter subject rules. Needs a new campaign. The game loads this folder directly.
 
 ## Start here
 
@@ -17,6 +18,7 @@ tighter subject rules. Needs a new campaign. The game loads this folder directly
 |---|---|---|
 | [STATUS.md](STATUS.md) | Current handoff, open work, questions, bugs, untested items, roadmap | every session |
 | [CLAUDE.md](CLAUDE.md) | Working rules and design principles | every session |
+| [docs/SCOPE.md](docs/SCOPE.md) | Scope of the mod and the milestone timeline by workstream | planning, or deciding what comes next |
 | [docs/CODE_MAP.md](docs/CODE_MAP.md) | Which file does what, saved variables, events, vanilla copies | before touching code |
 | [docs/BEHAVIOUR.md](docs/BEHAVIOUR.md) | How the mod behaves in game, system by system | changing or explaining a feature |
 | [docs/TESTING.md](docs/TESTING.md) | Verified console commands, logs, text overrides | testing |
