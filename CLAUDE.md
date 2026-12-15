@@ -20,6 +20,8 @@ Paradox script mod for Europa Universalis V 1.4.9. No build step, no automated t
   architecture changes, new or changed saved variables, rewriting a vanilla copy, anything
   irreversible. This applies however small the change is. The one exception is a `task/*` push that
   meets the push and merge policy under Git.
+- General-purpose changes (for example the independence war threshold) stay in neutral files with
+  neutral names, never in an HYW-specific (`fao_hyw_*`) file or folder.
 - Never write to the game folder, expose secrets, bypass security controls, or add third-party
   tools or services. Don't change unrelated files.
 
@@ -68,17 +70,29 @@ State the level in one line.
   specifically requires it.
 - Search before reading; read only the needed lines; keep tool output short; don't reread.
 - New topic, new session. Update the handoff instead of relying on compaction.
+- Split work across threads: one thread per feature, bug or question. Keep each thread's context
+  small; don't pile unrelated work into one thread. A thread that finds work outside its scope hands
+  it to the coordinator instead of doing it.
+- Resolve a thread automatically when its work is merged and reported (and nothing is waiting on the
+  owner). Leave it open if a test or an answer is still owed.
 
 ## Testing
 Match effort to risk, and say which was done: code inspection, static check (braces, keys, vanilla
 syntax), in-game test, full playthrough. "Not tested in game" when that is so. Don't repeat a
 passed test without a reason. Check all logs in the logs folder after in-game tests, not just `error.log`.
+When Claude can reach the owner's device it runs the in-game tests itself and reads every log. When it
+cannot, it says so plainly in the report and leaves the test steps in STATUS.md.
 
 ## Git
 - `origin` is the GitHub repository. `main` holds accepted work. Pushing follows the policy below.
-- Gameplay changes of medium size or more go on `task/<name>`. Merge only after any required review
-  AND the user's explicit approval. The lead commits; agents don't. Never discard uncommitted work
-  without asking.
+- Gameplay changes of medium size or more go on a feature branch (`task/<name>`, or the branch a cloud
+  session is assigned) and a pull request. Claude may merge its own pull requests into `main` once
+  the checks pass (diff inspection, static check, and the reviewer where required above), one pull
+  request at a time, rebasing or merging again if `STATUS.md` or another file conflicts. The
+  owner authorised this on 15 Dec 2026. It does not cover saved variables or vanilla copies without
+  the approval and reviewer rules above, and nothing is merged while a check is failing. Say in the
+  report what was and was not tested in game. The lead commits; agents don't. Never discard
+  uncommitted work without asking.
 - Before every commit, inspect `git diff` and `git diff --cached` as applicable. Confirm that only
   intended changes are included. Never commit unrelated or unreviewed changes (reviewed means that
   diff check, plus the reviewer where required above).
@@ -93,8 +107,10 @@ passed test without a reason. Check all logs in the logs folder after in-game te
   commit checks above and verifying the intended changes.
 - Never force-push: force pushes, history rewriting and destructive remote operations are
   prohibited unless the user explicitly approves.
-- `main`: merging into it, pushing to it or otherwise changing it requires explicit user approval.
-- Other branches: pushing anything outside `task/*` requires explicit user approval.
+- `main`: merging into it follows the rule under Git above. Pushing to it directly or otherwise
+  changing it (no pull request) still requires explicit user approval.
+- Other branches: pushing anything outside `task/*` requires explicit user approval, except the
+  branch a cloud session is assigned.
 - Verification: after every push, verify the remote commit hash and report the branch and commit.
 - Uncertain state: if the remote has unexpected commits, the local branch is behind, or the push
   would not be a plain fast-forward, stop and ask.

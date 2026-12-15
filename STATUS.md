@@ -26,8 +26,8 @@ No script changed.
 
 ## Allegiance Slice 1 (14 Dec 2026): built, not tested in game
 
-Branch `claude/project-thread-bpkh3q`, draft pull request. Needs the owner's approval for the new saved
-variable `fao_treaty_allegiance` and a reviewer pass before merging. What it does is in
+Merged to `main` as pull request 9 (14 Dec). The owner merged it; approval of the new saved variable
+`fao_treaty_allegiance` was not stated in words. Not tested in game yet. What it does is in
 [BEHAVIOUR.md](docs/BEHAVIOUR.md); the decisions behind it are section 12 of the design.
 
 **Test steps** (new 1337 campaign, game closed while the files are copied; check every log in the
@@ -124,9 +124,12 @@ expected duplicate key `HUNDRED_YEARS_WAR_NAME`.
 - `fao_hyw.6` (white peace for a win against history) looks unreachable since the war 1 treaty was
   added: every such win is now either that treaty or the same side winning twice. Code inspection
   only (13 Dec).
-- The 1360 treaty moves AMG, IJO, AST, COM, PER, VNT and ANG to England even if they have left
-  France, so after an English revenge win the rule "anyone who has left France stays" does not hold
-  for those seven. Code inspection only (13 Dec).
+- Fixed 15 Dec, not tested in game: the 1360 treaty moved AMG, IJO, AST, COM, PER, VNT and ANG to
+  England even if they had left France. `fao_switch_to_england` (also used by the 1429 treaty) now
+  moves only a country that is still a French subject. Test: let England win war 1 (alternate or
+  normal branch) with one of the seven independent or a subject of another country, and another
+  still a French subject. After the 1360 treaty the first must stay where it was and the second must
+  be an English vassal.
 
 ### Review findings on the revenge chain, not fixed
 
