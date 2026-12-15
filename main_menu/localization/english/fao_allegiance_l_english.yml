@@ -13,3 +13,4 @@
  fao_allegiance.2.b: "Protest to [fao_patron.GetName]"
  fao_allegiance.2.c: "End the truce with [fao_patron.GetName] and make them pay"
  fao_opinion_took_our_vassal: "Took Our Vassal"
+ fao_trust_took_our_vassal: "Took Our Vassal"

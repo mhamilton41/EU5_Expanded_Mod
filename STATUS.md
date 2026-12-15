@@ -50,8 +50,18 @@ logs folder afterwards, not only `error.log`):
 6. Watch for a war that starts early after "end the truce": the scripted next war should still start
    when the countdown ends.
 
-**Known limits.** No hidden-number labels, no 24-month standing right to end the truce, no trust
-penalty, no secret-talks stage. The war 1 French win treaty does not set `fao_treaty_allegiance`.
+**Trust penalty (15 Dec 2026): built, not tested in game.** Protesting in `fao_allegiance.2` now also
+adds trust modifier `fao_trust_took_our_vassal` (-20, fades 2 a year) for the old liege toward the crown
+that took its vassal (new file `in_game/common/biases/fao_trust.txt`). Extra test steps:
+7. Start the game and check all logs for errors naming `fao_trust_took_our_vassal` or
+   `add_trust_equilibrium`.
+8. After step 3, choose "Protest" as the old liege. Open the diplomatic view of the old liege and the
+   other crown: opinion should show "Took Our Vassal" and trust should show the same entry, about 20
+   lower than before. Check the other options (let them go, end the truce) add no trust entry.
+   Whether the penalty sits on the liege's trust in the patron, or the reverse, is not confirmed
+   from the game files; if it is reversed, swap to `reverse_add_trust_equilibrium`.
+
+**Known limits.** No hidden-number labels, no 24-month standing right to end the truce, no secret-talks stage. The war 1 French win treaty does not set `fao_treaty_allegiance`.
 The 160% replacement (patron strength, expiring flag) is not built; `fao_hyw_veteran` is now unused.
 
 ## Next steps

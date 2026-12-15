@@ -136,12 +136,16 @@ fao_allegiance.2 = {
 		add_prestige = prestige_mild_penalty
 	}
 
-	option = {	# Protest to the crown that took it: opinion only, no war
+	option = {	# Protest to the crown that took it: opinion and trust, no war
 		name = fao_allegiance.2.b
 		ai_will_select = { value = 40 }
 		add_opinion = {
 			target = scope:fao_patron
 			modifier = fao_opinion_took_our_vassal
+		}
+		add_trust_equilibrium = {
+			target = scope:fao_patron
+			modifier = fao_trust_took_our_vassal
 		}
 	}
 
