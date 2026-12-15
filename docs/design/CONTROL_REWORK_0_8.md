@@ -117,7 +117,10 @@ walk (only countries that have subjects or layer 2 land).
 
 - **D1. Order. DECIDED (owner, 15 Dec 2026): display first.** World-wide display first, no gameplay
   change; control effects in a second step.
-- **D2. Layer 1 vs 2 rule.** Vanilla proximity, or map distance (scaled to realm size). Recommended:
+- **D2. Layer 1 vs 2 rule. DECIDED (owner, 15 Dec 2026): distance now, proximity later.** The world-wide
+  display keeps the map-distance test from 0.1 (scaled to realm size); the move to proximity comes with
+  the control effects in the second step. Options considered: proximity now; scaled distance only.
+  Original note: vanilla proximity, or map distance (scaled to realm size). Recommended:
   proximity. It is readable in script and counts roads and ports, which is what the layer is about.
   One in-game check of its scale is still needed.
 - **D3. Control and integration effects (second step).** None / -10% max control on layer 2 for every
@@ -132,7 +135,8 @@ walk (only countries that have subjects or layer 2 land).
   dominion) is layer 3; levels 2 and 1 are layer 4; level 0 tributaries are either layer 4 or outside
   the tiers. This puts dominions in layer 3, as the script does now, not layer 4 (owner's tentative
   view, 15 Dec). 
-- **D6. Storage.** Live in the map mode (recommended) or saved variables as today.
+- **D6. Storage.** Default, unless the owner objects: live in the map mode, no new saved data. It follows
+  from D1 and D2 (the distance test can be evaluated live). Saved variables as today are the alternative.
 - **D7. Device step.** DONE 15 Dec 2026 (read only). Section 3 is its result.
 
 ## 9. The owner's own complaints (second step, after D1)
