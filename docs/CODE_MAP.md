@@ -36,6 +36,7 @@ stays out.
 | `in_game/common/biases/fao_opinions.txt` | opinion modifier `fao_opinion_took_our_vassal` |
 | `in_game/common/biases/fao_trust.txt` | trust modifier `fao_trust_took_our_vassal` (used by `fao_allegiance.2.b`) |
 | `in_game/common/generic_actions/fao_allegiance_actions.txt` | `fao_end_truce_action`: the 24-month standing right to end the truce with the other crown (new file, not a vanilla copy) |
+| `in_game/common/generic_action_ai_lists/fao_allegiance_list.txt` | AI list holding `fao_end_truce_action` (new file; without it the game logs a warning at start) |
 | `main_menu/common/static_modifiers/fao_modifiers.txt` | `fao_truce_right`: country modifier marking that right (set in `fao_allegiance.1`, 24 months; a modifier, not a saved variable) |
 | `in_game/common/generic_actions/hundred_years_war.txt` | `hyw_defect_action` effect and `ai_will_do` (vanilla copy, below) |
 | `in_game/common/scripted_effects/fao_hyw_effects.txt` | `fao_switch_to_england` and `fao_return_to_france` set `fao_treaty_allegiance` |

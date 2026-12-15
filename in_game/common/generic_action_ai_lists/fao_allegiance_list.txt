@@ -1,0 +1,10 @@
+﻿# Lists the mod's own situation actions for the AI. An action in no list logs
+# "not explicitly listed in an ai list" at game start. Same visibility as the vanilla list.
+fao_allegiance_list = {
+	potential = {
+		can_see_situation = situation:hundred_years_war
+	}
+	actions = {
+		fao_end_truce_action
+	}
+}
