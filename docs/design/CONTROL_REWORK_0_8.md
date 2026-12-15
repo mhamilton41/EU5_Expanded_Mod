@@ -120,8 +120,9 @@ walk (only countries that have subjects or layer 2 land).
 - **D2. Layer 1 vs 2 rule.** Vanilla proximity, or map distance (scaled to realm size). Recommended:
   proximity. It is readable in script and counts roads and ports, which is what the layer is about.
   One in-game check of its scale is still needed.
-- **D3. Control effect, if any.** None / -10% max control on layer 2 for every country / a fuller table
-  (layer 1 bonus too). Recommended: decide after D1 is built and seen.
+- **D3. Control and integration effects (second step).** None / -10% max control on layer 2 for every
+  country / a fuller table / the owner's own list (integration off the cabinet and faster, softer proximity
+  decay, local anchors). Recommended: decide after D1 is built and seen; section 9 has the inputs.
 - **D4. Cores.** Leave vanilla and only show who holds the core / strip an overlord's cores on layer
   3 and 4 land. Recommended: leave vanilla. Not yet checked: what vanilla does with the overlord's
   cores when a country becomes a subject.
@@ -134,7 +135,27 @@ walk (only countries that have subjects or layer 2 land).
 - **D6. Storage.** Live in the map mode (recommended) or saved variables as today.
 - **D7. Device step.** DONE 15 Dec 2026 (read only). Section 3 is its result.
 
-## 9. Still to check in game (one short session)
+## 9. The owner's own complaints (second step, after D1)
+
+Raised 15 Dec 2026, with the player research in
+[PLAYER_WISHES_INTEGRATION_CONTROL.md](PLAYER_WISHES_INTEGRATION_CONTROL.md): integration needs cabinet
+members and takes about 100 years; England has poor control around Plymouth and near Scotland; land
+France takes sits near 0 control. These are base game rules, not the mod's, and they belong to the
+control-effect step (D3), not to the world-wide display.
+
+**Mod-side check (done by reading the script).** `fao_weak_control_2` (-10% max control) is only applied
+when `fao_relationship = 1`, which is set only for land in France and Flanders owned by France. It is
+never applied to England, so it cannot explain Plymouth or Scotland. It also never applies to conquered
+land (layer 5); it starts only once land is integrated. So the mod is not the cause of either complaint.
+It does make integrated French crown land harder to hold (a general rule would spread that to every
+country, see D3).
+
+**Ideas players rank highest** (thread counts, not votes): local anchors give proximity (6), softer
+distance decay (5), faster integration (4), integration not tied to the cabinet (4), satisfaction as a
+control source (4), a smaller core step (3), a recovering recently-conquered state (3). The research doc
+lists sources.
+
+## 10. Still to check in game (one short session)
 
 1. The scale of `proximity` (0 to 100 or 0 to 1) and typical values at 110 map units from a capital.
 2. Whether a location owned by a subject shows proximity from the subject's capital.
