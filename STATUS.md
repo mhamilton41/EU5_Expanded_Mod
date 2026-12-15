@@ -256,8 +256,12 @@ wait for the allegiance work (owner, 15 Dec). The proposed plan is
 [docs/design/PATH_TO_1836.md](docs/design/PATH_TO_1836.md); it starts after the cleanup retests and
 the allegiance work (owner, 13 Dec). Step 0 started 15 Dec; its work sheet is in that file.
 
-**Roadmap (owner, kept 15 Dec):** 0.1 relationship tiers, 0.2 revenue and taxation, 0.3 appanages and
+**Roadmap (owner, updated 15 Dec):** 0.1 relationship tiers, 0.2 revenue and taxation, 0.3 appanages and
 fiefs, 0.4 centralization and resistance, 0.5 English claims and Aquitaine, 0.6 war events and treaties,
-0.7 Burgundy, Armagnacs and civil war, 1.0 complete, **1.1 the 1836 end date and historical content**,
-**2.1 fun content (to define)**. State per version, and the proposals for the owner to decide, are in
+0.7 Burgundy, Armagnacs and civil war, **0.8 control, proximity and cores rework (the whole world follows
+the relationship tier list, obvious to the player; 0.1 may be revisited after it)**, **0.9 allegiance
+follow-through (placeholder number)**, 1.0 complete (0.1 to 0.9 built and tested, plus a clean release copy
+without dev files), **1.1 to 1.5 the 1836 plan step by step (observer runs, China and Russia, colonisation
+and Britain, revolutions and the 19th century, fallback events for the great powers)**, **2.1 to 2.3 fun
+content (all to define)**. Dominions stay in layer 3 for now. State per version is in
 [docs/SCOPE.md](docs/SCOPE.md) section C.
