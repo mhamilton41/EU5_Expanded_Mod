@@ -1,0 +1,49 @@
+﻿# Allegiance hidden labels (design section 12, answer 4). Stateless: nothing is stored.
+# Called yearly with root = a subject of England or France (see fao_on_actions.txt).
+# The Pull number stays hidden; only a label is shown, as an event:
+#   subject (a player)          always, every year:      .3 loyal, .4 wavering, .5 ready to leave
+#   lord (a player)             only with a spy network of at least 50 in the subject, and only for
+#                               a subject that is not loyal:  .6 wavering, .7 ready to leave
+# Bands: below 20 loyal, 20-59 wavering, 60 and up ready to leave (design section 5; restless and
+# wavering are one label here). "In talks" replaces "ready" once secret talks are built.
+fao_allegiance_labels = {
+	save_scope_as = actor
+	overlord = { save_scope_as = fao_liege }
+
+	# The subject always learns its own label
+	if = {
+		limit = { is_ai = no }
+		if = {
+			limit = { fao_allegiance_pull >= 60 }
+			trigger_event_non_silently = fao_allegiance.5
+		}
+		else_if = {
+			limit = { fao_allegiance_pull >= 20 }
+			trigger_event_non_silently = fao_allegiance.4
+		}
+		else = {
+			trigger_event_non_silently = fao_allegiance.3
+		}
+	}
+
+	# The lord learns it only through a spy network, and only when the subject is not loyal
+	scope:fao_liege = {
+		if = {
+			limit = {
+				is_ai = no
+				spy_network = {
+					target = scope:actor
+					value >= 50
+				}
+			}
+			if = {
+				limit = { scope:actor = { fao_allegiance_pull >= 60 } }
+				trigger_event_non_silently = fao_allegiance.7
+			}
+			else_if = {
+				limit = { scope:actor = { fao_allegiance_pull >= 20 } }
+				trigger_event_non_silently = fao_allegiance.6
+			}
+		}
+	}
+}

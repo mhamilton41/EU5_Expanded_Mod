@@ -75,6 +75,26 @@ that took its vassal (new file `in_game/common/biases/fao_trust.txt`). Extra tes
 penalty were added 15 Dec, untested; the truce right ends the truce only, with no casus belli on the defector. The war 1 French win treaty does not set `fao_treaty_allegiance`.
 The 160% replacement (patron strength, expiring flag) is not built; `fao_hyw_veteran` is now unused.
 
+## Allegiance hidden labels (15 Dec 2026): built, not tested in game
+
+Pull stays hidden; a yearly event tells a player subject its label (loyal, wavering, ready to leave), and
+a player lord the label of a subject that is not loyal, but only with a spy network of 50 or more in
+that subject. No new saved variable. What it does is in [BEHAVIOUR.md](docs/BEHAVIOUR.md).
+
+**Test steps** (needs the Slice 1 steps to have passed; check every log, not only `error.log`):
+1. Start the game and read the logs for errors naming `fao_allegiance_labels`,
+   `fao_yearly_allegiance_labels` or `spy_network`. A wrong `spy_network` or `is_ai` syntax shows first.
+2. Play a French subject with its capital in France (Brittany or Burgundy). Wait for the next
+   yearly pulse (once a year, on a day the game picks). Expect `fao_allegiance.3` (loyal).
+3. Raise the discontent: `effect c:BRI = { add_liberty_desire = 100 }` plus bad opinion of France
+   (`add_opinion` with France as target), or play England so the claim and strength parts rise. The next
+   yearly pulse should show `.4`, then `.5` at 60 or more.
+4. Play France or England. With no spy network in the subject, nothing should arrive. Build one
+   to 50 or more (`effect c:FRA = { add_spy_network = { target = c:BRI value = 60 } }`; the effect name is
+   from the wiki and untested), make the subject disloyal as in step 3, and expect `.6` or `.7` at the
+   next pulse. A loyal subject should send nothing.
+5. An AI-only pair (neither side a player) should show no events.
+
 ## Next steps
 
 The owner accepted the four cleanup paths and the saved variables `fao_hyw_pact_held` and
