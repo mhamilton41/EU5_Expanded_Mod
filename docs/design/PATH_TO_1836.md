@@ -42,9 +42,8 @@ So the first job is to find why existing content stalls, not to write new histor
 
 ## Proposed order
 
-**Step 0, no code.** Two more observer runs with saves at about 1450, 1575, 1650, 1750 and 1836.
-Record: has the Hundred Years' War ended; does `MCH` exist and who leads the Middle Kingdom; who holds
-the steppe; has Sengoku ended; how loyal and "enlightened" are the colonies.
+**Step 0, no code (started 15 Dec 2026).** Observer runs, run by Claude on the owner's PC. Details in
+"Step 0 work sheet" below.
 
 **Set 1: China and Russia.** The two largest land gaps with a vanilla path that got partway. Both are
 mostly settled by about 1650 and neither depends on the other sets.
@@ -70,4 +69,42 @@ United Kingdom, France, Russia, Austria, Prussia, Qing China and the United Stat
 **Where the worldwide changes go (owner, 13 Dec 2026): in this mod.**
 
 **Timing (owner, 13 Dec 2026):** the Step 0 observer runs, and so the rest of this plan, start after
-the Hundred Years' War retests and the allegiance work. No open question until then.
+the Hundred Years' War retests and the allegiance work. Those retests passed on 15 Dec, and the owner
+asked to start the 1836 work the same day (scope: an overhaul of the base game to be more historical
+and fun).
+
+## Step 0 findings so far (code inspection, 15 Dec 2026)
+
+- **Britain is not blocked by the mod's Hundred Years' War.** The mod's `hundred_years_war.txt` always
+  ends the situation: English victory, French victory, or `HYW_STALEMATE` from the Reformation age
+  (`current_age_or_later = age_4_reformation`). The vanilla Britain condition itself was not read
+  (the vanilla files are not in the cloud copy); a device thread should confirm exactly what it needs.
+- The vanilla files below must be read on the owner's PC before Set 1 is designed. Nothing in this
+  repository can answer them.
+
+## Step 0 work sheet (for the device thread)
+
+**0a. Read vanilla, read-only** (game folder; do not copy files into the repo, quote only the
+conditions):
+1. `common/formable_countries/00_formable_countries.txt`: the conditions for China, Russia, Britain,
+   Japan, Prussia, Germany, Italy, the USA. For each, list what an AI country must satisfy and which
+   condition is least likely to be met in an observer run.
+2. Event `flavor_mch.17` (Qing formation): its triggers, and who fires it. Why would "Imperial Manchu
+   Tribes" and "Later Jin" never reach it?
+3. The Middle Kingdom international organisation: how a leader changes, and what breaks it up.
+
+**0b. Observer runs** (two runs, new 1337 campaign, observer mode, mod folder on `main`). Save at about
+1450, 1575, 1650, 1750 and 1836, and record at each save:
+- Has the Hundred Years' War ended, and how? Who holds England's and France's land?
+- Does `MCH` exist, who leads the Middle Kingdom, and is anything called Qing or China?
+- Who holds the steppe, and what is Russia's size?
+- Has the Sengoku situation ended, and is Japan formed?
+- Colonies: who owns them, how loyal, and has any revolution situation started?
+- Whether Portugal exists (the Timeline viewer may hide subjects and unions; check the country list).
+
+**0c. Output:** one short findings file per run in `docs/design/`, then pick Set 1 changes from the
+stalls actually seen. Do not design fixes before 0a and 0b are done.
+
+**Budget and limits:** research and design budget is about 150K tokens per question. Observer runs are
+long; split them across threads, and remember device threads share one session per folder, so do not
+start two at once.
