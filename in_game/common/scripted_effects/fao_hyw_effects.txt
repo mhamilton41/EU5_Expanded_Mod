@@ -486,9 +486,11 @@ fao_move_subject = {
 }
 
 # $days$ = how long the treaty holds (the truce), for fao_treaty_allegiance
+# FAO: only a country that is still a French subject changes sides. One that has left France
+# (independent, or a subject of someone else) stays put, as with fao_hyw_return_forfeited.
 fao_switch_to_england = {
 	if = {
-		limit = { country_exists = c:$tag$ c:$tag$ = { NOT = { is_subject_of = c:ENG } } }
+		limit = { country_exists = c:$tag$ c:$tag$ = { is_subject_of = c:FRA } }
 		c:$tag$ = { fao_move_subject = { to = c:ENG type = vassal } }
 	}
 	# FAO: the treaty names this subject as England's; taking it for France is a breach

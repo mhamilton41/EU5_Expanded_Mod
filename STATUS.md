@@ -114,9 +114,12 @@ expected duplicate key `HUNDRED_YEARS_WAR_NAME`.
 - `fao_hyw.6` (white peace for a win against history) looks unreachable since the war 1 treaty was
   added: every such win is now either that treaty or the same side winning twice. Code inspection
   only (13 Dec).
-- The 1360 treaty moves AMG, IJO, AST, COM, PER, VNT and ANG to England even if they have left
-  France, so after an English revenge win the rule "anyone who has left France stays" does not hold
-  for those seven. Code inspection only (13 Dec).
+- Fixed 15 Dec, not tested in game: the 1360 treaty moved AMG, IJO, AST, COM, PER, VNT and ANG to
+  England even if they had left France. `fao_switch_to_england` (also used by the 1429 treaty) now
+  moves only a country that is still a French subject. Test: let England win war 1 (alternate or
+  normal branch) with one of the seven independent or a subject of another country, and another
+  still a French subject. After the 1360 treaty the first must stay where it was and the second must
+  be an English vassal.
 
 ### Review findings on the revenge chain, not fixed
 
