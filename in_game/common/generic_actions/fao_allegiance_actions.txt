@@ -49,14 +49,9 @@ fao_end_truce_action = {	#End the Truce
 	}
 
 	effect = {
+		# FAO: the truce is removed on both sides (remove_truce_with clears only the actor's own)
+		fao_remove_truce_both_sides = { a = c:FRA b = c:ENG }
 		scope:actor = {
-			if = {
-				limit = { this = c:FRA }
-				remove_truce_with = c:ENG
-			}
-			else = {
-				remove_truce_with = c:FRA
-			}
 			remove_country_modifier = fao_truce_right
 		}
 	}
