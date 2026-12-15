@@ -59,8 +59,25 @@ France, in a truce too. What changed is what follows:
    move, for the length of the truce. Taking such a subject is a breach: Pull is lower, and both
    events say so.
 
-Not in this slice: secret talks, a yearly check across Europe, the hidden-number labels (loyal,
-wavering, in talks), a deferred right to end the truce within 24 months, trust penalties.
+Not in this slice: secret talks, a yearly check across Europe, a deferred right to end the truce
+within 24 months, trust penalties.
+
+### Hidden allegiance labels (built 15 Dec 2026, not tested in game)
+
+The Pull number is never shown. Once a year, for each subject of England or France that could use
+"Betray our Allegiance" (capital in the France region or the Brabant, Flanders or Holland areas, the
+Hundred Years' War situation active), where the subject or its lord is a player, a label is shown as
+a one-button event. Nothing is stored (no new saved variable).
+
+| Label | Pull | Subject (a player) | Lord (a player) |
+|---|---|---|---|
+| Loyal | below 20 | `fao_allegiance.3`, every year | nothing |
+| Wavering | 20 to 59 | `fao_allegiance.4` | `fao_allegiance.6`, only with a spy network of 50 or more in the subject |
+| Ready to leave | 60 and up | `fao_allegiance.5` | `fao_allegiance.7`, same spy network rule |
+
+The design's "in talks" label becomes "ready to leave" until secret talks exist. A lord with too little
+spy network, or whose subject is loyal, sees nothing, so silence does not tell a lord which of the two it is.
+Pull's "restless" and "wavering" bands are one label.
 
 ## Phased Hundred Years' War
 

@@ -15,11 +15,33 @@ fao_on_game_start = {
 }
 
 yearly_country_pulse = {
-	on_actions = { fao_yearly_audit }
+	on_actions = { fao_yearly_audit fao_yearly_allegiance_labels }
 }
 fao_yearly_audit = {
 	trigger = { tag = FRA }
 	effect = { fao_audit_realms = yes }
+}
+# Hidden allegiance labels: a subject that could use Betray our Allegiance, while a player is on
+# either side (the subject, or its lord)
+fao_yearly_allegiance_labels = {
+	trigger = {
+		OR = {
+			is_subject_of = c:FRA
+			is_subject_of = c:ENG
+		}
+		is_situation_active = situation:hundred_years_war
+		OR = {
+			is_ai = no
+			overlord ?= { is_ai = no }
+		}
+		OR = {
+			capital.region = region:france_region
+			capital.area = area:brabant_area
+			capital.area = area:flanders_area
+			capital.area = area:holland_area
+		}
+	}
+	effect = { fao_allegiance_labels = yes }
 }
 
 # root = location

@@ -171,3 +171,73 @@ fao_allegiance.2 = {
 		}
 	}
 }
+
+# ---- Hidden labels (fao_allegiance_labels, called yearly). No number is shown, and nothing is stored.
+# scope:actor = the subject, scope:fao_liege = its lord.
+# .3 .4 .5: root = the subject, always: loyal, wavering, ready to leave.
+# .6 .7: root = the lord, only with a spy network of at least 50 in the subject: wavering, ready to leave.
+
+fao_allegiance.3 = {
+	type = country_event
+	category = situation_event
+	title = fao_allegiance.3.title
+	desc = fao_allegiance.3.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+
+	option = {
+		name = fao_allegiance.3.a
+	}
+}
+
+fao_allegiance.4 = {
+	type = country_event
+	category = situation_event
+	title = fao_allegiance.4.title
+	desc = fao_allegiance.4.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+
+	option = {
+		name = fao_allegiance.4.a
+	}
+}
+
+fao_allegiance.5 = {
+	type = country_event
+	category = situation_event
+	title = fao_allegiance.5.title
+	desc = fao_allegiance.5.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+
+	option = {
+		name = fao_allegiance.5.a
+	}
+}
+
+fao_allegiance.6 = {
+	type = country_event
+	category = situation_event
+	title = fao_allegiance.6.title
+	desc = fao_allegiance.6.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+
+	option = {
+		name = fao_allegiance.6.a
+	}
+}
+
+fao_allegiance.7 = {
+	type = country_event
+	category = situation_event
+	title = fao_allegiance.7.title
+	desc = fao_allegiance.7.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/hundred_years_war.dds"
+
+	option = {
+		name = fao_allegiance.7.a
+	}
+}

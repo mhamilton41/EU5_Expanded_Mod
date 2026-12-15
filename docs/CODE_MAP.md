@@ -30,7 +30,9 @@ stays out.
 | File | Contents |
 |---|---|
 | `in_game/common/script_values/fao_allegiance_values.txt` | `fao_allegiance_pull`: needs `scope:actor` = the subject |
-| `in_game/events/fao_allegiance_events.txt` | `fao_allegiance.1` (other crown decides), `.2` (old liege answers) |
+| `in_game/events/fao_allegiance_events.txt` | `fao_allegiance.1` (other crown decides), `.2` (old liege answers), `.3` to `.7` (hidden labels) |
+| `in_game/common/scripted_effects/fao_allegiance_effects.txt` | `fao_allegiance_labels`: yearly, picks the label and sends `.3` to `.7` (stores nothing) |
+| `in_game/common/on_action/fao_on_actions.txt` | `fao_yearly_allegiance_labels` on `yearly_country_pulse` |
 | `in_game/common/biases/fao_opinions.txt` | opinion modifier `fao_opinion_took_our_vassal` |
 | `in_game/common/generic_actions/hundred_years_war.txt` | `hyw_defect_action` effect and `ai_will_do` (vanilla copy, below) |
 | `in_game/common/scripted_effects/fao_hyw_effects.txt` | `fao_switch_to_england` and `fao_return_to_france` set `fao_treaty_allegiance` |
