@@ -1,7 +1,7 @@
 # 0.8 D3: control and integration effects (proposal)
 
-Status: design proposal for discussion (15 Dec 2026). **Every number below is a proposal**, not a measured
-value. Nothing is built, no script was changed, no game file was read for this document (the device was not
+Status: design proposal, the six choices answered by the owner (section 11, 15 Dec 2026). **Every number below is a
+proposal**, not a measured value. Nothing is built, no script was changed, no game file was read for this document (the device was not
 linked). Second step of [CONTROL_REWORK_0_8.md](CONTROL_REWORK_0_8.md) (D3). Inputs:
 [VANILLA_CONTROL_FINDINGS.md](VANILLA_CONTROL_FINDINGS.md), [PLAYER_WISHES_INTEGRATION_CONTROL.md](PLAYER_WISHES_INTEGRATION_CONTROL.md),
 [PLAYER_FEEDBACK_DEEP_RESEARCH.md](PLAYER_FEEDBACK_DEEP_RESEARCH.md), [PLAYER_REACTION_1_5_INTEGRATION.md](PLAYER_REACTION_1_5_INTEGRATION.md).
@@ -148,8 +148,8 @@ must be won, then settled, before it supports its neighbours. Why this answers P
 become sources, so Devon no longer depends on the long road from London.
 
 **Interaction with the 0.1 layers.** If layer 1 and 2 later move from distance to proximity (D2), anchors
-would push far land into layer 1. **Recommendation: keep layer 1 vs 2 as map distance from the capital** and
-drop the later proximity switch of D2. The anchors improve control without redefining the tier list.
+would push far land into layer 1. **Decided: layer 1 vs 2 stays map distance from the capital** and
+the later proximity switch of D2 is dropped. The anchors improve control without redefining the tier list.
 
 ## 6. What the old core bonuses become (D4)
 
@@ -174,7 +174,7 @@ gets what core gives, claims stay (renamed "claim" in text).
   keeps any later patch changes out. Core status then still exists in vanilla's ~40 gates
   (`integration_level = core`, such as unit unlocks and some buildings and cabinet actions) and would need
   each of them edited to "integrated or core", which means many vanilla copies. Heavy.
-- **B. Promote at once (recommended).** A yearly (or event-driven) pass sets every integrated location to
+- **B. Promote at once (recommended; the owner chose A instead, see section 11).** A yearly (or event-driven) pass sets every integrated location to
   `core` with `change_integration_level`. Core stays as an internal status so no vanilla gate breaks, and the
   mod's text relabels "Core" to "Integrated" in the UI. No vanilla file is copied. Unknowns: whether
   `change_integration_level = core` also adds to the claim list `is_core_of`, and whether the cost of the
@@ -222,8 +222,8 @@ war).
 - **No change** to layer 1 vs 2 (stays distance, section 5.2 recommendation) or layer 3 vs 4 (vanilla level, D5).
 - **New files (neutral, none yet):** `fao_integration.txt` (scripted effects and triggers) and a new
   `fao_control_modifiers.txt` (the modifier lists), plus localisation. No existing `fao_hyw_*` file is touched.
-- **Vanilla copies:** none under path B for cores; under A, `integration.txt` and many gate files (not
-  recommended). The map mode copy is not affected.
+- **Vanilla copies (path A, decided):** `integration.txt` and every file with a core gate (list from U9).
+  Reviewer required, hashes in `docs/CODE_MAP.md`. The map mode copy is not affected.
 - **Docs when built:** `docs/CODE_MAP.md`, `docs/BEHAVIOUR.md`, STATUS.md.
 - **Saved variables: none.** This is a firm design aim; if a per-location timer proves necessary (instead of
   integration progress) it needs the owner's approval first.
@@ -239,22 +239,29 @@ war).
 | U5 | `integration_progress` scale and whether it can be read on conquered land | Device read plus one in-game check |
 | U6 | `change_integration_level = core` effect: does it add the owner to the claim list, and is there an on_action when a location becomes integrated (event-driven instead of a pass) | Device read of the on_action list; one in-game test |
 | U7 | Cost of a world pass (monthly for conquered land, yearly for anchors and promotion) | Time it in game |
+| U9 | Which vanilla files contain `integration_level = core` gates (path A) | Device read, a search of the game folder |
 | U8 | Whether `proximity` read on a location is the live value (so bands in section 4.2 select correctly), and whether modifier changes feed back into it | In-game check |
 
 Order of work if approved: device read (U1, U4, U5, U6), then a build limited to integration speed, then the
 floor and recovery, then anchors, calibrating each in game. All changes use only the game's existing
 systems.
 
-## 11. Open choices for the owner
+## 11. Decisions (owner, 15 Dec 2026, card taps)
 
-Listed most important first, one card each.
+All six choices are answered. Numbers stay proposals until calibrated in game (U1 to U8).
 
-1. **Target times:** 8 / 12 / 16 / 20 years (proposed), or faster (5 / 8 / 12 / 16), or slower, closer to Paradox's
-   1.5 (12 / 18 / 25 / 35).
-2. **Conquest floor strength:** as in 4.2, stronger (+5 on every row), or lighter (-5).
-3. **Local anchors:** on as in 5.2, only the province-capital anchor, or none (soften terrain only).
-4. **Core numbers:** B (promote integrated to core with a pass, no vanilla copy, recommended), or A
-   (override the file and edit the gates).
-5. **Layer 2 -10%:** drop (recommended), keep in France only, or generalise.
-6. **Layer 1 vs 2:** stay on map distance and drop the later proximity step of D2 (recommended), or keep the
-   proximity plan.
+1. **Target times: 8 / 12 / 16 / 20 years** (section 3).
+2. **Conquest floor: as proposed**, +30% fading to +15% (section 4.2).
+3. **Anchors: both**, integrated province capitals (source 45) and fortified locations (source 35) (section 5.2).
+4. **Core numbers: path A, override the numbers and edit the gates** (section 6). This is not the recommended
+   path B. Consequences: a full-copy override of the vanilla `integration.txt` and edits to about 40 vanilla
+   gate uses of `integration_level = core` (to "integrated or core"), spread over several vanilla copies.
+   That is a rewrite of vanilla copies, so **a reviewer is required**, each copy is listed with hashes in
+   `docs/CODE_MAP.md`, and the work should be a separate build step after the integration speed and floor.
+   Before building: list every gate file with a device read (new unknown U9), because each patch of the game
+   can change them and the copies must be rebased.
+5. **Layer 2 -10%: dropped** (section 7).
+6. **Layer 1 vs 2: stays on map distance.** The later proximity step of D2 is dropped (section 5.2).
+
+**Still unknown, needs a device read before building:** U1 and U4 to U9 (section 10 plus U9: the list of vanilla
+files with core gates).
