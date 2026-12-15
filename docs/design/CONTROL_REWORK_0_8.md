@@ -126,9 +126,9 @@ walk (only countries that have subjects or layer 2 land).
 - **D3. Control and integration effects (second step).** None / -10% max control on layer 2 for every
   country / a fuller table / the owner's own list (integration off the cabinet and faster, softer proximity
   decay, local anchors). Recommended: decide after D1 is built and seen; section 9 has the inputs.
-- **D4. Cores.** Leave vanilla and only show who holds the core / strip an overlord's cores on layer
-  3 and 4 land. Recommended: leave vanilla. Not yet checked: what vanilla does with the overlord's
-  cores when a country becomes a subject.
+- **D4. Cores. OWNER DIRECTION (15 Dec 2026): remove cores entirely.** Replaces the earlier default
+  "leave vanilla". What that means, and one open question (which of the two things called "core" goes),
+  are in section 10.
 - **D5. Subject types. DECIDED (owner, 15 Dec 2026): vanilla level, no tributaries.** Level 3 is layer 3 (dominions
   included), levels 2 and 1 are layer 4, tributaries are outside the tiers. Options considered: tributaries
   as layer 4; an own list with dominions in layer 4. Use vanilla subject `level` instead of a fixed list: level 3 (fiefdom, appanage,
@@ -159,9 +159,59 @@ distance decay (5), faster integration (4), integration not tied to the cabinet 
 control source (4), a smaller core step (3), a recovering recently-conquered state (3). The research doc
 lists sources.
 
-## 10. Still to check in game (one short session)
+## 10. Removing cores (owner direction, 15 Dec 2026)
+
+The owner's reasoning: a "core" has no real-life meaning. That is right, and it helps, because the game
+uses the word for **two different things**:
+
+| | What it is | Where it lives | What it does |
+|---|---|---|---|
+| **A. Core status** (administrative) | The top of four integration levels: colonized, conquered, integrated, core | `integration_level = core` | +20% max control (integrated gives +5%), no separatism, no assimilation penalty, only primary-culture pops grow, vision when occupied. Reached by itself from integrated when the primary or an accepted culture is the majority |
+| **B. Core as a claim** (legal) | A per-country list of locations it may demand | `is_core_of`, `add_core`, `remove_core` | The conquest casus belli (and its fabricated and parliament versions) exists only for locations that are the actor's cores; also some buildings, HRE and subject-land actions, and AI attitude values |
+
+**What else in vanilla reads core status (A).** About 40 uses of `integration_level = core` in vanilla
+script: unit and levy unlock triggers (`unit_triggers.txt`, around 20), estate buildings (a parliament seat
+building needs a core location), the cabinet actions for peasant labour rights, study institutions and
+`aptekarsky`, and the appanage "seize court resources" interaction. These would need a replacement
+(`integrated or core`) in vanilla copies.
+
+**What reads core as a claim (B).** `cb_conquer_province`, `cb_fabricated_conquest` and
+`cb_parliament_conquest`; culture buildings; HRE and `subject_return_land`; two AI values.
+**The mod itself uses B for the Hundred Years' War:** `add_core = c:ENG` and `remove_core = c:ENG` in
+`fao_hyw_effects.txt` (English claims in France, removed by the treaty), and three `is_core_of` checks in
+`hundred_years_war.txt`. Removing B would break the HYW claim mechanics, not only vanilla.
+
+**What players say** (see [PLAYER_WISHES_INTEGRATION_CONTROL.md](PLAYER_WISHES_INTEGRATION_CONTROL.md),
+section 5): three threads ask to shrink or drop the core step (idea O1): integrated land should give most
+of the control bonus (about +30% max control) so the second wait disappears. A pushback: EU4 cores cost
+something and CK3 control recovers county by county after conquest. A Paradox forum thread from EU4 proposed
+the same split we found: **cores for administration, claims for diplomacy**, kept as two separate things.
+A Workshop mod (Integration Hotfix, for 1.3.x) does the soft version: integrated land gets +15% max control
+and no assimilation penalty, "much closer to core territories", and treaties and subject penalties are
+cheapened; it does not remove cores.
+
+**Options.**
+1. **Remove A, keep B (recommended).** Integrated land gets the control and separatism numbers of a core
+   (a neutral static modifier override, no vanilla copy), and the core-gated vanilla rules read "integrated
+   or core". No location needs a culture check any more. The claim list stays, and could be renamed
+   "claim" in text so it no longer says "core". HYW claims and conquest wars keep working.
+2. **Remove A and B.** Needs a replacement for how a country gets a legal reason for war on land (a
+   claim system or a different conquest casus belli), and rewriting the HYW claims. A large design, on the
+   scale of 0.9. Not recommended inside 0.8.
+3. **Soft version only.** Make integrated equal to core in numbers and leave the names. Smallest change,
+   and it does not touch vanilla copies.
+
+**Risks of A.** Culture matters less: vanilla uses "only primary-culture pops grow" to slow foreign-culture
+land; without A that brake goes unless kept on conquered and integrated land by a separate rule. The
+bottleneck players mention (about 100 years) is conquered to integrated by cabinet action, which this does
+not change; that is a separate item in section 9.
+
+**This is a gameplay change and belongs to the second step.** The first step (the world-wide display)
+does not depend on it.
+
+## 11. Still to check in game (one short session)
 
 1. The scale of `proximity` (0 to 100 or 0 to 1) and typical values at 110 map units from a capital.
 2. Whether a location owned by a subject shows proximity from the subject's capital.
-3. What happens to the overlord's cores when a country becomes a subject.
+3. What happens to the overlord's cores when a country becomes a subject, and whether `integration_level = core` and `is_core_of` always agree.
 4. Whether the Administration map mode can show text for a country tooltip line (section 6).
