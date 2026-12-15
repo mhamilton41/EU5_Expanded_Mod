@@ -126,7 +126,10 @@ walk (only countries that have subjects or layer 2 land).
 - **D3. Control and integration effects (second step).** None / -10% max control on layer 2 for every
   country / a fuller table / the owner's own list (integration off the cabinet and faster, softer proximity
   decay, local anchors). Recommended: decide after D1 is built and seen; section 9 has the inputs.
-- **D4. Cores. OWNER DIRECTION (15 Dec 2026): remove cores entirely.** Replaces the earlier default
+- **D4. Cores. DECIDED (owner, 15 Dec 2026): remove the core status, keep claims.** Option 1 of section 10:
+  integrated land gets what core gives today; the claim list stays (renamed claim in text) so conquest wars
+  and the Hundred Years' War claims keep working. A gameplay change, second step. Earlier direction:
+  remove cores entirely. Replaces the earlier default
   "leave vanilla". What that means, and one open question (which of the two things called "core" goes),
   are in section 10.
 - **D5. Subject types. DECIDED (owner, 15 Dec 2026): vanilla level, no tributaries.** Level 3 is layer 3 (dominions
