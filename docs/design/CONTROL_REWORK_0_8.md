@@ -8,9 +8,10 @@ see it. General-purpose, so any code goes in neutral files (CLAUDE.md rule), nev
 
 - **Read:** this repository, including the vanilla copy of `map_modes.txt` (it has the vanilla
   `control`, `missing_control`, `max_control`, `proximity` and `integration` map modes).
-- **Not read:** the vanilla game folder (not in the cloud copy; the device was not linked). So the vanilla
-  rules in section 3 come from public guides and from names that the mod's own files already use. Treat
-  them as unverified. Section 9 lists a read-only device step that would settle them.
+- **Now read (15 Dec, D7 done):** the vanilla game folder. Results and corrections are in
+  [VANILLA_CONTROL_FINDINGS.md](VANILLA_CONTROL_FINDINGS.md). Section 3 below was written before that read;
+  where the two differ, the findings file wins (integration has four statuses, not three; proximity is
+  measured from the owner's capital).
 
 ## 2. How 0.1 works today (the mod)
 
@@ -27,7 +28,7 @@ see it. General-purpose, so any code goes in neutral files (CLAUDE.md rule), nev
   (`fao_weak_control_2`). No change to proximity or cores.
 - Layers refresh yearly and monthly (conquest status) from `FRA`-triggered on_actions.
 
-## 3. How vanilla works (unverified)
+## 3. How vanilla works (written before the read; see the findings file for the verified version)
 
 - **Control** is a per-location value that moves toward a **max control**. Low control cuts tax, slows
   integration and raises separatism. The capital is always full.
@@ -104,7 +105,7 @@ walk (only countries that have subjects or layer 2 land).
 - **D5. Subject types.** Which vanilla subject types are layer 3 and which layer 4, including dominions.
   Needs the list from the device step; a proposal will follow it.
 - **D6. Storage.** Live in the map mode (recommended) or saved variables as today.
-- **D7. Device step.** Link the device and read the vanilla files below (read only).
+- **D7. Device step.** Done 15 Dec: see [VANILLA_CONTROL_FINDINGS.md](VANILLA_CONTROL_FINDINGS.md).
 
 ## 9. Read-only device step (to confirm section 3)
 
