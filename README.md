@@ -26,6 +26,7 @@ disputed Aquitaine and tighter subject rules. Needs a new campaign. The game loa
 | [docs/design/CONTROL_REWORK_0_8.md](docs/design/CONTROL_REWORK_0_8.md) | Draft design for 0.8: control, proximity and cores, world-wide tiers; not implemented | 0.8 and 0.1 work |
 | [docs/design/VANILLA_CONTROL_FINDINGS.md](docs/design/VANILLA_CONTROL_FINDINGS.md) | What vanilla control, proximity, cores and subject types are (read from the game files) | 0.8 and 0.1 work |
 | [docs/design/PLAYER_WISHES_INTEGRATION_CONTROL.md](docs/design/PLAYER_WISHES_INTEGRATION_CONTROL.md) | What players on Reddit, Paradox forums and Steam want for integration, control and cores (research, sources, counts) | 0.8 design |
+| [docs/design/PLAYER_FEEDBACK_DEEP_RESEARCH.md](docs/design/PLAYER_FEEDBACK_DEEP_RESEARCH.md) | Wider research: forums, Reddit, Steam, wiki, patch notes, Paradox dev diary #134 and mods on proximity, cores, integration and control | 0.8 design |
 | [docs/design/PATH_TO_1836.md](docs/design/PATH_TO_1836.md) | Proposed plan for reaching the 1836 map, not approved | 1836-goal work |
 | [docs/baseline/README.md](docs/baseline/README.md) | Vanilla observer run (1337 to 1836) and how it differs from the 1836 target map | 1836-goal work |
 | [docs/history/DEVELOPMENT_ARCHIVE.md](docs/history/DEVELOPMENT_ARCHIVE.md) | Old notes and test results, oldest first | search it, never read it whole |
