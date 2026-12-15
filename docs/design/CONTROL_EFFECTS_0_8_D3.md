@@ -230,17 +230,23 @@ war).
 
 ## 10. Hidden unknowns (device read or in-game test needed before building)
 
-| # | Unknown | How to settle |
+| # | Unknown | Status (device read 15 Dec 2026, see [VANILLA_INTEGRATION_FINDINGS.md](VANILLA_INTEGRATION_FINDINGS.md)) |
 |---|---|---|
-| U1 | Vanilla automatic integration rate by era, and whether a flat location or country modifier multiplies it | Device read of `modifier_type_definitions` and the integration defines; one in-game observation of progress per month |
-| U2 | What max control the sample land really has (Plymouth, a French conquest) and the actual proximity there | In-game console look; the 0.8 section 11 checks |
-| U3 | Real control growth per month toward max | Observe one conquered location for a few months |
-| U4 | Names and form of the proximity modifiers (`*_proximity_impact`, a proximity efficiency modifier), and whether a **location** modifier can carry `local_proximity_source` | Device read of the modifier type definitions |
-| U5 | `integration_progress` scale and whether it can be read on conquered land | Device read plus one in-game check |
-| U6 | `change_integration_level = core` effect: does it add the owner to the claim list, and is there an on_action when a location becomes integrated (event-driven instead of a pass) | Device read of the on_action list; one in-game test |
-| U7 | Cost of a world pass (monthly for conquered land, yearly for anchors and promotion) | Time it in game |
-| U9 | Which vanilla files contain `integration_level = core` gates (path A) | Device read, a search of the game folder |
-| U8 | Whether `proximity` read on a location is the live value (so bands in section 4.2 select correctly), and whether modifier changes feed back into it | In-game check |
+| U1 | Vanilla automatic integration rate by era | **Answered in part.** There is no automatic integration; it is a cabinet action. The base rate is hard-coded, only modifiers are readable (`province_integration_speed` 1.0 on the action, `local_integration_speed_modifier`, `global_integration_speed_modifier`). One in-game measure still needed. |
+| U2 | What max control the sample land really has (Plymouth, a French conquest) and the actual proximity there | Open, in game (0.8 section 11 checks) |
+| U3 | Real control growth per month toward max | Open, in game |
+| U4 | Names and form of the proximity modifiers | **Answered.** Country `<topography>_proximity_impact`, percent of the jump cost, negative lowers it (vanilla uses -0.2). No vegetation impact modifier and no global proximity modifier found. `local_proximity_source` is a location modifier, so anchors can be modifiers. |
+| U5 | `integration_progress` scale and whether it can be read on conquered land | **Answered in part.** 0 to 100 (province average 0 to 1). Vanilla script writes progress without a cabinet action. Whether it can be written on any conquered land: one console test. |
+| U6 | `change_integration_level = core` effect on the claim list; on_action when a location becomes integrated | **Answered in part.** No on_action for it (only personal-union removal). Claim effect still open, console test. |
+| U7 | Cost of a world pass | Open, in game |
+| U8 | Whether `proximity` on a location is live and modifier changes feed back | Open, in game |
+| U9 | Files with `integration_level = core` gates | **Answered.** 206 uses in 61 files (50 in 18 non-event files, 156 in 43 event files). Only 5 gameplay files need an edit to accept integrated land. See findings section 5. |
+
+**Consequences for the plan (owner to decide):** (1) passive 8/12/16/20 years cannot be a speed modifier, because
+vanilla integration is a cabinet action; a monthly script pass adding `change_integration_progress` is the
+route that works, or the action is kept and only sped up. (2) Path A as decided would touch 61 files; a
+smaller path A (override `integration.txt` plus the 5 gameplay gate files) gives the same effect. Details in
+the findings file, sections 5.3 and 8.
 
 Order of work if approved: device read (U1, U4, U5, U6), then a build limited to integration speed, then the
 floor and recovery, then anchors, calibrating each in game. All changes use only the game's existing
@@ -263,5 +269,6 @@ All six choices are answered. Numbers stay proposals until calibrated in game (U
 5. **Layer 2 -10%: dropped** (section 7).
 6. **Layer 1 vs 2: stays on map distance.** The later proximity step of D2 is dropped (section 5.2).
 
-**Still unknown, needs a device read before building:** U1 and U4 to U9 (section 10 plus U9: the list of vanilla
-files with core gates).
+**Device read done 15 Dec 2026** ([VANILLA_INTEGRATION_FINDINGS.md](VANILLA_INTEGRATION_FINDINGS.md)): U4 and U9 answered, U1, U5, U6
+in part. Two findings need an owner decision before building (section 10, consequences). Still open and needing the game: U1
+rate, U2, U3, U5 write test, U6 claim test, U7, U8.
