@@ -1,6 +1,6 @@
 # 0.8 Control, proximity and cores: design draft
 
-Status: draft for discussion (15 Dec 2026). Nothing is built. No script was changed.
+Status: draft for discussion (15 Dec 2026). D1 decided: display first. Nothing is built. No script was changed.
 Goal (owner): the whole world follows the five-layer relationship tier list from 0.1, and the player can
 see it. General-purpose, so any code goes in neutral files (CLAUDE.md rule), never in `fao_hyw_*`.
 
@@ -93,8 +93,8 @@ walk (only countries that have subjects or layer 2 land).
 
 ## 8. Open decisions (owner)
 
-- **D1. Order.** World-wide display first, no gameplay change; control effects in a second step.
-  Recommended: yes.
+- **D1. Order. DECIDED (owner, 15 Dec 2026): display first.** World-wide display first, no gameplay
+  change; control effects in a second step.
 - **D2. Layer 1 vs 2 rule.** Vanilla proximity, or map distance (scaled to realm size). Recommended:
   proximity, because roads and ports then count; needs the device step to check script can read it.
 - **D3. Control effect, if any.** None / -10% max control on layer 2 for every country / a fuller table
