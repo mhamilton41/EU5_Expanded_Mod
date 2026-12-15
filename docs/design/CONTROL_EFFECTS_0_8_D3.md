@@ -272,3 +272,18 @@ All six choices are answered. Numbers stay proposals until calibrated in game (U
 **Device read done 15 Dec 2026** ([VANILLA_INTEGRATION_FINDINGS.md](VANILLA_INTEGRATION_FINDINGS.md)): U4 and U9 answered, U1, U5, U6
 in part. Two findings need an owner decision before building (section 10, consequences). Still open and needing the game: U1
 rate, U2, U3, U5 write test, U6 claim test, U7, U8.
+
+**Owner answers to the two findings of the device read (15 Dec 2026, passed on by the coordinator).**
+
+7. **Integration runs by a monthly script pass, not a speed modifier and not the cabinet.** Vanilla integration
+   is a cabinet action with a hard-coded rate (findings, section on integration), so the 8 / 12 / 16 / 20 year
+   targets are reached by a script that advances integration progress for land that qualifies, once a month.
+   No cabinet action is needed from the player.
+8. **Core numbers: the smaller path.** Override `integration.txt` (the static modifiers, so integrated land gets
+   core's numbers) and edit the five gameplay files that gate on `integration_level = core`:
+   `estate_buildings`, `event_only_buildings`, `aptekarsky`, `peasant_labor_rights_action`,
+   `study_institutions`. The event files (156 of the 206 uses) are left alone. A reviewer is still required,
+   and the copies go into `docs/CODE_MAP.md` with hashes.
+
+Build order is unchanged: step 1 is the world-wide display (the Administration map mode, no gameplay change);
+integration speed, the conquest floor, anchors and the core override are later steps in their own threads.

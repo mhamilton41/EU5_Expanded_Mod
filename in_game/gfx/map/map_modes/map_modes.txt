@@ -10622,26 +10622,28 @@ dlc = {
 }
 
 # FAO start: Royal Administration map mode - shown in game as Administration
+# Layers are worked out live for every country (fao_layer_1 to fao_layer_5, fao_layer_triggers.txt).
+# The stored fao_tier is no longer read here; French zone and relationship text still use stored variables.
 fao_royal_administration = {
 	map_color = {
 		if = {
-			limit = { has_owner = yes has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes fao_layer_5 = yes }
 			value = fao_admin_1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes fao_layer_4 = yes }
 			value = fao_admin_2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes fao_layer_3 = yes }
 			value = fao_admin_3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes fao_layer_2 = yes }
 			value = fao_admin_4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes fao_layer_1 = yes }
 			value = fao_admin_5
 		}
 		else = {
@@ -10658,384 +10660,404 @@ fao_royal_administration = {
 
 	tooltip_key = {
 		if = {
-			limit = { has_owner = yes owner = { has_variable = fao_disputed_fief } has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes owner = { has_variable = fao_disputed_fief } fao_layer_1 = yes }
 			value = fao_mm_disp_t1
 		}
 		else_if = {
-			limit = { has_owner = yes owner = { has_variable = fao_disputed_fief } has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes owner = { has_variable = fao_disputed_fief } fao_layer_2 = yes }
 			value = fao_mm_disp_t2
 		}
 		else_if = {
-			limit = { has_owner = yes owner = { has_variable = fao_disputed_fief } has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes owner = { has_variable = fao_disputed_fief } fao_layer_3 = yes }
 			value = fao_mm_disp_t3
 		}
 		else_if = {
-			limit = { has_owner = yes owner = { has_variable = fao_disputed_fief } has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes owner = { has_variable = fao_disputed_fief } fao_layer_4 = yes }
 			value = fao_mm_disp_t4
 		}
 		else_if = {
-			limit = { has_owner = yes owner = { has_variable = fao_disputed_fief } has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes owner = { has_variable = fao_disputed_fief } fao_layer_5 = yes }
 			value = fao_mm_disp_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 1 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 1 fao_layer_1 = yes }
 			value = fao_mm_z1_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 1 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 1 fao_layer_2 = yes }
 			value = fao_mm_z1_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 1 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 1 fao_layer_3 = yes }
 			value = fao_mm_z1_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 1 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 1 fao_layer_4 = yes }
 			value = fao_mm_z1_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 1 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 1 fao_layer_5 = yes }
 			value = fao_mm_z1_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 2 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 2 fao_layer_1 = yes }
 			value = fao_mm_z2_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 2 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 2 fao_layer_2 = yes }
 			value = fao_mm_z2_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 2 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 2 fao_layer_3 = yes }
 			value = fao_mm_z2_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 2 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 2 fao_layer_4 = yes }
 			value = fao_mm_z2_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 2 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 2 fao_layer_5 = yes }
 			value = fao_mm_z2_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 3 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 3 fao_layer_1 = yes }
 			value = fao_mm_z3_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 3 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 3 fao_layer_2 = yes }
 			value = fao_mm_z3_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 3 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 3 fao_layer_3 = yes }
 			value = fao_mm_z3_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 3 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 3 fao_layer_4 = yes }
 			value = fao_mm_z3_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 3 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 3 fao_layer_5 = yes }
 			value = fao_mm_z3_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 4 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 4 fao_layer_1 = yes }
 			value = fao_mm_z4_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 4 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 4 fao_layer_2 = yes }
 			value = fao_mm_z4_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 4 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 4 fao_layer_3 = yes }
 			value = fao_mm_z4_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 4 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 4 fao_layer_4 = yes }
 			value = fao_mm_z4_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 4 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 4 fao_layer_5 = yes }
 			value = fao_mm_z4_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 5 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 5 fao_layer_1 = yes }
 			value = fao_mm_z5_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 5 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 5 fao_layer_2 = yes }
 			value = fao_mm_z5_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 5 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 5 fao_layer_3 = yes }
 			value = fao_mm_z5_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 5 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 5 fao_layer_4 = yes }
 			value = fao_mm_z5_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 5 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 5 fao_layer_5 = yes }
 			value = fao_mm_z5_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 6 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 6 fao_layer_1 = yes }
 			value = fao_mm_z6_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 6 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 6 fao_layer_2 = yes }
 			value = fao_mm_z6_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 6 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 6 fao_layer_3 = yes }
 			value = fao_mm_z6_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 6 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 6 fao_layer_4 = yes }
 			value = fao_mm_z6_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 6 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 6 fao_layer_5 = yes }
 			value = fao_mm_z6_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 7 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 7 fao_layer_1 = yes }
 			value = fao_mm_z7_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 7 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 7 fao_layer_2 = yes }
 			value = fao_mm_z7_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 7 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 7 fao_layer_3 = yes }
 			value = fao_mm_z7_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 7 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 7 fao_layer_4 = yes }
 			value = fao_mm_z7_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 7 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 7 fao_layer_5 = yes }
 			value = fao_mm_z7_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 8 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 8 fao_layer_1 = yes }
 			value = fao_mm_z8_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 8 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 8 fao_layer_2 = yes }
 			value = fao_mm_z8_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 8 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 8 fao_layer_3 = yes }
 			value = fao_mm_z8_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 8 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 8 fao_layer_4 = yes }
 			value = fao_mm_z8_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 8 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_zone var:fao_zone = 8 fao_layer_5 = yes }
 			value = fao_mm_z8_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 fao_layer_1 = yes }
 			value = fao_mm_crown_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 fao_layer_2 = yes }
 			value = fao_mm_crown_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 fao_layer_3 = yes }
 			value = fao_mm_crown_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 fao_layer_4 = yes }
 			value = fao_mm_crown_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 1 fao_layer_5 = yes }
 			value = fao_mm_crown_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 2 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 2 fao_layer_1 = yes }
 			value = fao_mm_appanage_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 2 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 2 fao_layer_2 = yes }
 			value = fao_mm_appanage_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 2 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 2 fao_layer_3 = yes }
 			value = fao_mm_appanage_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 2 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 2 fao_layer_4 = yes }
 			value = fao_mm_appanage_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 2 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 2 fao_layer_5 = yes }
 			value = fao_mm_appanage_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 3 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 3 fao_layer_1 = yes }
 			value = fao_mm_duchy_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 3 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 3 fao_layer_2 = yes }
 			value = fao_mm_duchy_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 3 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 3 fao_layer_3 = yes }
 			value = fao_mm_duchy_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 3 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 3 fao_layer_4 = yes }
 			value = fao_mm_duchy_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 3 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 3 fao_layer_5 = yes }
 			value = fao_mm_duchy_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 4 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 4 fao_layer_1 = yes }
 			value = fao_mm_county_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 4 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 4 fao_layer_2 = yes }
 			value = fao_mm_county_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 4 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 4 fao_layer_3 = yes }
 			value = fao_mm_county_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 4 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 4 fao_layer_4 = yes }
 			value = fao_mm_county_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 4 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 4 fao_layer_5 = yes }
 			value = fao_mm_county_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 5 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 5 fao_layer_1 = yes }
 			value = fao_mm_vassal_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 5 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 5 fao_layer_2 = yes }
 			value = fao_mm_vassal_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 5 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 5 fao_layer_3 = yes }
 			value = fao_mm_vassal_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 5 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 5 fao_layer_4 = yes }
 			value = fao_mm_vassal_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 5 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 5 fao_layer_5 = yes }
 			value = fao_mm_vassal_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_realm var:fao_realm = 2 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_realm var:fao_realm = 2 fao_layer_1 = yes }
 			value = fao_mm_engfief_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_realm var:fao_realm = 2 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_realm var:fao_realm = 2 fao_layer_2 = yes }
 			value = fao_mm_engfief_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_realm var:fao_realm = 2 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_realm var:fao_realm = 2 fao_layer_3 = yes }
 			value = fao_mm_engfief_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_realm var:fao_realm = 2 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_realm var:fao_realm = 2 fao_layer_4 = yes }
 			value = fao_mm_engfief_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_realm var:fao_realm = 2 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_realm var:fao_realm = 2 fao_layer_5 = yes }
 			value = fao_mm_engfief_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 fao_layer_1 = yes }
 			value = fao_mm_foreign_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 fao_layer_2 = yes }
 			value = fao_mm_foreign_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 fao_layer_3 = yes }
 			value = fao_mm_foreign_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 fao_layer_4 = yes }
 			value = fao_mm_foreign_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_relationship var:fao_relationship = 6 fao_layer_5 = yes }
 			value = fao_mm_foreign_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 owner = { tag = ENG } has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 owner = { tag = ENG } fao_layer_1 = yes }
 			value = fao_mm_engcrown_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 owner = { tag = ENG } has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 owner = { tag = ENG } fao_layer_2 = yes }
 			value = fao_mm_engcrown_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 owner = { tag = ENG } has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 owner = { tag = ENG } fao_layer_3 = yes }
 			value = fao_mm_engcrown_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 owner = { tag = ENG } has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 owner = { tag = ENG } fao_layer_4 = yes }
 			value = fao_mm_engcrown_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 owner = { tag = ENG } has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 owner = { tag = ENG } fao_layer_5 = yes }
 			value = fao_mm_engcrown_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 fao_layer_1 = yes }
 			value = fao_mm_engsub_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 fao_layer_2 = yes }
 			value = fao_mm_engsub_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 fao_layer_3 = yes }
 			value = fao_mm_engsub_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 fao_layer_4 = yes }
 			value = fao_mm_engsub_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 2 fao_layer_5 = yes }
 			value = fao_mm_engsub_t5
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 1 has_variable = fao_tier var:fao_tier = 1 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 1 fao_layer_1 = yes }
 			value = fao_mm_frother_t1
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 1 has_variable = fao_tier var:fao_tier = 2 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 1 fao_layer_2 = yes }
 			value = fao_mm_frother_t2
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 1 has_variable = fao_tier var:fao_tier = 3 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 1 fao_layer_3 = yes }
 			value = fao_mm_frother_t3
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 1 has_variable = fao_tier var:fao_tier = 4 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 1 fao_layer_4 = yes }
 			value = fao_mm_frother_t4
 		}
 		else_if = {
-			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 1 has_variable = fao_tier var:fao_tier = 5 }
+			limit = { has_owner = yes has_variable = fao_realm var:fao_realm = 1 fao_layer_5 = yes }
 			value = fao_mm_frother_t5
+		}
+		else_if = {
+			limit = { has_owner = yes fao_layer_1 = yes }
+			value = fao_mm_world_t1
+		}
+		else_if = {
+			limit = { has_owner = yes fao_layer_2 = yes }
+			value = fao_mm_world_t2
+		}
+		else_if = {
+			limit = { has_owner = yes fao_layer_3 = yes }
+			value = fao_mm_world_t3
+		}
+		else_if = {
+			limit = { has_owner = yes fao_layer_4 = yes }
+			value = fao_mm_world_t4
+		}
+		else_if = {
+			limit = { has_owner = yes fao_layer_5 = yes }
+			value = fao_mm_world_t5
 		}
 		else = {
 			value = fao_mm_tt_none

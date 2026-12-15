@@ -124,6 +124,30 @@ that took its vassal (new file `in_game/common/biases/fao_trust.txt`). Extra tes
 penalty were added 15 Dec, untested; the truce right ends the truce only, with no casus belli on the defector. The war 1 French win treaty does not set `fao_treaty_allegiance`.
 The 160% replacement (patron strength, expiring flag) is not built; `fao_hyw_veteran` is now unused.
 
+## 0.8 step 1: world-wide Administration map mode (15 Dec 2026): built, not tested in game
+
+Display only. The map mode's colours and tooltip tier tests now use live scripted triggers
+(`in_game/common/scripted_triggers/fao_layer_triggers.txt`), so every country is shown, not only France and
+England. No gameplay change, no new saved variable, the stored `fao_tier` is untouched (still feeds the
+French -10% modifier, which waits for the control step). New legend, mode description and tooltip text.
+Reviewed by the reviewer agent (approved, no blocking findings). Rule table: [BEHAVIOUR.md](docs/BEHAVIOUR.md). Not built: scaling the 1 vs 2 distance to realm size, a general
+"across the sea" rule, highlighting one realm on selection.
+
+**Test steps** (Claude or a device thread runs these; read every log, not only `error.log`):
+1. Start the game, read the logs for errors naming `fao_layer_`, `fao_subject_level_3`, `fao_direct_level_3_subject`,
+   `familial_governor`, `pronoia` or `secessionists` (an unknown subject type key shows here), or the map mode.
+2. Open the map mode picker, choose "Administration". Expect the legend to list five layers with the new text
+   and "Outside the layers"; hover the mode to read the description.
+3. Look outside France and England (Castile, the Ottomans, Poland): independent land near the capital blue,
+   far land light blue, subjects gold or teal, nothing grey except unowned land and tributaries.
+4. Hover a French location, an English location and a foreign one; each tooltip must name its layer, and a
+   foreign one the generic reason text ("The owner's own land, ..."). A raw `[ROOT...` or key name in the
+   text is a failure.
+5. Make a country conquer a province (or `effect` a vassal into an appanage or fiefdom): the colour must
+   change at once, without waiting a month or a year.
+6. If the map mode errors at load because a scripted trigger is not accepted in a map mode, the fallback is to
+   inline the trigger bodies in `map_modes.txt` (report it, do not guess).
+
 ## Allegiance hidden labels (15 Dec 2026): built, not tested in game
 
 Pull stays hidden; a yearly event tells a player subject its label (loyal, wavering, ready to leave), and
@@ -238,7 +262,7 @@ Finding 5 was partly confirmed in game (which part is not recorded); the others 
 - Revenge chain: Flanders as partner, a failed roll, a player England declaring by itself.
 - Contested-country stripes after wars 1, 2 and 4, and Terrain map mode stripes.
 - The 125% strength rule for every subject (independence wars and resisting annexation).
-- Five-layer administration rules.
+- Five-layer administration rules, and the world-wide live layers (0.8 step 1, steps in its section above).
 - English total victory.
 
 Passed tests are in the archive under "Test results".

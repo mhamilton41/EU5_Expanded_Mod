@@ -1,6 +1,6 @@
 # 0.8 Control, proximity and cores: design draft
 
-Status: draft for discussion (15 Dec 2026). D1 decided: display first. Nothing is built. No script was changed.
+Status: draft for discussion (15 Dec 2026). D1 decided: display first. Step 1 (the world-wide display) is built, see STATUS.md; nothing else is built.
 Goal (owner): the whole world follows the five-layer relationship tier list from 0.1, and the player can
 see it. General-purpose, so any code goes in neutral files (CLAUDE.md rule), never in `fao_hyw_*`.
 

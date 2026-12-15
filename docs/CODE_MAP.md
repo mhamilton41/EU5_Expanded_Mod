@@ -48,10 +48,11 @@ stays out.
 |---|---|
 | `in_game/common/scripted_effects/fao_effects.txt` | Location classification (relationship, zone, realm, layer), location modifiers, Aquitaine setup and end of homage, union loyalty |
 | `in_game/common/scripted_triggers/fao_triggers.txt` | War involvement, the Hundred Years' War independence block, disloyal union, realm and distance tests |
+| `in_game/common/scripted_triggers/fao_layer_triggers.txt` | Live layer rule for every country (0.8 step 1, neutral file): `fao_layer_1` to `fao_layer_5`, `fao_subject_level_3`, `fao_direct_level_3_subject`. Location scope; read by the map mode, stores nothing |
 | `in_game/common/script_values/fao_values.txt` | 125% strength margin, for every subject in the world |
 | `in_game/common/scripted_triggers/fao_independence_triggers.txt` | `fao_independence_war_allowed`: the world-wide independence war rule |
 | `in_game/common/subject_types/fao_subject_types.txt` | `fao_french_fief_union` |
-| `in_game/gfx/map/map_modes/map_modes.txt` | Vanilla copy plus the Administration map mode and fief stripes |
+| `in_game/gfx/map/map_modes/map_modes.txt` | Vanilla copy plus the Administration map mode and fief stripes. The mode's colours and tier tests call `fao_layer_N` (live), not the stored `fao_tier` |
 | `main_menu/common/static_modifiers/fao_modifiers.txt` | Label, loyalty, homage and control modifiers |
 | `main_menu/common/named_colors/fao_colors.txt` | Stripe, layer and original country colours. `fao_admin_5` is layer 1, `fao_admin_1` is layer 5 |
 | `main_menu/localization/english/fao_l_english.yml` | Modifier, map mode, tooltip and subject type text |
