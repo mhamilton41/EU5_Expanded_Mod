@@ -12,8 +12,8 @@ contains all the `task/*` branches, including `task/hyw-cleanup`, `task/french-w
 `main` there (`mhamilton41/EU5_Expanded_Mod`) was still the older import, with pull request 1
 open. Run `git fetch` and check `git log` and the branch before relying on this.
 
-To bring it into the mod folder, with the game closed and no uncommitted work:
-`git merge claude/project-thread-7l07dr` (a fast-forward from `task/hyw-cleanup`).
+The mod folder is switched to `main` and pulled by Claude after every merge (game closed, clean tree),
+never by the owner. Check `git branch` and `git log` there before relying on this.
 
 **Last gameplay work** (8 Dec): HYW cleanup, commit af0b2ab. Added saved variable `fao_hyw_taken`
 (user-approved); removed `fao_hyw_stall_fallback` after the reviewer rejected it.
@@ -30,8 +30,8 @@ Merged to `main` as pull request 9 (14 Dec). The owner merged it; approval of th
 `fao_treaty_allegiance` was not stated in words. Not tested in game yet. What it does is in
 [BEHAVIOUR.md](docs/BEHAVIOUR.md); the decisions behind it are section 12 of the design.
 
-**Test steps** (new 1337 campaign, game closed while the files are copied; check every log in the
-logs folder afterwards, not only `error.log`):
+**Test steps** (Claude runs these in game; new 1337 campaign, game closed while the files are
+copied; check every log in the logs folder afterwards, not only `error.log`):
 1. Start the game and check the logs for errors naming `fao_allegiance`, `fao_opinion_took_our_vassal`
    or `fao_independence_strength_margin`. Syntax mistakes would show here first.
 2. Play France or England. Make a subject disloyal: `effect c:BRI = { add_liberty_desire = 100 }`
@@ -81,7 +81,7 @@ Pull stays hidden; a yearly event tells a player subject its label (loyal, waver
 a player lord the label of a subject that is not loyal, but only with a spy network of 50 or more in
 that subject. No new saved variable. What it does is in [BEHAVIOUR.md](docs/BEHAVIOUR.md).
 
-**Test steps** (needs the Slice 1 steps to have passed; check every log, not only `error.log`):
+**Test steps** (Claude runs these in game; needs the Slice 1 steps to have passed; check every log, not only `error.log`):
 1. Start the game and read the logs for errors naming `fao_allegiance_labels`,
    `fao_yearly_allegiance_labels` or `spy_network`. A wrong `spy_network` or `is_ai` syntax shows first.
 2. Play a French subject with its capital in France (Brittany or Burgundy). Wait for the next
@@ -132,7 +132,8 @@ expected duplicate key `HUNDRED_YEARS_WAR_NAME`.
 
 ## Waiting on the owner
 
-- Approval of the new saved variable `fao_treaty_allegiance`, and a test of Slice 1 in game.
+- Approval of the new saved variable `fao_treaty_allegiance`. The Slice 1 in-game test is Claude's to
+  run (request game access), not the owner's.
 - Decided (14 Dec): the five decisions in section 12 of the allegiance design (answers recorded there).
 - Decided (14 Dec): allegiance "Slice 1" counts under roadmap 0.6.
 - Whether dominions belong in administration layer 3.
