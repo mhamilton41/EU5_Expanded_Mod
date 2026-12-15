@@ -60,8 +60,19 @@ logs folder afterwards, not only `error.log`):
    action shows blank text, the localization keys `fao_end_truce_action` and `_desc` are the first
    suspects; the generic action syntax is copied from `hyw_defect_action` but nothing was run.
 
-**Known limits.** No trust penalty (the 24-month truce right was added 15 Dec,
-untested; it ends the truce only, with no casus belli on the defector), no secret-talks stage. The war 1 French win treaty does not set `fao_treaty_allegiance`.
+**Trust penalty (15 Dec 2026): built, not tested in game.** Protesting in `fao_allegiance.2` now also
+adds trust modifier `fao_trust_took_our_vassal` (-20, fades 2 a year) for the old liege toward the crown
+that took its vassal (new file `in_game/common/biases/fao_trust.txt`). Extra test steps:
+9. Start the game and check all logs for errors naming `fao_trust_took_our_vassal` or
+   `add_trust_equilibrium`.
+10. After step 3, choose "Protest" as the old liege. Open the diplomatic view of the old liege and the
+   other crown: opinion should show "Took Our Vassal" and trust should show the same entry, about 20
+   lower than before. Check the other options (let them go, end the truce) add no trust entry.
+   Whether the penalty sits on the liege's trust in the patron, or the reverse, is not confirmed
+   from the game files; if it is reversed, swap to `reverse_add_trust_equilibrium`.
+
+**Known limits.** No hidden-number labels, no secret-talks stage. The 24-month truce right and the trust
+penalty were added 15 Dec, untested; the truce right ends the truce only, with no casus belli on the defector. The war 1 French win treaty does not set `fao_treaty_allegiance`.
 The 160% replacement (patron strength, expiring flag) is not built; `fao_hyw_veteran` is now unused.
 
 ## Allegiance hidden labels (15 Dec 2026): built, not tested in game

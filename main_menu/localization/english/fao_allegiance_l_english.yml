@@ -28,6 +28,7 @@
  fao_allegiance.7.desc: "Our informers at the court of [actor.GetName] report that many there would gladly go over to a rival crown. If the moment came, they would not hold back."
  fao_allegiance.7.a: "We must act before they do"
  fao_opinion_took_our_vassal: "Took Our Vassal"
+ fao_trust_took_our_vassal: "Took Our Vassal"
  STATIC_MODIFIER_NAME_fao_truce_right: "Right to End the Truce"
  STATIC_MODIFIER_DESC_fao_truce_right: "A subject of ours went over to the other crown. For two years we may end any truce with that crown without the penalty for breaking it."
  fao_end_truce_action: "End the Truce"

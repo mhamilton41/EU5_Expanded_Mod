@@ -34,6 +34,7 @@ stays out.
 | `in_game/common/scripted_effects/fao_allegiance_effects.txt` | `fao_allegiance_labels`: yearly, picks the label and sends `.3` to `.7` (stores nothing) |
 | `in_game/common/on_action/fao_on_actions.txt` | `fao_yearly_allegiance_labels` on `yearly_country_pulse` |
 | `in_game/common/biases/fao_opinions.txt` | opinion modifier `fao_opinion_took_our_vassal` |
+| `in_game/common/biases/fao_trust.txt` | trust modifier `fao_trust_took_our_vassal` (used by `fao_allegiance.2.b`) |
 | `in_game/common/generic_actions/fao_allegiance_actions.txt` | `fao_end_truce_action`: the 24-month standing right to end the truce with the other crown (new file, not a vanilla copy) |
 | `main_menu/common/static_modifiers/fao_modifiers.txt` | `fao_truce_right`: country modifier marking that right (set in `fao_allegiance.1`, 24 months; a modifier, not a saved variable) |
 | `in_game/common/generic_actions/hundred_years_war.txt` | `hyw_defect_action` effect and `ai_will_do` (vanilla copy, below) |

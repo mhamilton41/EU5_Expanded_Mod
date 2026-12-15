@@ -47,7 +47,8 @@ France, in a truce too. What changed is what follows:
 2. If accepted, the subject becomes a vassal of the other crown, as before (severe liberty desire,
    truce with its new lord, 10-year cooldown on the action).
 3. The old liege gets event `fao_allegiance.2` and chooses: let them go (prestige loss); protest
-   (opinion penalty against the other crown, no war); or end the truce with the other crown without
+   (opinion and trust penalties against the other crown, no war; the trust modifier
+   `fao_trust_took_our_vassal` is -20 and fades by 2 a year); or end the truce with the other crown without
    penalty (only that crown, only at this moment) and take a subjugation casus belli on the
    defector for 15 years. The AI fights when it is stronger than the other crown
    and not at war.
@@ -59,7 +60,8 @@ France, in a truce too. What changed is what follows:
    move, for the length of the truce. Taking such a subject is a breach: Pull is lower, and both
    events say so.
 
-Not in this slice: secret talks, a yearly check across Europe, trust penalties.
+Not in this slice: secret talks, a yearly check across Europe. The trust penalty is built (protest option
+only; `fao_trust_took_our_vassal`: -20, fades 2 a year).
 
 **Standing right to end the truce (built 15 Dec 2026, not tested in game).** When the other crown
 accepts a defector (`fao_allegiance.1`, option "We receive their homage"), the old liege gets the country

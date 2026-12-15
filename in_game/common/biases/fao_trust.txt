@@ -1,0 +1,6 @@
+﻿# Allegiance trust penalty. The old liege's trust in the crown that took its vassal.
+# Trust moves toward an equilibrium; this modifier lowers it and fades by 2 a year (about 10 years).
+fao_trust_took_our_vassal = {
+	value = -20
+	yearly_decay = 2
+}
