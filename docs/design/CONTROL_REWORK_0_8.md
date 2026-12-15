@@ -4,14 +4,16 @@ Status: draft for discussion (15 Dec 2026). D1 decided: display first. Nothing i
 Goal (owner): the whole world follows the five-layer relationship tier list from 0.1, and the player can
 see it. General-purpose, so any code goes in neutral files (CLAUDE.md rule), never in `fao_hyw_*`.
 
-## 1. What could and could not be read
+## 1. What was read
 
-- **Read:** this repository, including the vanilla copy of `map_modes.txt` (it has the vanilla
-  `control`, `missing_control`, `max_control`, `proximity` and `integration` map modes).
-- **Now read (15 Dec, D7 done):** the vanilla game folder. Results and corrections are in
-  [VANILLA_CONTROL_FINDINGS.md](VANILLA_CONTROL_FINDINGS.md). Section 3 below was written before that read;
-  where the two differ, the findings file wins (integration has four statuses, not three; proximity is
-  measured from the owner's capital).
+- **This repository**, including the vanilla copy of `map_modes.txt`.
+- **The vanilla game folder (`game`), read only, 15 Dec 2026** (game 1.4.9 files on the owner's PC):
+  `loading_screen/common/defines/00_defines.txt`, `main_menu/localization/english/game_concepts_l_english.yml`,
+  `main_menu/common/static_modifiers/location.txt`, `in_game/common/subject_types/` (all files and the
+  readme), `cabinet_actions/integrate_province.txt`, and searches for the triggers named below.
+- **Not read:** the game's generated script docs (the full trigger list), and the exact control and
+  proximity formulas (they live in code, not script). Nothing was run in game. Details marked "check"
+  below need one in-game look.
 
 ## 2. How 0.1 works today (the mod)
 
@@ -28,18 +30,32 @@ see it. General-purpose, so any code goes in neutral files (CLAUDE.md rule), nev
   (`fao_weak_control_2`). No change to proximity or cores.
 - Layers refresh yearly and monthly (conquest status) from `FRA`-triggered on_actions.
 
-## 3. How vanilla works (written before the read; see the findings file for the verified version)
+## 3. How vanilla works (read from the game files)
 
-- **Control** is a per-location value that moves toward a **max control**. Low control cuts tax, slows
-  integration and raises separatism. The capital is always full.
-- **Proximity** is how reachable a location is from the owner's capital. It falls with distance and
-  rises with roads, ports and rivers. It feeds max control and integration speed. Vanilla has a
-  proximity map mode with lines to the capital.
-- **Integration level** has three steps: conquered, integrated, core. Core gives the most control and
-  stability and lets only accepted cultures grow. Coring is a cabinet action for integrated land.
-- **Subjects** hold their own land with their own capital, so the overlord does not pay proximity for it.
-  (To verify: whether the overlord keeps cores on land its subject owns, and whether control and
-  proximity in subject land are measured from the subject's capital or the overlord's.)
+- **Control** is per location. It sets the location's tax base, army and navy levies, speed of
+  assimilation and conversion, and monthly manpower and sailors. It moves slowly toward the location's
+  **max control**.
+- **Max control** comes mainly from **proximity**; integration status and pop satisfaction also play a
+  part. Stationing an army and the "increase control" cabinet action raise it for a while. Static
+  modifier `proximity_to_capital` gives `local_max_control 0.75`.
+- **Proximity** starts at 100% in the owner's capital and jumps to nearby locations, losing some at every
+  jump (the proximity cost). Cost depends on topography and vegetation; roads, development and the
+  land societal value cut it on land; harbour capacity, maritime presence and the naval societal value
+  cut it at sea. Buildings can be proximity sources (`local_proximity_source`). Proximity is read in
+  script as a location trigger, for example `proximity < 25` in a building condition (check the scale:
+  it looks like 0 to 100).
+- **Integration status** has four values: colonized, conquered, integrated, core. A conquered location
+  is integrated by a cabinet action (`integrate_province`, `integrate_area`). Core needs a large
+  share of the owner's primary or accepted cultures. A core makes a lost location easy to reclaim by war;
+  cores gained by effects, or lost to other countries, fade after `SCRIPTED_CORE_DURATION_YEARS`.
+- **Subjects** have their own capital. The concept text says proximity is measured to "the capital of its
+  owner", so a subject's land is measured from the subject's capital, not the overlord's. (Check in game.)
+- **Subject types carry a `level` from 0 to 3** (readme: "level 3 is subjects for annexation, level 0
+  are subjects in name"). Level 3: fiefdom, appanage, dominion, secessionists, familial governor.
+  Level 2: vassal, uc_bey, state bank, one HRE member type. Level 1: march, colonial nation, tusi,
+  samanta, the other HRE type. Level 0: tributary. The mod's own `fao_french_fief_union` is level 1.
+- **Script tools that exist:** scope `top_overlord`, trigger `is_subject_or_below_of`, `is_subject_type`,
+  `integration_level`, `is_core_of`, `has_core`, `proximity` on locations.
 
 ## 4. Proposed principles (to settle first)
 
@@ -55,9 +71,9 @@ see it. General-purpose, so any code goes in neutral files (CLAUDE.md rule), nev
 | Part | Today | Proposed |
 |---|---|---|
 | Who is covered | France and England | Every country with land |
-| Realm | Hard-coded tags | The owner's top overlord (a trigger to be confirmed in 1.4.9 script) |
+| Realm | Hard-coded tags | The owner's `top_overlord` (scope exists in vanilla script) |
 | Layer 1 vs 2 | 110 map units from the capital | Vanilla proximity above a threshold, if script can read it; else distance scaled to the realm (decision D2) |
-| Layer 3 vs 4 | Fixed list of subject types | A list of every vanilla subject type, each assigned 3 or 4 (decision D5) |
+| Layer 3 vs 4 | Fixed list of subject types | Vanilla subject `level`: 3 is layer 3, 2 and below layer 4; tributaries a question (decision D5) |
 | Layer 5 | Integration "conquered" | Same, world-wide |
 | Control effect | -10% max control, French layer 2 | Display only first (D1). If effects follow: the same -10% for layer 2 everywhere (D3) |
 | Cores | Untouched | Untouched; the map shows who holds the core (D4) |
@@ -97,21 +113,23 @@ walk (only countries that have subjects or layer 2 land).
 - **D1. Order. DECIDED (owner, 15 Dec 2026): display first.** World-wide display first, no gameplay
   change; control effects in a second step.
 - **D2. Layer 1 vs 2 rule.** Vanilla proximity, or map distance (scaled to realm size). Recommended:
-  proximity, because roads and ports then count; needs the device step to check script can read it.
+  proximity. It is readable in script and counts roads and ports, which is what the layer is about.
+  One in-game check of its scale is still needed.
 - **D3. Control effect, if any.** None / -10% max control on layer 2 for every country / a fuller table
   (layer 1 bonus too). Recommended: decide after D1 is built and seen.
 - **D4. Cores.** Leave vanilla and only show who holds the core / strip an overlord's cores on layer
-  3 and 4 land. Recommended: leave vanilla until the device step shows what vanilla does.
-- **D5. Subject types.** Which vanilla subject types are layer 3 and which layer 4, including dominions.
-  Needs the list from the device step; a proposal will follow it.
+  3 and 4 land. Recommended: leave vanilla. Not yet checked: what vanilla does with the overlord's
+  cores when a country becomes a subject.
+- **D5. Subject types.** Use vanilla subject `level` instead of a fixed list: level 3 (fiefdom, appanage,
+  dominion) is layer 3; levels 2 and 1 are layer 4; level 0 tributaries are either layer 4 or outside
+  the tiers. This puts dominions in layer 3, as the script does now, not layer 4 (owner's tentative
+  view, 15 Dec). Proposed as a card.
 - **D6. Storage.** Live in the map mode (recommended) or saved variables as today.
-- **D7. Device step.** Done 15 Dec: see [VANILLA_CONTROL_FINDINGS.md](VANILLA_CONTROL_FINDINGS.md).
+- **D7. Device step.** DONE 15 Dec 2026 (read only). Section 3 is its result.
 
-## 9. Read-only device step (to confirm section 3)
+## 9. Still to check in game (one short session)
 
-Under `...\Europa Universalis V\game` (read only, nothing written): `common/subject_types`,
-`common/static_modifiers` and `common/script_values` for control and proximity numbers, `common/defines`
-(proximity, control, integration), `common/location_ranks` or the integration-level definitions, the
-cabinet action for integrating a province, and the game's script docs (`script_docs` folder in the
-Documents folder, if present) for the triggers `proximity`, `control`, `max_control`, `is_core_of`,
-and the top overlord. Goal: a one-page list of what exists, so the proposals above can be made exact.
+1. The scale of `proximity` (0 to 100 or 0 to 1) and typical values at 110 map units from a capital.
+2. Whether a location owned by a subject shows proximity from the subject's capital.
+3. What happens to the overlord's cores when a country becomes a subject.
+4. Whether the Administration map mode can show text for a country tooltip line (section 6).
