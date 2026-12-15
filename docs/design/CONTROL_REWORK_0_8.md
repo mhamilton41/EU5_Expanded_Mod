@@ -123,7 +123,7 @@ walk (only countries that have subjects or layer 2 land).
   Original note: vanilla proximity, or map distance (scaled to realm size). Recommended:
   proximity. It is readable in script and counts roads and ports, which is what the layer is about.
   One in-game check of its scale is still needed.
-- **D3. Control and integration effects (second step).** PROPOSAL WRITTEN 15 Dec 2026, awaiting the owner's choices: [CONTROL_EFFECTS_0_8_D3.md](CONTROL_EFFECTS_0_8_D3.md). None / -10% max control on layer 2 for every
+- **D3. Control and integration effects (second step).** DECIDED in six parts (owner, 15 Dec 2026): 8/12/16/20 year integration, conquest floor as proposed, anchors on, core numbers by override of the vanilla files (path A), layer 2 -10% dropped, layer 1 vs 2 stays on map distance (so the proximity step of D2 is dropped). Numbers are proposals to calibrate in game. Detail: [CONTROL_EFFECTS_0_8_D3.md](CONTROL_EFFECTS_0_8_D3.md). None / -10% max control on layer 2 for every
   country / a fuller table / the owner's own list (integration off the cabinet and faster, softer proximity
   decay, local anchors). Recommended: decide after D1 is built and seen; section 9 has the inputs.
 - **D4. Cores. DECIDED (owner, 15 Dec 2026): remove the core status, keep claims.** Option 1 of section 10:
