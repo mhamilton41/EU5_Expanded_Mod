@@ -125,10 +125,12 @@ walk (only countries that have subjects or layer 2 land).
 - **D4. Cores.** Leave vanilla and only show who holds the core / strip an overlord's cores on layer
   3 and 4 land. Recommended: leave vanilla. Not yet checked: what vanilla does with the overlord's
   cores when a country becomes a subject.
-- **D5. Subject types.** Use vanilla subject `level` instead of a fixed list: level 3 (fiefdom, appanage,
+- **D5. Subject types. DECIDED (owner, 15 Dec 2026): vanilla level, no tributaries.** Level 3 is layer 3 (dominions
+  included), levels 2 and 1 are layer 4, tributaries are outside the tiers. Options considered: tributaries
+  as layer 4; an own list with dominions in layer 4. Use vanilla subject `level` instead of a fixed list: level 3 (fiefdom, appanage,
   dominion) is layer 3; levels 2 and 1 are layer 4; level 0 tributaries are either layer 4 or outside
   the tiers. This puts dominions in layer 3, as the script does now, not layer 4 (owner's tentative
-  view, 15 Dec). Proposed as a card.
+  view, 15 Dec). 
 - **D6. Storage.** Live in the map mode (recommended) or saved variables as today.
 - **D7. Device step.** DONE 15 Dec 2026 (read only). Section 3 is its result.
 
