@@ -59,8 +59,17 @@ France, in a truce too. What changed is what follows:
    move, for the length of the truce. Taking such a subject is a breach: Pull is lower, and both
    events say so.
 
-Not in this slice: secret talks, a yearly check across Europe, a deferred right to end the truce
-within 24 months, trust penalties.
+Not in this slice: secret talks, a yearly check across Europe, trust penalties.
+
+**Standing right to end the truce (built 15 Dec 2026, not tested in game).** When the other crown
+accepts a defector (`fao_allegiance.1`, option "We receive their homage"), the old liege gets the country
+modifier `fao_truce_right` for 24 months. While it lasts, England or France has the action "End the
+Truce" (`fao_end_truce_action`, in the Hundred Years' War situation): it removes the truce with the other
+crown, with no truce-break penalty, and uses the right up. It works only against the other crown, and
+only while a truce between the crowns exists. Choosing "End the truce... and make them pay" in
+`fao_allegiance.2` spends the right as well. The action ends the truce only; unlike that event option it
+gives no casus belli on the defector. The AI uses it when it is at least half as strong as the other crown
+and not at war.
 
 ### Hidden allegiance labels (built 15 Dec 2026, not tested in game)
 

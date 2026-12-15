@@ -74,8 +74,12 @@ fao_allegiance.1 = {
 				remove_country_modifier = diplomatic_betrayal_modifier
 			}
 		}
-		# The old liege is told and answers
-		scope:fao_liege = { trigger_event_non_silently = fao_allegiance.2 }
+		# The old liege is told and answers. For 24 months it also has the standing right to end
+		# the truce with this crown (fao_end_truce_action)
+		scope:fao_liege = {
+			add_country_modifier = { modifier = fao_truce_right months = 24 mode = add }
+			trigger_event_non_silently = fao_allegiance.2
+		}
 	}
 
 	option = {	# Turn them away
@@ -163,6 +167,11 @@ fao_allegiance.2 = {
 		if = {
 			limit = { has_truce_with = scope:fao_patron }
 			remove_truce_with = scope:fao_patron
+		}
+		# The right is used up
+		if = {
+			limit = { has_country_modifier = fao_truce_right }
+			remove_country_modifier = fao_truce_right
 		}
 		add_casus_belli = {
 			target = scope:actor

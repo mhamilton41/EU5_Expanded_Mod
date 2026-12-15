@@ -1,0 +1,86 @@
+﻿# Allegiance: the old liege's standing right to end the truce (design section 12, decision 3).
+# fao_allegiance.1 gives the old liege the country modifier fao_truce_right for 24 months when
+# the other crown receives its subject. While it lasts, England or France may end the truce with
+# the other crown at any time, without the truce-break penalty (remove_truce_with has none).
+# Only against the other crown. The right is used up when spent.
+fao_end_truce_action = {	#End the Truce
+	type = situation
+	show_message = no
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	ai_tick = monthly
+	ai_tick_frequency = 3
+
+	potential = {
+		scope:actor = {
+			OR = {
+				this = c:ENG
+				this = c:FRA
+			}
+			has_country_modifier = fao_truce_right
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			OR = {
+				AND = { this = c:FRA  has_truce_with = c:ENG }
+				AND = { this = c:ENG  has_truce_with = c:FRA }
+			}
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		interaction_source_list = {
+			situation:hundred_years_war = {
+				add_to_list = source
+			}
+		}
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:hundred_years_war = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			if = {
+				limit = { this = c:FRA }
+				remove_truce_with = c:ENG
+			}
+			else = {
+				remove_truce_with = c:FRA
+			}
+			remove_country_modifier = fao_truce_right
+		}
+	}
+
+	# The AI uses it when it is the stronger crown and not already at war
+	ai_will_do = {
+		add = 0
+		if = {
+			limit = {
+				scope:actor = {
+					at_war = no
+					OR = {
+						AND = {
+							this = c:FRA
+							relative_strength = { target = c:ENG value >= 0.5 }
+						}
+						AND = {
+							this = c:ENG
+							relative_strength = { target = c:FRA value >= 0.5 }
+						}
+					}
+				}
+			}
+			add = 30
+		}
+	}
+}
