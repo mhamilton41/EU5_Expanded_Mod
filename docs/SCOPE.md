@@ -14,8 +14,9 @@ that uses the game's own systems.
 Long-range goal: a campaign starting 1 Jan 1337 should end up looking like the owner's 1836 target
 map by 1 Jan 1836. That is one workstream, not the whole mod.
 
-Not decided here: the mod's name and id ("French Administrative Overhaul", `french_overhaul`) still
-describe the old, France-only scope. See "To decide".
+Name (owner, 15 Dec 2026): the mod is called **EU5 2.0**. Only the display name changed (README title and
+`.metadata/metadata.json` `name`). The mod id `french_overhaul`, the folder name and the `fao_` script
+prefix are unchanged on purpose, because changing them could break saves and the installed folder.
 
 ## Timeline
 
@@ -44,23 +45,48 @@ live in this mod, work starts after the allegiance work. Plan: [PATH_TO_1836.md]
 | Later | Set 1 China and Russia, Set 2 colonisation and Britain, Set 3 revolutions and the 19th century (Americas, Central Europe, Italy, Iberia, Japan) |
 | Later | Fallback events for the great powers (UK, France, Russia, Austria, Prussia, Qing, USA) |
 
-Blocked on: the baseline files named in the plan (`baseline_summary_1836.md` and the others) are not
-in the repository, and the target map image was never reviewed.
+Observer runs (owner, 15 Dec 2026): the owner already did a vanilla (no mods) run, so the Step 0
+observer runs need no mods and no longer wait for the allegiance work. The baseline files from that run
+are in [docs/baseline/](baseline/README.md) (summary, comparison table, run notes). The target map image
+(`target_map_1836.png`) is not in the repository or the project files, and was never reviewed here.
 
 ### C. Roadmap from the owner (France-centred)
 
-Versions 0.1 relationship tiers, 0.2 revenue and taxation, 0.3 appanages and fiefs, 0.4 centralization
-and resistance, 0.5 English claims and Aquitaine, 0.6 war events and treaties, 0.7 Burgundy, Armagnacs
-and civil war, 1.0 complete. Allegiance Slice 1 counts under 0.6. STATUS.md does not record the state of
-the others, so none is marked done here.
+The owner asked on 15 Dec 2026 to see this again before deciding whether it stays as written. The
+mod's own version is 0.5.0. STATUS.md does not track state by roadmap version; the "State" column is a
+reading of STATUS.md and BEHAVIOUR.md, not a record the owner has confirmed.
 
-## To decide (candidates, not proposals)
+| Version | Theme | State |
+|---|---|---|
+| 0.1 | Relationship tiers | Built: five-layer administration map mode with tier labels (dominion layer still open, see below) |
+| 0.2 | Revenue and taxation | Not built, nothing recorded |
+| 0.3 | Appanages and fiefs | Little: they only sit in layer 3 of the map mode; no appanage mechanic |
+| 0.4 | Centralization and resistance | Little: -10% max control on French crown land in layer 2 and the hidden loyalty labels; no centralization mechanic |
+| 0.5 | English claims and Aquitaine | Built and tested: Aquitaine, phased Hundred Years' War |
+| 0.6 | War events and treaties | Built, tested: war 1 treaty, England's revenge chain, allegiance Slice 1, 1360 fix. The End the Truce retest (PR 17) is outstanding |
+| 0.7 | Burgundy, Armagnacs and civil war | Not built as a feature (Burgundy and Armagnac appear in the war chain only) |
+| 1.0 | Complete | Not reached |
+
+### D. More fun
+
+Its own workstream (owner, 15 Dec 2026). **To define.** The owner has not said which parts of the base
+game or which features are in, and none are proposed here. Nothing is planned until the owner defines it.
+
+## Decided by the owner, 15 Dec 2026
+
+1. Roadmap: keep it visible; he wants to look at it again (section C) before saying whether it stays.
+2. Name: EU5 2.0 (display name only, see Scope). Whether to also change the id is asked, not decided.
+3. "More fun" is its own workstream (D), to define.
+4. Dominions: the owner's tentative view ("I would say layer 4, I think") is administration layer 4,
+   because they are more autonomous than vassals (his example: the Dominion of Canada). Not final, and
+   not built: the script and the map mode still put dominions in layer 3.
+5. Order of work: the 1836 observer runs use a vanilla game with no mods, so they do not wait for the
+   allegiance work.
+
+## Still open
 
 1. Does the roadmap in section C stay as written, or fold into workstreams A and B? Where does 1.0 sit
    against an overhaul with no fixed end?
-2. Rename the mod (name, id, README title) now, later, or never? Changing the id affects saves.
-3. Does "more fun" need its own workstream beyond the two above, and if so which areas of the base
-   game are in? Candidates already implied by the docs: other great powers' wars and treaties,
-   subject and diplomacy rules outside France, the AI. Nothing chosen.
-4. Dominions in administration layer 3 (open question in STATUS.md).
-5. Order of work: all of A before any of B, or B's Step 0 observer runs alongside A?
+2. Also change the mod id and folder name (affects saves and the installed folder)? Not planned.
+3. Dominion layer, final answer (layer 4 if the owner confirms), then the script and map mode change.
+4. What goes in workstream D.

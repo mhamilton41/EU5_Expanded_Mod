@@ -1,6 +1,6 @@
 # Medieval Allegiance and Defection: Historical and Mechanical Design
 
-*French Administrative Overhaul, EU5 1.4.9. Status: design draft; Slice 1 (section 10) built on a branch on 14 Dec 2026 and not yet tested in game.*
+*EU5 2.0 (formerly French Administrative Overhaul), EU5 1.4.9. Status: design draft; Slice 1 (section 10) built on a branch on 14 Dec 2026 and not yet tested in game.*
 
 Path shorthand: **[V]** = `C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis V\game`, **[M]** = `C:\Users\Mhamilton\Documents\Paradox Interactive\Europa Universalis V\mod\eu5_expanded`. A claim marked *(unverified)* could not be confirmed from the game files. Historical examples marked *(uncertain)* need checking before they are used in event text.
 
