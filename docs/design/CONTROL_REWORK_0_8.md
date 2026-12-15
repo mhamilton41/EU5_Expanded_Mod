@@ -6,6 +6,8 @@ see it. General-purpose, so any code goes in neutral files (CLAUDE.md rule), nev
 
 ## 1. What was read
 
+The full findings, with file paths and numbers, are in [VANILLA_CONTROL_FINDINGS.md](VANILLA_CONTROL_FINDINGS.md) (another thread read the same files the same day; the two agree).
+
 - **This repository**, including the vanilla copy of `map_modes.txt`.
 - **The vanilla game folder (`game`), read only, 15 Dec 2026** (game 1.4.9 files on the owner's PC):
   `loading_screen/common/defines/00_defines.txt`, `main_menu/localization/english/game_concepts_l_english.yml`,
@@ -51,9 +53,12 @@ see it. General-purpose, so any code goes in neutral files (CLAUDE.md rule), nev
 - **Subjects** have their own capital. The concept text says proximity is measured to "the capital of its
   owner", so a subject's land is measured from the subject's capital, not the overlord's. (Check in game.)
 - **Subject types carry a `level` from 0 to 3** (readme: "level 3 is subjects for annexation, level 0
-  are subjects in name"). Level 3: fiefdom, appanage, dominion, secessionists, familial governor.
-  Level 2: vassal, uc_bey, state bank, one HRE member type. Level 1: march, colonial nation, tusi,
-  samanta, the other HRE type. Level 0: tributary. The mod's own `fao_french_fief_union` is level 1.
+  are subjects in name"). Level 3: fiefdom, appanage, dominion and others. Level 2: vassal and others.
+  Level 1: march, colonial nation and others. Level 0: tributary. The full table is in
+  [VANILLA_CONTROL_FINDINGS.md](VANILLA_CONTROL_FINDINGS.md), section 4. The mod's own
+  `fao_french_fief_union` is level 1.
+- **Dominion** is England-only and the overlord cannot build in it (no `can_overlord_build_*` keys), unlike
+  vassal, appanage and fiefdom. That is a reason to treat it as more autonomous (see D5).
 - **Script tools that exist:** scope `top_overlord`, trigger `is_subject_or_below_of`, `is_subject_type`,
   `integration_level`, `is_core_of`, `has_core`, `proximity` on locations.
 
