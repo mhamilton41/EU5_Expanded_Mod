@@ -24,6 +24,7 @@ disputed Aquitaine and tighter subject rules. Needs a new campaign. The game loa
 | [docs/TESTING.md](docs/TESTING.md) | Verified console commands, logs, text overrides | testing |
 | [docs/design/ALLEGIANCE_DESIGN.md](docs/design/ALLEGIANCE_DESIGN.md) | Draft design for defection and forfeiture, not implemented | allegiance work |
 | [docs/design/CONTROL_REWORK_0_8.md](docs/design/CONTROL_REWORK_0_8.md) | Draft design for 0.8: control, proximity and cores, world-wide tiers; not implemented | 0.8 and 0.1 work |
+| [docs/design/CONTROL_EFFECTS_0_8_D3.md](docs/design/CONTROL_EFFECTS_0_8_D3.md) | Proposal for 0.8 D3: passive integration, conquest floor, anchors, core numbers; numbers are proposals | 0.8 work |
 | [docs/design/VANILLA_CONTROL_FINDINGS.md](docs/design/VANILLA_CONTROL_FINDINGS.md) | What vanilla control, proximity, cores and subject types are (read from the game files) | 0.8 and 0.1 work |
 | [docs/design/PLAYER_WISHES_INTEGRATION_CONTROL.md](docs/design/PLAYER_WISHES_INTEGRATION_CONTROL.md) | What players on Reddit, Paradox forums and Steam want for integration, control and cores (research, sources, counts) | 0.8 design |
 | [docs/design/PLAYER_FEEDBACK_DEEP_RESEARCH.md](docs/design/PLAYER_FEEDBACK_DEEP_RESEARCH.md) | Wider research: forums, Reddit, Steam, wiki, patch notes, Paradox dev diary #134 and mods on proximity, cores, integration and control | 0.8 design |
