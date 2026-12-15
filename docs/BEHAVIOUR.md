@@ -67,7 +67,7 @@ only; `fao_trust_took_our_vassal`: -20, fades 2 a year).
 accepts a defector (`fao_allegiance.1`, option "We receive their homage"), the old liege gets the country
 modifier `fao_truce_right` for 24 months. While it lasts, England or France has the action "End the
 Truce" (`fao_end_truce_action`, in the Hundred Years' War situation): it removes the truce with the other
-crown, with no truce-break penalty, and uses the right up. It works only against the other crown, and
+crown on both sides (fix 15 Dec: it first cleared only the actor's own truce; not yet retested), with no truce-break penalty, and uses the right up. It works only against the other crown, and
 only while a truce between the crowns exists. Choosing "End the truce... and make them pay" in
 `fao_allegiance.2` spends the right as well. The action ends the truce only; unlike that event option it
 gives no casus belli on the defector. The AI uses it when it is at least half as strong as the other crown

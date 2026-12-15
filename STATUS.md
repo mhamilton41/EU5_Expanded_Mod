@@ -40,8 +40,8 @@ Run by Claude on the owner's PC, new 1337 campaign, then France, England and Bri
 | 1360 gap fix | **Pass** | `fao_switch_to_england` left an independent country alone and moved a French subject (Armagnac) to England |
 | Trust penalty | **Partly tested** | Protest ran with no error, the modifier file and effect match vanilla usage. The entry was not seen in the diplomacy view (icon-only list) |
 
-Not tested: the strength rule for independence wars (step 5), a war that starts early after "end the
-truce" (step 6), `.3`, `.5`, `.7`, the AI using "End the Truce", the opinion modifier in the UI.
+Not tested in this run: the strength rule for independence wars (step 5), a war that starts early after "end the
+truce" (step 6), `.3`, `.5`, `.7`, the AI using "End the Truce", the opinion modifier in the UI. All of these passed in the retest below.
 
 Findings: (1) While `fao_allegiance.1` or `.2` is open as a notification for a country that is not its
 target, the game redraws it every frame and logs hundreds of `fao_liege` / `fao_patron` errors a second
@@ -49,6 +49,30 @@ target, the game redraws it every frame and logs hundreds of `fao_liege` / `fao_
 errors from `on_action/_hardcoded.txt:1126` and `independence_movement.txt:177` appear after
 `add_liberty_desire = 100`; vanilla, not the mod. (3) The vanilla action called "Betray our Allegiance"
 is not the mod's defection; the chain starts from "Attempt Defection" (`hyw_defect_action`).
+
+## In-game retest, 15 Dec 2026 (game 1.4.10, mod folder on `main` at a00d294)
+
+Run by Claude on the owner's PC; results passed on by the coordinator.
+
+| Feature | Result | What was seen |
+|---|---|---|
+| 125% strength rule (independence wars) | **Pass** | |
+| War starting early after "End the Truce" | **Pass** | |
+| AI uses "End the Truce" | **Pass** | The French AI uses it. The English AI never does, because it is under half of France's strength (`ai_will_do`) |
+| Hidden labels `.3`, `.4`, `.5`, `.7` | **Pass** | |
+| Trust entry "Took Our Vassal" | **Pass** | -19.66 |
+| AI-list warning for `fao_end_truce_action` | **Pass** | Gone |
+| "End the Truce" removes the truce | **Fail, fixed below** | It removed the truce on the actor's side only. After France used it England still had a truce with France, and the reverse |
+
+Console-only error: `add_casus_belli` target error at `fao_allegiance_events.txt:180` when the event
+option is fired from the console without scopes. Not reachable in normal play.
+
+**Fix, not tested in game (15 Dec):** new `fao_remove_truce_both_sides` in
+`fao_allegiance_effects.txt` (neutral file) removes the truce from both countries. Used by
+`fao_end_truce_action` and by option `.2.c`, which had the same one-sided call. **Needs an in-game
+retest by the device thread:** use "End the Truce" (France and England), then check
+`has_truce_with` from both sides (England has none left). Also unknown: whether the leftover
+one-sided truce blocked a real war declaration; the early war test passed, so the leftover truce may not block it.
 
 ## Allegiance Slice 1 (14 Dec 2026): built, tested in game 15 Dec (table above)
 

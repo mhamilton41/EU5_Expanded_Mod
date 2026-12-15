@@ -47,3 +47,22 @@ fao_allegiance_labels = {
 		}
 	}
 }
+
+# End the truce between two countries on both sides (FAO, 15 Dec 2026). In game 1.4.10
+# remove_truce_with only clears the truce held by the country it is run on, so the other country
+# keeps its own: after France used "End the Truce" England still had a truce with France.
+# Usage: fao_remove_truce_both_sides = { a = c:FRA b = c:ENG }
+fao_remove_truce_both_sides = {
+	$a$ = {
+		if = {
+			limit = { has_truce_with = $b$ }
+			remove_truce_with = $b$
+		}
+	}
+	$b$ = {
+		if = {
+			limit = { has_truce_with = $a$ }
+			remove_truce_with = $a$
+		}
+	}
+}

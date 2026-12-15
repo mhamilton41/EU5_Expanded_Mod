@@ -168,10 +168,8 @@ fao_allegiance.2 = {
 				add = 60
 			}
 		}
-		if = {
-			limit = { has_truce_with = scope:fao_patron }
-			remove_truce_with = scope:fao_patron
-		}
+		# FAO: on both sides (remove_truce_with clears only this country's own truce)
+		fao_remove_truce_both_sides = { a = root b = scope:fao_patron }
 		# The right is used up
 		if = {
 			limit = { has_country_modifier = fao_truce_right }

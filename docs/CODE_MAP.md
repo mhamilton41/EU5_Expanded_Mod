@@ -31,7 +31,7 @@ stays out.
 |---|---|
 | `in_game/common/script_values/fao_allegiance_values.txt` | `fao_allegiance_pull`: needs `scope:actor` = the subject |
 | `in_game/events/fao_allegiance_events.txt` | `fao_allegiance.1` (other crown decides), `.2` (old liege answers), `.3` to `.7` (hidden labels) |
-| `in_game/common/scripted_effects/fao_allegiance_effects.txt` | `fao_allegiance_labels`: yearly, picks the label and sends `.3` to `.7` (stores nothing) |
+| `in_game/common/scripted_effects/fao_allegiance_effects.txt` | `fao_allegiance_labels`: yearly, picks the label and sends `.3` to `.7` (stores nothing); `fao_remove_truce_both_sides`: removes a truce on both countries (used by `fao_end_truce_action` and `.2.c`) |
 | `in_game/common/on_action/fao_on_actions.txt` | `fao_yearly_allegiance_labels` on `yearly_country_pulse` |
 | `in_game/common/biases/fao_opinions.txt` | opinion modifier `fao_opinion_took_our_vassal` |
 | `in_game/common/biases/fao_trust.txt` | trust modifier `fao_trust_took_our_vassal` (used by `fao_allegiance.2.b`) |
