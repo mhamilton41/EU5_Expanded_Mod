@@ -77,6 +77,13 @@ State the level in one line.
   owner). Leave it open if a test or an answer is still owed.
 
 ## Testing
+**Claude always tests changes in game (owner, 17 Dec 2026).** Every change to script, events,
+modifiers or localization that can affect the game is tested in the game, after each change, and the
+result is reported. Static checks and code inspection do not replace it. Docs-only changes are exempt.
+A change is called tested only after every log in the logs folder was read, not just `error.log`.
+If the test cannot be run (access refused, device unreachable), say so plainly, mark the change
+"not tested in game", keep the steps in STATUS.md and run them as soon as access exists.
+
 Match effort to risk, and say which was done: code inspection, static check (braces, keys, vanilla
 syntax), in-game test, full playthrough. "Not tested in game" when that is so. Don't repeat a
 passed test without a reason. Check all logs in the logs folder after in-game tests, not just `error.log`.
